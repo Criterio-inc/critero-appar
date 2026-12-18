@@ -1,0 +1,430 @@
+<style>
+@font-face { font-family: "Space Grotesk"; src: url("/assets/fonts/SpaceGrotesk-Variable.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("/assets/fonts/JetBrainsMono-Variable.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+
+:root {
+  --bg: #F4EFE3; --papper: #FBF8F0; --kolumn: #EFE8D6; --ink: #1B1A15; --text: #3E3B2F; --tyst: #4C4839; --svag: #5D594B;
+  --teal: #174F43; --orange: #F0913A; --persika: #FDD6BF; --mint: #E4ECE4; --aprikos: #FBE3D2;
+  --sans: "Space Grotesk", "Segoe UI", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace;
+  --max: 1240px; --marg: clamp(20px, 4vw, 32px);
+}
+body { background: var(--bg); color: var(--ink); font: 17px/1.55 var(--sans); }
+a { color: var(--ink); text-underline-offset: 3px; }
+h1, h2, h3 { font-weight: 700; letter-spacing: -.03em; }
+.punkt { color: var(--orange); }
+.inre { max-width: var(--max); margin: 0 auto; padding-inline: var(--marg); }
+.ogon { font: 500 13px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--svag); }
+.sb-h2 { font-size: clamp(36px, 5vw, 54px); line-height: 1.02; }
+
+.knapp { display: inline-flex; gap: 10px; align-items: center; justify-content: center; min-height: 54px; padding: 0 24px; border-radius: 6px; border: none; text-decoration: none; font: 600 16px var(--sans); cursor: pointer; transition: transform .15s ease; }
+.knapp:hover { transform: translateY(-1px); }
+.knapp--teal { background: var(--teal); color: #FFFFFF; box-shadow: 0 8px 20px rgba(23, 79, 67, .28); }
+.knapp--linje { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+.knapp--orange { background: var(--orange); color: var(--ink); }
+.knapp--liten { min-height: 46px; padding: 0 20px; font-size: 15px; }
+.knapp svg { width: 18px; height: 18px; flex-shrink: 0; }
+@media (prefers-reduced-motion: reduce) { .knapp { transition: none; } .knapp:hover { transform: none; } }
+
+/* Sidhuvud */
+.sh { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; justify-content: space-between; padding-block: 22px; }
+.sh__logga { display: flex; gap: 12px; align-items: center; text-decoration: none; }
+.sh__logga img { width: 44px; height: 44px; border-radius: 11px; }
+.sh__logga span { font-size: 26px; font-weight: 700; letter-spacing: -.03em; }
+.sh nav { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; font-size: 16px; }
+.sh nav > a:not(.knapp) { padding: 10px 14px; min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; border-radius: 6px; }
+.sh nav > a:not(.knapp):hover { background: rgba(27, 26, 21, .06); }
+.sh nav .kod { font-weight: 600; }
+.sh nav .knapp { margin-left: 6px; }
+@media (max-width: 900px) { .sh nav > a:not(.knapp):not(.kod) { display: none; } }
+@media (max-width: 480px) { .sh nav > a.kod { display: none; } .sh nav .knapp { margin-left: 0; } }
+@media (max-width: 420px) { .sh { column-gap: 10px; } .sh__logga { gap: 10px; } .sh__logga img { width: 40px; height: 40px; } .sh__logga span { font-size: 22px; } .sh nav .knapp { padding: 0 14px; } }
+
+/* Hero */
+.hero { padding-top: 40px; padding-bottom: 64px; }
+.hero__topp { display: flex; flex-wrap: wrap; gap: 24px 56px; align-items: flex-end; justify-content: space-between; }
+.hero__text { flex: 1 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+.hero h1 { font-size: clamp(48px, 7vw, 84px); line-height: .98; }
+.hero__ingress { max-width: 640px; font-size: 20px; line-height: 1.6; color: var(--text); }
+.hero__val { flex: 0 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding-bottom: 6px; }
+.hero__val p { font: 12px/1.7 var(--mono); color: var(--svag); text-align: center; }
+.bildyta { position: relative; margin-top: 56px; }
+.bildyta > img { display: block; width: 88%; height: auto; aspect-ratio: 1024 / 508; object-fit: cover; border-radius: 10px; box-shadow: 0 0 0 1px rgba(27, 26, 21, .1), 0 30px 70px rgba(27, 26, 21, .18); }
+.mobil { position: absolute; right: 0; top: 70px; width: 250px; padding: 12px; background: var(--ink); border-radius: 38px; box-shadow: 0 30px 60px rgba(27, 26, 21, .32); }
+.mobil > div { background: var(--papper); border-radius: 28px; padding: 26px 18px 22px; display: flex; flex-direction: column; gap: 14px; }
+.mobil__rad { display: flex; justify-content: space-between; font: 11px var(--mono); letter-spacing: .08em; color: var(--svag); }
+.mobil__rad span:last-child { color: var(--teal); }
+.mobil__fraga { font-size: 19px; font-weight: 700; line-height: 1.2; }
+.mobil__lapp { min-height: 92px; padding: 14px; border-radius: 14px; background: #D8CBE8; font-size: 16px; line-height: 1.4; transform: rotate(-1deg); }
+.mobil__lapp::after { content: ""; display: inline-block; width: 2px; height: 18px; margin-left: 2px; vertical-align: -3px; background: var(--ink); }
+.mobil__knapp { display: flex; justify-content: center; align-items: center; min-height: 44px; border-radius: 6px; background: var(--teal); color: #FFFFFF; font-weight: 600; font-size: 15px; }
+.mobil__namn { text-align: center; font: 11px var(--mono); color: var(--svag); }
+.qr { position: absolute; left: -16px; bottom: -36px; display: flex; gap: 14px; align-items: center; padding: 14px 18px 14px 14px; background: var(--papper); border-radius: 10px; box-shadow: 0 16px 36px rgba(27, 26, 21, .18); transform: rotate(-2deg); }
+.qr svg { width: 64px; height: 64px; }
+.qr div { display: flex; flex-direction: column; gap: 4px; font-family: var(--mono); }
+.qr div span:first-child { font-size: 11px; letter-spacing: .1em; color: var(--svag); }
+.qr div span:last-child { font-size: 24px; font-weight: 600; letter-spacing: .08em; }
+@media (max-width: 760px) {
+  .bildyta { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+  .bildyta > img { width: 100%; }
+  .mobil { position: static; width: min(250px, 100%); }
+  .qr { position: static; transform: none; }
+}
+
+/* Prova själv */
+.prova { background: var(--ink); color: #EFE9DA; margin-top: 64px; }
+.prova > div { padding-block: clamp(72px, 9vw, 104px); }
+.prova__topp { display: flex; flex-wrap: wrap; gap: 20px 56px; align-items: flex-end; justify-content: space-between; margin-bottom: 36px; }
+.prova__topp > div { max-width: 640px; display: flex; flex-direction: column; gap: 14px; }
+.prova .ogon { color: #A8A28C; }
+.prova h2 { color: var(--papper); }
+.prova__topp > p { max-width: 400px; font-size: 17px; line-height: 1.6; color: #B9B39C; }
+.tavla { background: var(--bg); color: var(--ink); border-radius: 12px; padding: clamp(16px, 2.4vw, 24px); display: flex; flex-direction: column; gap: 20px; }
+.tavla__topp { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
+.tavla__namn { display: flex; flex-direction: column; gap: 4px; }
+.tavla__namn p:first-child { font: 12px var(--mono); letter-spacing: .1em; color: var(--svag); }
+.tavla__namn p:first-child span { color: var(--teal); }
+.tavla__namn p:last-child { font-size: 22px; font-weight: 700; }
+.reglage { display: flex; flex-wrap: wrap; gap: 8px; }
+.reglage button { min-height: 46px; padding: 0 18px; border-radius: 6px; cursor: pointer; font: 600 15px var(--sans); display: inline-flex; gap: 8px; align-items: center; background: transparent; border: 1.5px solid rgba(27, 26, 21, .25); color: var(--ink); }
+.reglage svg { width: 16px; height: 16px; }
+.reglage [data-ny] { background: var(--teal); border-color: var(--teal); color: #FFFFFF; }
+.reglage [data-ny]:disabled { background: rgba(27, 26, 21, .08); border-color: transparent; color: var(--svag); cursor: default; }
+.reglage [data-analys] { background: var(--papper); }
+.reglage [data-analys][aria-pressed="true"] { background: var(--orange); border-color: var(--orange); }
+.tavla__ytor { display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch; }
+.kolumn { flex: 1 1 230px; min-width: 0; min-height: 330px; padding: 16px; background: var(--kolumn); border: 1px solid rgba(27, 26, 21, .12); border-radius: 6px; display: flex; flex-direction: column; gap: 12px; }
+.kolumn__lappar { display: flex; flex-direction: column; gap: 12px; }
+.kolumn h3 { margin-bottom: 4px; font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
+.lapp { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 14px; box-shadow: 0 4px 10px rgba(27, 26, 21, .08); animation: in .35s ease-out; }
+.lapp--ny { box-shadow: 0 0 0 3px var(--orange), 0 8px 18px rgba(27, 26, 21, .14); }
+.lapp span:first-child { font-size: 16px; line-height: 1.35; }
+.lapp span:last-child { font: 12px var(--mono); color: var(--svag); }
+@keyframes in { from { opacity: 0; transform: translateY(8px) scale(.96) rotate(var(--v)); } to { opacity: 1; transform: rotate(var(--v)); } }
+.lapp { transform: rotate(var(--v)); }
+@media (prefers-reduced-motion: reduce) { .lapp { animation: none; } }
+.sidopanel { flex: 0 1 250px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+@media (max-width: 760px) { .sidopanel { flex-basis: 100%; } .kolumn { min-height: 150px; } }
+.raknare { padding: 16px; background: var(--kolumn); border: 1px solid rgba(27, 26, 21, .12); border-radius: 6px; }
+.raknare p { font: 12px var(--mono); letter-spacing: .1em; color: var(--svag); }
+.raknare div { margin-top: 12px; height: 6px; border-radius: 3px; background: rgba(27, 26, 21, .1); }
+.raknare div span { display: block; height: 6px; border-radius: 3px; background: var(--teal); transition: width .3s; }
+.insikter { flex-grow: 1; padding: 16px; background: var(--papper); border: 1.5px solid var(--ink); border-radius: 6px; display: flex; flex-direction: column; gap: 10px; }
+.insikter > p:first-child { font: 12px var(--mono); letter-spacing: .1em; }
+.insikter ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.insikter li { display: flex; gap: 8px; font-size: 15px; line-height: 1.4; }
+.insikter li::before { content: ""; flex-shrink: 0; width: 8px; height: 8px; margin-top: 6px; background: var(--teal); }
+.insikter__steg { margin-top: 6px; padding: 10px 12px; background: var(--persika); font-size: 14px; line-height: 1.45; }
+.insikter__tom { font-size: 14px; line-height: 1.5; color: var(--svag); }
+.prova__not { margin-top: 14px; font-size: 13px; color: #A39E88; }
+
+/* Så funkar det */
+.roller { padding-block: clamp(72px, 9vw, 104px) 88px; }
+.roller__topp { max-width: 720px; margin-bottom: 40px; display: flex; flex-direction: column; gap: 14px; }
+.roller ol { list-style: none; margin: 0 0 48px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); border-top: 1.5px solid var(--ink); }
+.roller ol li { padding: 28px 28px 8px 0; display: flex; flex-direction: column; gap: 10px; }
+.roller ol li > span { font: 600 14px var(--mono); color: #A04B14; }
+.roller ol h3 { font-size: 26px; }
+.roller ol p { font-size: 16px; line-height: 1.6; color: var(--tyst); }
+.kort { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 22px; }
+.kort > div { padding: clamp(24px, 4vw, 36px); border-radius: 12px; display: flex; flex-direction: column; gap: 16px; }
+.kort__rubrik { display: flex; gap: 14px; align-items: center; }
+.kort__rubrik span { flex-shrink: 0; display: flex; width: 52px; height: 52px; border-radius: 50%; align-items: center; justify-content: center; }
+.kort__rubrik svg { width: 24px; height: 24px; }
+.kort h3 { font-size: 30px; }
+.kort p { font-size: 17px; line-height: 1.6; }
+.kort--leder { background: var(--mint); } .kort--leder .kort__rubrik span { background: var(--teal); } .kort--leder p { color: #34362C; }
+.kort--deltar { background: var(--aprikos); } .kort--deltar .kort__rubrik span { background: var(--orange); } .kort--deltar p { color: #4A3424; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips span { padding: 8px 12px; border-radius: 4px; background: var(--papper); border: 1px solid rgba(27, 26, 21, .15); font-size: 14px; }
+.chips span:first-child { background: var(--teal); border-color: var(--teal); color: #FFFFFF; font-weight: 600; }
+.kod-rutor { display: flex; flex-wrap: wrap; gap: 6px; }
+.kod-rutor span { display: flex; width: 44px; height: 54px; align-items: center; justify-content: center; background: var(--papper); border-radius: 6px; font: 600 22px var(--mono); }
+
+/* Remsan */
+.remsa { border-block: 1.5px solid var(--ink); }
+.remsa > div { padding-block: 56px; display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: center; justify-content: space-between; }
+.remsa > div > p:first-child { font-size: 15px; color: var(--svag); max-width: 240px; }
+.remsa__ord { display: flex; flex-wrap: wrap; gap: 8px clamp(16px, 3vw, 36px); font-size: clamp(28px, 4vw, 44px); font-weight: 700; letter-spacing: -.03em; }
+
+/* Priser */
+.priser { padding-block: clamp(72px, 9vw, 104px) 96px; }
+.priser__topp { display: flex; flex-wrap: wrap; gap: 20px 48px; align-items: flex-end; justify-content: space-between; margin-bottom: 40px; }
+.priser__topp > div:first-child { max-width: 640px; display: flex; flex-direction: column; gap: 14px; }
+.period { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1.5px solid var(--ink); border-radius: 8px; }
+.period button { min-height: 44px; padding: 8px 16px; border-radius: 5px; border: none; cursor: pointer; font: 600 15px var(--sans); background: transparent; color: var(--ink); }
+.period button[aria-pressed="true"] { background: var(--ink); color: var(--papper); }
+.planer { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 22px; align-items: stretch; }
+.plan { padding: clamp(24px, 4vw, 36px); background: var(--papper); border: 1.5px solid rgba(27, 26, 21, .15); border-radius: 12px; display: flex; flex-direction: column; gap: 16px; }
+.plan h3 { font: 400 13px var(--mono); letter-spacing: .12em; }
+.plan__belopp { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
+.plan__belopp strong { font-size: clamp(52px, 6vw, 64px); font-weight: 700; letter-spacing: -.04em; line-height: 1; }
+.plan__belopp span { font-size: 17px; color: var(--svag); }
+.plan > p:not(.plan__belopp) { font-size: 16px; color: var(--tyst); }
+.plan ul { list-style: none; margin: 0; padding: 18px 0 0; border-top: 1px solid rgba(27, 26, 21, .12); display: flex; flex-direction: column; gap: 10px; }
+.plan li { display: flex; gap: 10px; align-items: flex-start; font-size: 16px; line-height: 1.5; }
+.plan li::before { content: ""; flex-shrink: 0; width: 10px; height: 10px; margin-top: 7px; background: var(--teal); }
+.plan .knapp { margin-top: auto; }
+.plan--pro { background: var(--teal); color: #FFFFFF; border: none; box-shadow: 0 24px 50px rgba(23, 79, 67, .28); }
+.plan--pro h3, .plan--pro .plan__belopp span { color: #BFE0D4; }
+.plan--pro > p:not(.plan__belopp) { color: #D5E9E1; }
+.plan--pro ul { border-top-color: rgba(255, 255, 255, .16); }
+.plan--pro li::before { background: var(--orange); }
+.priser__fot { margin-top: 22px; font-size: 16px; }
+
+/* Frågor */
+.fragor { max-width: 860px; margin: 0 auto; padding: 0 var(--marg) clamp(72px, 9vw, 104px); }
+.fragor h2 { font-size: clamp(34px, 4.4vw, 48px); line-height: 1.06; margin-bottom: 28px; }
+.fragor__lista { display: flex; flex-direction: column; gap: 10px; }
+.fragor details { background: var(--papper); border: 1px solid rgba(27, 26, 21, .12); border-radius: 8px; }
+.fragor summary { min-height: 64px; display: flex; gap: 16px; align-items: center; justify-content: space-between; padding: 20px 24px; font: 600 18px var(--sans); cursor: pointer; list-style: none; }
+.fragor summary::-webkit-details-marker { display: none; }
+.fragor summary svg { width: 20px; height: 20px; flex-shrink: 0; transition: transform .2s; }
+.fragor details[open] summary svg { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .fragor summary svg { transition: none; } }
+.fragor details p { padding: 0 24px 22px; font-size: 16px; line-height: 1.65; color: var(--tyst); }
+
+/* Avslutet */
+.avslut { background: var(--teal); color: #FFFFFF; }
+.avslut > div { padding-block: clamp(64px, 8vw, 88px); display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: center; justify-content: space-between; }
+.avslut__text { flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.avslut h2 { font-size: clamp(38px, 5.4vw, 60px); line-height: 1.02; }
+.avslut p { max-width: 560px; font-size: 19px; line-height: 1.6; color: #CFE3DB; }
+.avslut__knappar { flex: 0 1 320px; display: flex; flex-direction: column; gap: 12px; }
+.avslut__knappar .knapp--orange { min-height: 60px; font-size: 17px; }
+.avslut__knappar .knapp--linje { color: #FFFFFF; border-color: rgba(255, 255, 255, .5); }
+
+/* Sidfot */
+.sf { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: center; padding-top: 32px; padding-bottom: 56px; font-size: 14px; color: var(--svag); }
+.sf ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.sf a { color: var(--svag); min-height: 44px; display: inline-flex; align-items: center; }
+</style>
+
+<header class="sh inre">
+  <a class="sh__logga" href="#innehall"><img src="ikon" sizes="44px" width="44" height="44" alt=""><span>Sparkboard<span class="punkt">.</span></span></a>
+  <nav aria-label="Sidans delar">
+    <a href="#prova">Prova</a>
+    <a href="#roller">Så funkar det</a>
+    <a href="#priser">Priser</a>
+    <a href="#fragor">Frågor</a>
+    <a class="kod" href="{{lankar.deltagare}}">Gå med med kod</a>
+    <a class="knapp knapp--teal knapp--liten" href="{{lankar.skapa}}">Skapa workshop</a>
+  </nav>
+</header>
+
+<main id="innehall">
+  <section class="hero inre" aria-labelledby="hero-rubrik">
+    <div class="hero__topp">
+      <div class="hero__text">
+        <p class="ogon">Sparkboard · digitala workshops i realtid</p>
+        <h1 id="hero-rubrik">Gör mötet till mer än ett samtal<span class="punkt">.</span></h1>
+        <p class="hero__ingress">Alla skriver sina idéer på digitala lappar samtidigt, och du ser dem dyka upp på tavlan. Deltagarna går med via kod eller QR-kod, utan konto, och svaren finns kvar efter mötet.</p>
+      </div>
+      <div class="hero__val">
+        <a class="knapp knapp--teal" href="{{lankar.skapa}}">Skapa din första workshop gratis<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a class="knapp knapp--linje" href="{{lankar.deltagare}}">Jag har fått en kod</a>
+        <p>0 kr · upp till 5 deltagare · inget konto för deltagarna</p>
+      </div>
+    </div>
+    <div class="bildyta">
+      <img src="bild:01-webb.webp" sizes="(min-width: 1240px) 1060px, 88vw" alt="Facilitatorns vy av workshopen Strategi och prioriteringar 2026 med lappar i tre kolumner">
+      <div class="mobil" aria-hidden="true">
+        <div>
+          <p class="mobil__rad"><span>KOD · PLAN26</span><span>● Ansluten</span></p>
+          <p class="mobil__fraga">Vad hindrar oss?</p>
+          <p class="mobil__lapp">Otydligt ägarskap</p>
+          <span class="mobil__knapp">Skicka lapp</span>
+          <p class="mobil__namn">Du skriver som Lina</p>
+        </div>
+      </div>
+      <div class="qr" aria-hidden="true">
+        <svg viewBox="0 0 21 21" shape-rendering="crispEdges"><rect width="21" height="21" fill="#FBF8F0"/><path fill="#1B1A15" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#FBF8F0" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#1B1A15" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM8 0h1v2H8zM10 1h2v1h-2zM9 3h2v2H9zM12 4h1v3h-1zM8 6h2v1H8zM0 8h2v1H0zM3 8h3v1H3zM8 8h1v3H8zM10 8h3v1h-3zM14 8h2v2h-2zM18 8h3v1h-3zM1 10h2v2H1zM5 10h2v1H5zM10 10h1v3h-1zM12 10h2v1h-2zM16 11h3v1h-3zM20 10h1v3h-1zM3 12h4v1H3zM12 12h1v2h-1zM14 13h2v1h-2zM8 14h2v1H8zM17 14h2v2h-2zM9 16h3v1H9zM13 15h1v3h-1zM15 17h2v1h-2zM8 18h1v3H8zM10 19h3v1h-3zM18 18h1v1h-1zM15 19h2v2h-2zM19 20h2v1h-2z"/></svg>
+        <div><span>SKANNA ELLER SKRIV</span><span>PLAN26</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="prova" id="prova" aria-labelledby="prova-rubrik">
+    <div class="inre">
+      <div class="prova__topp">
+        <div><p class="ogon">Prova själv</p><h2 class="sb-h2" id="prova-rubrik">Lapparna dyker upp medan folk skriver</h2></div>
+        <p>Låt deltagarna skriva en i taget, och be sedan om en sammanställning. Precis som i ett riktigt möte, fast utan väggen full av papper.</p>
+      </div>
+      <div class="tavla" data-tavla>
+        <div class="tavla__topp">
+          <div class="tavla__namn"><p><span>●</span> AKTIV · KOD PLAN26</p><p>Strategi och prioriteringar 2026</p></div>
+          <div class="reglage" data-reglage hidden>
+            <button type="button" data-ny><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Nästa deltagare skriver</span></button>
+            <button type="button" data-analys aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>Analysera</button>
+            <button type="button" data-om>Börja om</button>
+          </div>
+        </div>
+        <div class="tavla__ytor">
+          <div class="kolumn"><h3>Vad fungerar bra idag?</h3><div class="kolumn__lappar" data-kolumn="0"></div></div>
+          <div class="kolumn"><h3>Vad hindrar oss?</h3><div class="kolumn__lappar" data-kolumn="1"></div></div>
+          <div class="kolumn"><h3>Vad ska vi prioritera 2026?</h3><div class="kolumn__lappar" data-kolumn="2"></div></div>
+          <div class="sidopanel">
+            <div class="raknare"><p>LAPPAR · <span data-antal>4</span> AV 8</p><div><span data-stapel style="width: 50%"></span></div></div>
+            <div class="insikter" aria-live="polite">
+              <p>INSIKTER</p>
+              <div data-insikter hidden>
+                <ul><li>Fokus och ägarskap återkommer</li><li>Stark grund i kundrelationerna</li><li>Tre teman hittade</li></ul>
+                <p class="insikter__steg"><strong>Nästa steg:</strong> utse en ägare per kärnområde och följ upp varje månad.</p>
+              </div>
+              <p class="insikter__tom" data-tom>Tryck på Analysera när lapparna är på plats, så grupperas de i teman.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="prova__not">En förenklad demo. I Sparkboard skriver deltagarna från sina egna telefoner.</p>
+    </div>
+  </section>
+
+  <section class="roller inre" id="roller" aria-labelledby="roller-rubrik">
+    <div class="roller__topp"><p class="ogon">Så funkar det</p><h2 class="sb-h2" id="roller-rubrik">Från idé till insikt på några minuter</h2></div>
+    <ol>
+      <li><span>01</span><h3>Skapa en workshop</h3><p>Skriv frågorna du vill ha svar på. Du får en kod att dela.</p></li>
+      <li><span>02</span><h3>Deltagarna ansluter</h3><p>De skannar QR-koden eller skriver in koden på telefonen eller datorn. Inget konto behövs.</p></li>
+      <li><span>03</span><h3>Få insikter</h3><p>Lapparna samlas i realtid. Analysstödet hittar teman och föreslår nästa steg.</p></li>
+    </ol>
+    <div class="kort">
+      <div class="kort--leder">
+        <div class="kort__rubrik"><span><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span><h3>Du som leder</h3></div>
+        <p>Allt du behöver framför gruppen ligger på samma skärm.</p>
+        <p class="chips" aria-label="Exempel på knappar för den som leder"><span>Starta timer</span><span>Nästa board</span><span>Analysera</span><span>Exportera PDF</span><span>Helskärm</span></p>
+      </div>
+      <div class="kort--deltar">
+        <div class="kort__rubrik"><span><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></span><h3>Du som deltar</h3></div>
+        <p>Ingen app att ladda ned och inget konto att skapa. Skanna koden, skriv din lapp och se den hamna på tavlan.</p>
+        <p class="kod-rutor" aria-label="Koden PLAN26"><span>P</span><span>L</span><span>A</span><span>N</span><span>2</span><span>6</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="remsa" aria-label="Användningsområden">
+    <div class="inre">
+      <p>Byggt för möten i hela Norden</p>
+      <p class="remsa__ord"><span>Workshops</span><span class="punkt" aria-hidden="true">·</span><span>Utbildningar</span><span class="punkt" aria-hidden="true">·</span><span>Teamträffar</span></p>
+    </div>
+  </section>
+
+  <section class="priser inre" id="priser" aria-labelledby="priser-rubrik">
+    <div class="priser__topp">
+      <div><p class="ogon">Priser</p><h2 class="sb-h2" id="priser-rubrik">Börja gratis. Växla upp när gruppen växer.</h2></div>
+      <div class="period" role="group" aria-label="Betala per månad eller per år" data-period hidden>
+        <button type="button" aria-pressed="true" data-per="man">Per månad</button>
+        <button type="button" aria-pressed="false" data-per="ar">Per år · spara 238 kr</button>
+      </div>
+    </div>
+    <div class="planer">
+      <div class="plan">
+        <h3>SPARKBOARD FREE</h3>
+        <p class="plan__belopp"><strong>0 kr</strong><span>för alltid</span></p>
+        <p>För att testa och köra enstaka workshops.</p>
+        <ul><li>En aktiv workshop åt gången</li><li>Upp till 5 deltagare per workshop</li><li>Egna frågor och boards</li><li>Lappar i realtid, svaren sparas</li></ul>
+        <a class="knapp knapp--linje" href="{{lankar.skapa}}">Kom igång gratis</a>
+      </div>
+      <div class="plan plan--pro">
+        <h3>SPARKBOARD PRO</h3>
+        <p class="plan__belopp"><strong data-man="99 kr" data-ar="950 kr">99 kr</strong><span data-man="i månaden" data-ar="per år">i månaden</span></p>
+        <p data-man="Full tillgång, månad för månad." data-ar="Hela året för den som leder workshops ofta. Du sparar 238 kr, drygt två månader.">Full tillgång, månad för månad.</p>
+        <ul><li>Obegränsat med workshops</li><li>Obegränsat med deltagare</li><li>Sammanställningar och analysstöd</li><li>Export till Excel och PDF</li><li>Prioriterad support</li></ul>
+        <a class="knapp knapp--orange" href="{{lankar.skapa}}">Uppgradera till Pro</a>
+      </div>
+    </div>
+    <p class="priser__fot">Flera som leder workshops i samma organisation? <a href="mailto:kontakt@criteroconsulting.se">Hör av er</a>, så hittar vi ett upplägg.</p>
+  </section>
+
+  <section class="fragor" id="fragor" aria-labelledby="fragor-rubrik">
+    <h2 id="fragor-rubrik">Vanliga frågor</h2>
+    <div class="fragor__lista">
+      <details open><summary>Behöver deltagarna ladda ned något?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Nej. De går med i webbläsaren med koden eller QR-koden, på telefonen eller datorn. Inget konto behövs.</p></details>
+      <details><summary>Hur många kan vara med?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Upp till fem deltagare per workshop i gratisversionen. Med Pro finns ingen gräns.</p></details>
+      <details><summary>Finns svaren kvar efter mötet?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Ja. Svaren sparas i workshopen, så du kan gå tillbaka till dem efter mötet.</p></details>
+      <details><summary>Vad gör analysstödet?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Det sammanfattar idéerna, hittar teman som återkommer och föreslår nästa steg. Sammanställningarna ingår i Pro.</p></details>
+      <details><summary>Går det att köra på engelska?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Ja. Sparkboard finns på svenska och engelska, och du väljer språk med ett klick.</p></details>
+      <details><summary>Vem står bakom Sparkboard?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Critero Consulting AB i Sverige. Hör gärna av dig till <a href="mailto:kontakt@criteroconsulting.se">kontakt@criteroconsulting.se</a>.</p></details>
+    </div>
+  </section>
+
+  <section class="avslut" aria-labelledby="avslut-rubrik">
+    <div class="inre">
+      <div class="avslut__text">
+        <h2 id="avslut-rubrik">Nästa möte kan sluta med en plan, inte bara en känsla<span class="punkt">.</span></h2>
+        <p>Skapa en workshop på ett par minuter och dela koden. Det kostar ingenting att prova med en mindre grupp.</p>
+      </div>
+      <div class="avslut__knappar">
+        <a class="knapp knapp--orange" href="{{lankar.skapa}}">Skapa din första workshop</a>
+        <a class="knapp knapp--linje" href="{{lankar.deltagare}}">Gå med i en workshop</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="sf inre">
+  <p>© 2026 Critero Consulting AB</p>
+  <ul>
+    <li><a href="{{lankar.integritet}}">Integritetspolicy</a></li>
+    <li><a href="{{lankar.villkor}}">Användarvillkor</a></li>
+    <li><a href="{{lankar.cookies}}">Cookies</a></li>
+    <li><a href="mailto:kontakt@criteroconsulting.se">Kontakt</a></li>
+    <li><a href="https://appar.critero.se/">Fler appar från Critero</a></li>
+  </ul>
+</footer>
+
+<script>
+(() => {
+  const vaxla = (knappar, nyckel, visa) => {
+    for (const knapp of knappar) knapp.addEventListener("click", () => {
+      for (const k of knappar) k.setAttribute("aria-pressed", String(k === knapp));
+      visa(knapp.dataset[nyckel]);
+    });
+  };
+  const period = document.querySelector("[data-period]");
+  period.hidden = false;
+  vaxla([...period.querySelectorAll("button")], "per", (p) => { for (const e of document.querySelectorAll("[data-man]")) e.textContent = e.dataset[p]; });
+
+  // Demotavlan: lapparna kommer i tur och ordning, analysen visas när minst fem finns.
+  const lappar = [
+    [0, "Tydliga mål för kvartalet", "Anna", "#F3D6DE", -1.5],
+    [1, "För många parallella projekt", "Erik", "#D8CBE8", 1],
+    [2, "Fokus på tre kärnområden", "Anna", "#FDD6BF", -1],
+    [0, "Snabba beslut i teamet", "Johan", "#FDD6BF", 1.2],
+    [1, "Otydligt ägarskap", "Lina", "#E6DCEF", -0.8],
+    [2, "Gemensam uppföljning varje månad", "Omar", "#F3D6DE", 0.8],
+    [0, "Bra kundrelationer", "Sara", "#C9D7EC", -0.6],
+    [2, "Kompetensutveckling", "Sara", "#C9D7EC", 1.4]
+  ];
+  const tavla = document.querySelector("[data-tavla]");
+  const kolumner = [...tavla.querySelectorAll("[data-kolumn]")];
+  const ny = tavla.querySelector("[data-ny]"), analysKnapp = tavla.querySelector("[data-analys]");
+  let antal = 4, analys = false;
+  const rita = (animera) => {
+    for (const k of kolumner) k.replaceChildren();
+    lappar.slice(0, antal).forEach(([kol, text, vem, farg, vinkel], i) => {
+      const el = document.createElement("div");
+      el.className = "lapp" + (i === antal - 1 ? " lapp--ny" : "");
+      el.style.background = farg;
+      el.style.setProperty("--v", vinkel + "deg");
+      if (!animera || i !== antal - 1) el.style.animation = "none";
+      const t = document.createElement("span"); t.textContent = text;
+      const v = document.createElement("span"); v.textContent = vem;
+      el.append(t, v);
+      kolumner[kol].append(el);
+    });
+    tavla.querySelector("[data-antal]").textContent = antal;
+    tavla.querySelector("[data-stapel]").style.width = Math.round(antal / lappar.length * 100) + "%";
+    const fullt = antal >= lappar.length;
+    ny.disabled = fullt;
+    ny.querySelector("span").textContent = fullt ? "Alla har skrivit" : "Nästa deltagare skriver";
+    analysKnapp.setAttribute("aria-pressed", String(analys));
+    const visa = analys && antal >= 5;
+    tavla.querySelector("[data-insikter]").hidden = !visa;
+    tavla.querySelector("[data-tom]").hidden = visa;
+  };
+  ny.addEventListener("click", () => { antal = Math.min(lappar.length, antal + 1); rita(true); });
+  analysKnapp.addEventListener("click", () => { analys = !analys; rita(false); });
+  tavla.querySelector("[data-om]").addEventListener("click", () => { antal = 1; analys = false; rita(true); });
+  tavla.querySelector("[data-reglage]").hidden = false;
+  rita(false);
+})();
+</script>

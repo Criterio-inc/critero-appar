@@ -1,0 +1,360 @@
+<style>
+@font-face { font-family: "Newsreader"; src: url("/assets/fonts/Newsreader-Variable.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url("/assets/fonts/Newsreader-Italic-Variable.woff2") format("woff2"); font-weight: 200 800; font-style: italic; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("/assets/fonts/Figtree-Variable.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+
+:root {
+  --bg: #F6F1E7; --papper: #FDFAF3; --ink: #26231C; --text: #463F31; --tyst: #544E40; --svag: #6A6353;
+  --gron: #3F7355; --morkgron: #2C5540; --tegel: #A9502C; --tegel-ljus: #E9A77F; --salvia: #E9EFE6;
+  --serif: "Newsreader", Georgia, serif; --sans: "Figtree", "Segoe UI", system-ui, sans-serif;
+  --max: 1240px; --marg: clamp(20px, 4vw, 32px);
+}
+body { background: var(--bg); color: var(--ink); font: 17px/1.55 var(--sans); }
+a { color: var(--ink); text-underline-offset: 3px; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: -.02em; line-height: 1.15; }
+em { font-style: italic; color: var(--gron); }
+.inre { max-width: var(--max); margin: 0 auto; padding-inline: var(--marg); }
+.ogon { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gron); }
+.rf-h2 { font-size: clamp(36px, 5vw, 56px); line-height: 1.04; }
+
+.knapp { display: inline-flex; gap: 10px; align-items: center; justify-content: center; min-height: 56px; padding: 0 26px; border-radius: 12px; border: none; text-decoration: none; font: 600 16px var(--sans); cursor: pointer; transition: transform .15s ease; }
+.knapp:hover { transform: translateY(-1px); }
+.knapp--gron { background: var(--gron); color: #FFFFFF; box-shadow: 0 10px 24px rgba(44, 85, 64, .28); }
+.knapp--papper { background: var(--papper); color: var(--ink); border: 1px solid rgba(38, 35, 28, .16); }
+.knapp--liten { min-height: 46px; padding: 0 20px; font-size: 15px; }
+.knapp svg { width: 18px; height: 18px; flex-shrink: 0; }
+@media (prefers-reduced-motion: reduce) { .knapp { transition: none; } .knapp:hover { transform: none; } }
+
+/* Sidhuvud */
+.sh { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; justify-content: space-between; padding-block: 22px; }
+.sh__logga { display: flex; gap: 12px; align-items: center; text-decoration: none; }
+.sh__logga img { width: 44px; height: 44px; border-radius: 10px; }
+.sh__logga span { font-size: 22px; font-weight: 700; letter-spacing: -.01em; }
+.sh nav { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; font-size: 16px; font-weight: 500; }
+.sh nav > a:not(.knapp) { padding: 10px 14px; min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; border-radius: 10px; }
+.sh nav > a:not(.knapp):hover { background: rgba(38, 35, 28, .06); }
+.sh nav .knapp { margin-left: 8px; }
+@media (max-width: 980px) { .sh nav > a:not(.knapp) { display: none; } }
+@media (max-width: 440px) { .sh { column-gap: 10px; } .sh__logga { gap: 10px; } .sh__logga img { width: 38px; height: 38px; } .sh__logga span { font-size: 17px; } .sh nav .knapp { margin-left: 0; padding: 0 12px; font-size: 14px; } }
+
+/* Hero */
+.hero { padding-top: 48px; text-align: center; }
+.hero__text { max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 26px; align-items: center; }
+.hero h1 { font-size: clamp(50px, 8vw, 96px); line-height: .98; }
+.hero__ingress { max-width: 720px; font-size: clamp(18px, 2vw, 21px); line-height: 1.6; color: var(--text); }
+.knapprad { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.hero__fakta { font-size: 15px; color: var(--svag); }
+.hero__fakta strong { color: var(--gron); }
+.hero__bild { position: relative; max-width: 1080px; margin: 64px auto 0; }
+.hero__bild > img { display: block; width: 100%; height: auto; aspect-ratio: 1024 / 514; object-fit: cover; border-radius: 16px; box-shadow: 0 0 0 1px rgba(38, 35, 28, .08), 0 40px 80px rgba(38, 35, 28, .18); }
+.karaktar { position: absolute; left: -70px; top: 38%; width: 260px; padding: 18px; background: var(--papper); border-radius: 14px; box-shadow: 0 20px 44px rgba(38, 35, 28, .2); text-align: left; transform: rotate(-3deg); }
+.karaktar p:first-child { margin-bottom: 10px; display: flex; gap: 10px; align-items: center; font-weight: 700; font-size: 15px; }
+.karaktar p:first-child span { display: flex; width: 32px; height: 32px; border-radius: 50%; background: #F1D9CF; color: #A24C2C; align-items: center; justify-content: center; font-size: 12px; }
+.karaktar p:last-child { font: 15px/1.45 var(--serif); color: var(--text); }
+@media (max-width: 1240px) { .karaktar { left: -12px; top: auto; bottom: -44px; } .hero__bild { margin-bottom: 44px; } }
+@media (max-width: 640px) { .karaktar { position: static; width: auto; max-width: 300px; margin: -28px 0 0 12px; } .hero__bild { margin-bottom: 0; } }
+
+/* Alternativa formuleringar */
+.alt { display: flex; flex-wrap: wrap; gap: 48px 72px; align-items: center; padding-block: clamp(88px, 11vw, 136px) clamp(72px, 9vw, 104px); }
+.alt__text { flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+.alt__text > p:not(.ogon), .manus__text > p:not(.ogon), .pris__text > p:not(.ogon) { font-size: 18px; line-height: 1.65; color: var(--text); }
+.alt__ruta { flex: 1 1 560px; min-width: 0; padding: clamp(24px, 4vw, 40px) clamp(22px, 4vw, 44px); background: var(--papper); border-radius: 20px; box-shadow: 0 24px 60px rgba(38, 35, 28, .10); display: flex; flex-direction: column; gap: 22px; }
+.alt__kalla { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--svag); }
+.alt__stycke { font: clamp(20px, 2.4vw, 25px)/1.55 var(--serif); }
+.alt__stycke mark { background: #ECE3CF; color: var(--ink); padding: 2px 4px; border-radius: 4px; transition: background .3s; }
+.alt__stycke mark.forslag { background: #D6E6D9; }
+@media (prefers-reduced-motion: reduce) { .alt__stycke mark { transition: none; } }
+.alt__knappar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.alt__knappar .knapp { min-height: 48px; padding: 0 20px; font-size: 15px; }
+.alt__knappar svg { width: 16px; height: 16px; }
+.alt__knappar output { margin-left: auto; font-size: 14px; color: var(--svag); }
+.alt__not { font-size: 13px; color: var(--svag); }
+
+/* Verktygen */
+.papper { background: var(--papper); }
+.verktyg { max-width: 1040px; margin: 0 auto; padding: clamp(72px, 9vw, 104px) var(--marg); }
+.verktyg__topp { text-align: center; margin-bottom: 44px; display: flex; flex-direction: column; gap: 14px; align-items: center; }
+.verktyg__topp h2 { max-width: 760px; }
+.verktyg ol { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+.verktyg li { display: flex; gap: 16px; align-items: baseline; padding: 22px 0; }
+.verktyg li + li { border-top: 1px solid rgba(38, 35, 28, .12); }
+.verktyg li > span { flex-shrink: 0; width: 36px; font: 20px var(--serif); color: var(--tegel); }
+.verktyg li > div { flex: 1; min-width: 0; }
+.verktyg h3 { font-size: clamp(24px, 2.6vw, 28px); }
+.verktyg li p { margin-top: 6px; font-size: 16px; line-height: 1.55; color: var(--tyst); }
+
+/* Ta med ditt manus */
+.manus { display: flex; flex-wrap: wrap; gap: 48px 72px; align-items: center; padding-block: clamp(72px, 9vw, 104px); }
+.manus__bild { flex: 1 1 520px; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap; padding: 44px 24px; background: var(--salvia); border-radius: 28px; }
+.fil { width: 150px; height: 190px; padding: 18px 16px; background: var(--papper); border-radius: 6px 22px 6px 6px; box-shadow: 0 14px 30px rgba(38, 35, 28, .14); display: flex; flex-direction: column; gap: 8px; transform: rotate(-4deg); }
+.fil > span:first-child { align-self: flex-start; padding: 3px 8px; border-radius: 4px; background: #2B579A; color: #FFFFFF; font-size: 11px; font-weight: 700; }
+.fil i { display: block; height: 6px; border-radius: 3px; background: #E3DDCF; }
+.fil > span:last-child { margin-top: auto; font-size: 13px; font-weight: 600; }
+.pil { width: 56px; height: 24px; }
+.delar { display: flex; flex-direction: column; gap: 10px; }
+.delar span { display: flex; gap: 12px; align-items: center; min-width: 210px; padding: 14px 16px; background: var(--papper); border-radius: 12px; box-shadow: 0 8px 18px rgba(38, 35, 28, .08); font-weight: 600; }
+.delar span::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--f); }
+.manus__text { flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+.manus__text h2 { font-size: clamp(36px, 4.8vw, 52px); line-height: 1.05; }
+.manus__text p.liten { font-size: 15px; color: var(--svag); }
+
+/* Demoboken */
+.demobok { padding-bottom: clamp(72px, 9vw, 104px); }
+.demobok > div { background: var(--morkgron); color: #F3EFE4; border-radius: 32px; padding: clamp(36px, 5vw, 56px) clamp(24px, 5vw, 64px); display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: center; }
+.bok { flex: 0 0 auto; width: 200px; height: 280px; border-radius: 4px 12px 12px 4px; background: linear-gradient(90deg, #1F3C2E 0 14px, #29503C 14px); box-shadow: 0 24px 50px rgba(0, 0, 0, .35); display: flex; flex-direction: column; justify-content: space-between; padding: 30px 22px 22px 36px; transform: rotate(-3deg); }
+.bok span:first-child { font: 26px/1.15 var(--serif); color: #F3EFE4; }
+.bok span:last-child { width: 40px; height: 2px; background: var(--tegel-ljus); }
+.demobok__text { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.demobok .ogon { color: #A9CDB6; }
+.demobok h2 { font-size: clamp(32px, 4vw, 44px); line-height: 1.08; color: #FFFFFF; }
+.demobok__text > p:not(.ogon):not(.kapitel) { font-size: 18px; line-height: 1.6; color: #CFE1D5; }
+.kapitel { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 8px; }
+.kapitel span { padding: 8px 14px; border-radius: 999px; background: rgba(255, 255, 255, .1); font-size: 14px; }
+.kapitel span:first-child { background: var(--gron); }
+
+/* Priset */
+.pris { max-width: 1100px; margin: 0 auto; padding: clamp(72px, 9vw, 104px) var(--marg); display: flex; flex-wrap: wrap; gap: 48px 72px; align-items: center; }
+.pris__text { flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+.pris__text p.liten { font-size: 14px; color: var(--svag); }
+.pris__ruta { flex: 1 1 420px; min-width: 0; padding: clamp(24px, 4vw, 36px); background: var(--bg); border: 1px solid rgba(38, 35, 28, .12); border-radius: 24px; display: flex; flex-direction: column; gap: 18px; }
+.period { align-self: flex-start; display: flex; gap: 4px; padding: 4px; background: var(--papper); border-radius: 12px; border: 1px solid rgba(38, 35, 28, .12); }
+.period button { min-height: 44px; padding: 8px 18px; border-radius: 9px; border: none; cursor: pointer; font: 600 15px var(--sans); background: transparent; color: var(--ink); }
+.period button[aria-pressed="true"] { background: var(--gron); color: #FFFFFF; }
+.pris__belopp { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
+.pris__belopp strong { font: 400 clamp(56px, 7vw, 72px)/1 var(--serif); }
+.pris__belopp span { font-size: 18px; color: var(--svag); }
+.pris__not { font-size: 15px; font-weight: 600; color: var(--gron); min-height: 22px; }
+.pris__ruta ul { list-style: none; margin: 0; padding: 18px 0 0; border-top: 1px solid rgba(38, 35, 28, .12); display: flex; flex-direction: column; gap: 10px; }
+.pris__ruta li { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.5; }
+.pris__ruta li::before { content: ""; flex-shrink: 0; width: 7px; height: 7px; margin-top: 8px; border-radius: 50%; background: var(--tegel); }
+.pris__ruta .knapp { margin-top: 4px; }
+
+/* Tryggt */
+.tryggt { padding-top: clamp(72px, 9vw, 104px); }
+.tryggt > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 40px; padding-block: 40px; border-top: 2px solid var(--ink); border-bottom: 1px solid rgba(38, 35, 28, .15); }
+.tryggt h3 { font-size: clamp(26px, 2.8vw, 30px); margin-bottom: 10px; }
+.tryggt p { font-size: 16px; line-height: 1.6; color: var(--tyst); }
+
+/* Vem ligger bakom */
+.om { max-width: 880px; margin: 0 auto; padding: clamp(72px, 9vw, 104px) var(--marg) 96px; }
+.om .ogon { margin-bottom: 18px; }
+.om blockquote { margin: 0; font: clamp(22px, 3vw, 30px)/1.45 var(--serif); }
+.om__namn { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; font-size: 16px; }
+.om__namn a { min-height: 44px; display: inline-flex; align-items: center; }
+
+/* Frågor */
+.fragor { max-width: 880px; margin: 0 auto; padding: 0 var(--marg) clamp(72px, 9vw, 104px); }
+.fragor h2 { font-size: clamp(34px, 4vw, 44px); line-height: 1.08; margin-bottom: 12px; }
+.fragor__lista { border-top: 1px solid rgba(38, 35, 28, .18); }
+.fragor details { border-bottom: 1px solid rgba(38, 35, 28, .18); }
+.fragor summary { min-height: 64px; display: flex; gap: 16px; align-items: center; justify-content: space-between; padding: 20px 0; font: 500 clamp(20px, 2.2vw, 23px)/1.3 var(--serif); cursor: pointer; list-style: none; }
+.fragor summary::-webkit-details-marker { display: none; }
+.fragor summary svg { width: 20px; height: 20px; flex-shrink: 0; transition: transform .2s; }
+.fragor details[open] summary svg { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .fragor summary svg { transition: none; } }
+.fragor details p { padding: 0 0 22px; font-size: 17px; line-height: 1.65; color: var(--tyst); max-width: 680px; }
+
+/* Avslutet */
+.avslut { background: var(--morkgron); color: #FFFFFF; }
+.avslut > div { max-width: 1000px; margin: 0 auto; padding: clamp(64px, 8vw, 96px) var(--marg); text-align: center; display: flex; flex-direction: column; gap: 22px; align-items: center; }
+.avslut img { width: 72px; height: 72px; border-radius: 18px; box-shadow: 0 12px 30px rgba(0, 0, 0, .3); }
+.avslut h2 { font-size: clamp(40px, 6vw, 64px); line-height: 1.02; }
+.avslut em { color: var(--tegel-ljus); }
+.avslut p { max-width: 600px; font-size: 19px; line-height: 1.6; color: #CFE1D5; }
+.avslut .knapp { background: var(--papper); color: var(--ink); min-height: 60px; padding: 0 30px; font-size: 17px; }
+
+/* Sidfot */
+.sf { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: center; padding-top: 32px; padding-bottom: 56px; font-size: 14px; color: var(--svag); }
+.sf ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.sf a { color: var(--svag); min-height: 44px; display: inline-flex; align-items: center; }
+</style>
+
+<header class="sh inre">
+  <a class="sh__logga" href="#innehall"><img src="ikon" sizes="44px" width="44" height="44" alt=""><span>Romanförfattaren</span></a>
+  <nav aria-label="Sidans delar">
+    <a href="#verktyg">Verktygen</a>
+    <a href="#manus">Ta med ditt manus</a>
+    <a href="#pris">Priset</a>
+    <a href="#om">Vem ligger bakom?</a>
+    <a class="knapp knapp--gron knapp--liten" href="{{lankar.hemsida}}">Kom igång gratis</a>
+  </nav>
+</header>
+
+<main id="innehall">
+  <section class="hero inre" aria-labelledby="hero-rubrik">
+    <div class="hero__text">
+      <p class="ogon">Skrivstöd på svenska för dig som skriver roman</p>
+      <h1 id="hero-rubrik">Att börja skriva ska vara <em>enkelt</em>.</h1>
+      <p class="hero__ingress">Idén har kanske legat och skavt i flera år, och första kapitlet finns i ett dokument som heter ”Nytt dokument (3)”. Romanförfattaren ger berättelsen ett eget hem, med ordning på kapitel, karaktärer och miljöer, och en AI som finns där när du behöver ett bollplank.</p>
+      <div class="knapprad">
+        <a class="knapp knapp--gron" href="{{lankar.hemsida}}">Kom igång gratis<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a class="knapp knapp--papper" href="#manus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3-3 3 3"/></svg>Ta med ditt manus</a>
+      </div>
+      <p class="hero__fakta"><strong>De 30 första skriver gratis för alltid.</strong> Du äger allt du skriver.</p>
+    </div>
+    <div class="hero__bild">
+      <img src="bild:01-webb.webp" sizes="(min-width: 1140px) 1080px, 94vw" alt="Skrivläget i Romanförfattaren med demoboken Skuggor över Västerhavet">
+      <div class="karaktar" aria-hidden="true">
+        <p><span>EW</span>Ellen Wikner</p>
+        <p>Kontorist på skeppsmäklarfirman Höglund &amp; Söner vid Packhuskajen, 32 år.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt inre" aria-labelledby="alt-rubrik">
+    <div class="alt__text">
+      <p class="ogon">Alternativa formuleringar</p>
+      <h2 class="rf-h2" id="alt-rubrik">Fastnat i en mening? Be om ett annat sätt att säga det.</h2>
+      <p>Markera texten och få förslag på andra sätt att säga samma sak. Du väljer själv vad som får stå kvar.</p>
+    </div>
+    <div class="alt__ruta" data-alt>
+      <p class="alt__kalla">Skuggor över Västerhavet · Kapitel 1</p>
+      <p class="alt__stycke"><mark data-mening>Dimman kom in från Västerhavet med kvällsbrisen och la sig över hamnen som ett lock.</mark> Ellen Wikner stod kvar på Packhuskajen fast kontoret stängt för en timme sedan.</p>
+      <div class="alt__knappar" data-altknappar hidden>
+        <button type="button" class="knapp knapp--gron" data-nasta><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg><span>Visa ett alternativ</span></button>
+        <button type="button" class="knapp knapp--papper" data-original>Behåll originalet</button>
+        <output aria-live="polite" data-raknare>Originalet</output>
+      </div>
+      <p class="alt__not">Exempel på förslag. Inledningen kommer från demoboken som följer med ditt konto.</p>
+    </div>
+  </section>
+
+  <section class="papper" id="verktyg" aria-labelledby="verktyg-rubrik">
+    <div class="verktyg">
+      <div class="verktyg__topp"><p class="ogon">Innehåll</p><h2 class="rf-h2" id="verktyg-rubrik">Allt du behöver för att skriva din roman</h2></div>
+      <ol>
+        <li><span aria-hidden="true">I</span><div><h3>Ett bollplank för scener och dialog</h3><p>AI:n hjälper dig utveckla scener, dialog och karaktärer utifrån dina egna anteckningar. Be om feedback eller prova ett annat perspektiv.</p></div></li>
+        <li><span aria-hidden="true">II</span><div><h3>Karaktärerna</h3><p>Håll koll på vilka de är, hur de hänger ihop och hur de förändras genom berättelsen.</p></div></li>
+        <li><span aria-hidden="true">III</span><div><h3>Handlingstrådar och miljöer</h3><p>Ordning på trådarna, platserna och anteckningarna, så att berättelsen hänger ihop från första sidan till sista.</p></div></li>
+        <li><span aria-hidden="true">IV</span><div><h3>Berättarröst och research</h3><p>Bestäm hur berättelsen ska låta och samla det du tagit reda på på samma ställe som texten.</p></div></li>
+        <li><span aria-hidden="true">V</span><div><h3>Versionshistorik och skrivstatistik</h3><p>Gå tillbaka till en äldre version och se hur många ord du skrivit, dag för dag.</p></div></li>
+        <li><span aria-hidden="true">VI</span><div><h3>Kreativ inspiration</h3><p>Förslag på hur berättelsen kan gå vidare, utifrån det du redan har skrivit.</p></div></li>
+        <li><span aria-hidden="true">VII</span><div><h3>Ut i världen</h3><p>Exportera manuset till Word, PDF eller ren text när det är dags att visa det för någon.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="manus inre" id="manus" aria-labelledby="manus-rubrik">
+    <div class="manus__bild" aria-hidden="true">
+      <div class="fil"><span>DOCX</span><i style="width: 90%"></i><i></i><i style="width: 80%"></i><i></i><i style="width: 60%"></i><span>Mitt manus.docx</span></div>
+      <svg class="pil" viewBox="0 0 56 24" fill="none" stroke="#3F7355" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h50M42 3l10 9-10 9"/></svg>
+      <div class="delar"><span style="--f: #3F7355">Kapitel</span><span style="--f: #C8643B">Karaktärer</span><span style="--f: #6F8FA6">Miljöer</span></div>
+    </div>
+    <div class="manus__text">
+      <p class="ogon">Ta med ditt manus</p>
+      <h2 id="manus-rubrik">Du behöver inte börja om från början</h2>
+      <p>Har du redan ett påbörjat manus? Ladda upp Word-filen, så sorterar AI:n in kapitlen, karaktärerna och miljöerna åt dig. Sedan skriver du vidare där du slutade.</p>
+      <p class="liten">Fungerar med Word, ren text och Markdown.</p>
+    </div>
+  </section>
+
+  <section class="demobok inre" aria-labelledby="demobok-rubrik">
+    <div>
+      <div class="bok" aria-hidden="true"><span>Skuggor över Västerhavet</span><span></span></div>
+      <div class="demobok__text">
+        <p class="ogon">Demoboken</p>
+        <h2 id="demobok-rubrik">Kika i en färdig roman innan du börjar på din egen</h2>
+        <p>Skuggor över Västerhavet följer med ditt konto. Bläddra i kapitlen, titta på karaktärerna och berättarrösten och låna upplägget till din egen bok.</p>
+        <p class="kapitel" aria-label="De första kapitlen"><span>1 · Dimman vid Vinga</span><span>2 · Fyrdagboken</span><span>3 · Ett namn i lastboken</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="papper" id="pris" aria-labelledby="pris-rubrik">
+    <div class="pris">
+      <div class="pris__text">
+        <p class="ogon">Priset</p>
+        <h2 class="rf-h2" id="pris-rubrik">Mindre än en pocketbok i månaden</h2>
+        <p>De 30 första användarna skriver gratis för alltid. Därefter kostar Romanförfattaren 49 kronor i månaden, och du kan avsluta när du vill. Allt du skriver är alltid ditt.</p>
+        <p class="liten">Priserna är inklusive moms. Betalningen sköts av Stripe.</p>
+      </div>
+      <div class="pris__ruta">
+        <div class="period" role="group" aria-label="Betala per månad eller per år" data-period hidden>
+          <button type="button" aria-pressed="true" data-per="man">Månadsvis</button>
+          <button type="button" aria-pressed="false" data-per="ar">Årsvis</button>
+        </div>
+        <p class="pris__belopp"><strong data-man="49 kr" data-ar="490 kr">49 kr</strong><span data-man="i månaden" data-ar="om året">i månaden</span></p>
+        <p class="pris__not" data-man="Avsluta när du vill." data-ar="Två månader gratis jämfört med månadsvis.">Avsluta när du vill.</p>
+        <ul><li>Obegränsat antal projekt och kapitel</li><li>AI-bollplank för scener, dialog och feedback</li><li>Ta med ditt påbörjade manus</li><li>Berättarröst, research och versionshistorik</li><li>Export till Word, PDF och text</li></ul>
+        <a class="knapp knapp--gron" href="{{lankar.hemsida}}">Kom igång gratis</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="tryggt inre" aria-label="Tryggt att skriva här">
+    <div>
+      <div><h3>Du äger allt du skriver</h3><p>Texterna är dina, och AI-modellerna tränar aldrig på dem.</p></div>
+      <div><h3>Byggt på Claude</h3><p>Skrivstödet i appen drivs av Claude, AI-modeller från Anthropic.</p></div>
+      <div><h3>Testat av bibliotekarie och författare</h3><p>Romanförfattaren har kvalitetssäkrats och testats av bibliotekarie och författare.</p></div>
+    </div>
+  </section>
+
+  <section class="om" id="om" aria-labelledby="om-rubrik">
+    <p class="ogon" id="om-rubrik">Vem ligger bakom?</p>
+    <blockquote>Jag heter Pär Levander och driver företaget Critero, där jag till vardags hjälper organisationer att utvecklas med hjälp av digitalisering och AI på ett klokt sätt. Romanförfattaren är mitt sidosommarprojekt: jag är ingen utvecklare, utan har byggt hela verktyget i dialog med AI på kvällar och helger. Om jag kan bygga en app på det sättet, då kan du skriva din bok.</blockquote>
+    <p class="om__namn"><strong>Pär Levander</strong><a href="mailto:kontakt@criteroconsulting.se">kontakt@criteroconsulting.se</a><a href="https://www.criteroconsulting.se">criteroconsulting.se</a></p>
+  </section>
+
+  <section class="fragor" aria-labelledby="fragor-rubrik">
+    <h2 id="fragor-rubrik">Vanliga frågor</h2>
+    <div class="fragor__lista">
+      <details open><summary>Vad kostar det?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>De 30 första användarna skriver gratis för alltid. Därefter kostar det 49 kronor i månaden eller 490 kronor om året, inklusive moms.</p></details>
+      <details><summary>Tränar AI:n på mina texter?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Nej. Texterna är dina, och AI-modellerna tränar aldrig på dem.</p></details>
+      <details><summary>Kan jag ta med ett manus jag redan börjat på?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Ja. Ladda upp Word-filen, så sorterar AI:n in kapitlen, karaktärerna och miljöerna åt dig.</p></details>
+      <details><summary>Kan jag få ut texten?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Ja, när som helst. Exportera till Word, PDF eller ren text.</p></details>
+      <details><summary>Hur säger jag upp prenumerationen?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Under Hantera prenumeration i appen. Där kan du också byta kort och se dina kvitton.</p></details>
+    </div>
+  </section>
+
+  <section class="avslut" aria-labelledby="avslut-rubrik">
+    <div>
+      <img src="ikon" sizes="72px" width="72" height="72" alt="">
+      <h2 id="avslut-rubrik">Ge ”Nytt dokument (3)” ett <em>riktigt hem</em>.</h2>
+      <p>Börja med en idé, eller ta med det du redan har skrivit. Demoboken följer med ditt konto, så du kan kika i den först.</p>
+      <a class="knapp" href="{{lankar.hemsida}}">Kom igång gratis</a>
+    </div>
+  </section>
+</main>
+
+<footer class="sf inre">
+  <p>© 2026 Romanförfattaren. Skapad för att stödja kreativa berättare.</p>
+  <ul>
+    <li><a href="{{lankar.integritet}}">Integritet och villkor</a></li>
+    <li><a href="mailto:kontakt@criteroconsulting.se">Kontakt</a></li>
+    <li><a href="https://appar.critero.se/">Fler appar från Critero</a></li>
+  </ul>
+</footer>
+
+<script>
+(() => {
+  // Alternativa formuleringar: originalet och tre förslag.
+  const meningar = [
+    "Dimman kom in från Västerhavet med kvällsbrisen och la sig över hamnen som ett lock.",
+    "Med kvällsbrisen drev dimman in från Västerhavet och lade sig tung över hamnen.",
+    "Dimman rullade in från havet i skymningen och svepte in hamnen i grått.",
+    "När kvällsbrisen kom förde den dimman med sig, och snart syntes inte hamnen längre."
+  ];
+  const ruta = document.querySelector("[data-alt]");
+  const knappar = ruta.querySelector("[data-altknappar]");
+  const mening = ruta.querySelector("[data-mening]");
+  let nr = 0;
+  const visa = () => {
+    mening.textContent = meningar[nr];
+    mening.classList.toggle("forslag", nr > 0);
+    ruta.querySelector("[data-nasta] span").textContent = nr === 0 ? "Visa ett alternativ" : "Visa nästa";
+    ruta.querySelector("[data-raknare]").textContent = nr === 0 ? "Originalet" : `Förslag ${nr} av ${meningar.length - 1}`;
+  };
+  ruta.querySelector("[data-nasta]").addEventListener("click", () => { nr = nr >= meningar.length - 1 ? 1 : nr + 1; visa(); });
+  ruta.querySelector("[data-original]").addEventListener("click", () => { nr = 0; visa(); });
+  knappar.hidden = false;
+
+  // Pris per månad eller per år.
+  const period = document.querySelector("[data-period]");
+  const val = [...period.querySelectorAll("button")];
+  for (const knapp of val) knapp.addEventListener("click", () => {
+    for (const k of val) k.setAttribute("aria-pressed", String(k === knapp));
+    for (const e of document.querySelectorAll("[data-man]")) e.textContent = e.dataset[knapp.dataset.per];
+  });
+  period.hidden = false;
+})();
+</script>

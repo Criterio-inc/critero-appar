@@ -26,7 +26,7 @@ const byggOm = () => {
   clearTimeout(timer);
   timer = setTimeout(() => { bygger = bygger.then(bygg); }, 120);
 };
-for (const d of ["appar", "saljappar", "bilder", "src", "verktyg", "utkast"]) if (existsSync(path.join(ROT, d))) watch(path.join(ROT, d), { recursive: true }, byggOm);
+for (const d of ["appar", "saljappar", "saljsidor", "bilder", "src", "verktyg", "utkast"]) if (existsSync(path.join(ROT, d))) watch(path.join(ROT, d), { recursive: true }, byggOm);
 
 http.createServer(async (req, res) => {
   await bygger;

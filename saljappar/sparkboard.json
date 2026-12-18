@@ -13,41 +13,7 @@
   ],
   "status": "webb",
   "ikon": "ikon.png",
-  "accent": "#174F43",
-  "ingress": [
-    "Gör mötet till mer än ett samtal. Alla skriver sina idéer på digitala lappar samtidigt, och du ser dem dyka upp på tavlan.",
-    "Deltagarna går med via kod eller QR-kod, utan konto och utan någon app att ladda ned. De skriver sin lapp på telefonen eller datorn, och svaren finns kvar efter mötet."
-  ],
-  "funktioner": {
-    "rubrik": "Från idé till insikt på några minuter",
-    "lista": [
-      {
-        "ikon": "note-pencil",
-        "titel": "Skapa en workshop",
-        "text": "Skriv frågorna du vill ha svar på. Du får en kod att dela."
-      },
-      {
-        "ikon": "qr-code",
-        "titel": "Deltagarna ansluter",
-        "text": "De skannar QR-koden eller skriver in koden på telefonen eller datorn. Inget konto behövs."
-      },
-      {
-        "ikon": "lightbulb",
-        "titel": "Få insikter",
-        "text": "Lapparna samlas i realtid. Analysstödet hittar teman som återkommer och föreslår nästa steg."
-      },
-      {
-        "ikon": "presentation-chart",
-        "titel": "Allt på samma skärm",
-        "text": "Starta timern, gå till nästa board, analysera, exportera till PDF och visa i helskärm framför gruppen."
-      },
-      {
-        "ikon": "translate",
-        "titel": "Svenska och engelska",
-        "text": "Sparkboard finns på båda språken, och du väljer språk med ett klick."
-      }
-    ]
-  },
+  "temafarg": "#F4EFE3",
   "bilder": [
     {
       "fil": "01-webb.webp",
@@ -55,67 +21,12 @@
       "text": "Tavlan för den som leder, med lappar, deltagare och insikter"
     }
   ],
-  "priser": {
-    "rubrik": "Börja gratis. Växla upp när gruppen växer.",
-    "planer": [
-      {
-        "namn": "Sparkboard Free",
-        "pris": "0 kr",
-        "per": "för alltid",
-        "text": "För att testa och köra enstaka workshops.",
-        "lista": [
-          "En aktiv workshop åt gången",
-          "Upp till 5 deltagare per workshop",
-          "Egna frågor och boards",
-          "Lappar i realtid, svaren sparas"
-        ]
-      },
-      {
-        "namn": "Sparkboard Pro",
-        "pris": "99 kr",
-        "per": "i månaden eller 950 kr om året",
-        "text": "Med årspriset sparar du 238 kr.",
-        "lista": [
-          "Obegränsat med workshops",
-          "Obegränsat med deltagare",
-          "Sammanställningar och analysstöd",
-          "Export till Excel och PDF",
-          "Prioriterad support"
-        ],
-        "markerad": true
-      }
-    ],
-    "not": "Flera som leder workshops i samma organisation? Hör av er till kontakt@criteroconsulting.se, så hittar vi ett upplägg."
-  },
   "lankar": {
     "hemsida": "https://sparkboard.eu",
     "deltagare": "https://sparkboard.eu/join",
     "integritet": "https://sparkboard.eu/privacy",
-    "villkor": "https://sparkboard.eu/terms"
-  },
-  "krav": "En webbläsare. Deltagarna behöver inget konto.",
-  "prisrad": "Gratis upp till 5 deltagare · Pro 99 kr i månaden",
-  "pris": "Gratis upp till 5 deltagare. Pro 99 kr i månaden eller 950 kr om året.",
-  "fragor": [
-    {
-      "fraga": "Behöver deltagarna ladda ned något?",
-      "svar": "Nej. De går med i webbläsaren med koden eller QR-koden, på telefonen eller datorn. Inget konto behövs."
-    },
-    {
-      "fraga": "Hur många kan vara med?",
-      "svar": "Upp till fem deltagare per workshop i gratisversionen. Med Pro finns ingen gräns."
-    },
-    {
-      "fraga": "Finns svaren kvar efter mötet?",
-      "svar": "Ja. Svaren sparas i workshopen, så du kan gå tillbaka till dem efter mötet."
-    },
-    {
-      "fraga": "Vad gör analysstödet?",
-      "svar": "Det sammanfattar idéerna, hittar teman som återkommer och föreslår nästa steg. Sammanställningarna ingår i Pro."
-    },
-    {
-      "fraga": "Vem står bakom Sparkboard?",
-      "svar": "Critero Consulting AB i Sverige. Hör gärna av dig till kontakt@criteroconsulting.se."
-    }
-  ]
+    "villkor": "https://sparkboard.eu/terms",
+    "skapa": "https://sparkboard.eu/dashboard",
+    "cookies": "https://sparkboard.eu/cookies"
+  }
 }

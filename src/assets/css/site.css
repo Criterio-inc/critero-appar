@@ -118,7 +118,8 @@ ul[role="list"], ol[role="list"] { list-style: none; margin: 0; padding: 0; }
 @media (max-width: 1260px) { .hero { margin-inline: var(--marg); } }
 .hero__text { display: flex; flex-direction: column; gap: 22px; }
 .hero h1 { font-size: clamp(44px, 6.4vw, 80px); line-height: .98; letter-spacing: -.035em; }
-.hero mark { background: var(--gul); color: #1A1A12; padding: 0 .12em; border-radius: 12px; }
+.hero mark { position: relative; white-space: nowrap; background: none; color: inherit; }
+.hero mark::after { content: ""; position: absolute; left: -.03em; right: -.03em; bottom: -.13em; height: .17em; background: var(--orange); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 14' preserveAspectRatio='none'%3E%3Cpath d='M3 10C30 3 65 2 97 7' fill='none' stroke='black' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 14' preserveAspectRatio='none'%3E%3Cpath d='M3 10C30 3 65 2 97 7' fill='none' stroke='black' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
 .hero__ingress { font-size: 20px; color: var(--text-2); max-width: 560px; }
 .hero__siffror { font-family: var(--mono); font-size: 14px; color: var(--muted); }
 .hero__rutnat { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.8vw, 22px); max-width: 420px; justify-self: end; }
@@ -222,7 +223,7 @@ pre { margin: 0; padding: 14px 16px; background: #0E0E0A; color: #EDE7D4; border
 .ah__bilder--iphone-iphone .enhet:first-child { transform: rotate(-3deg); }
 @media (max-width: 860px) { .ah { grid-template-columns: 1fr; } .ah__bilder { min-height: 0; } }
 
-.appsida > section:not(.ah):not(.kallkod):not(.vidare) { max-width: var(--max); margin: 0 auto; padding: clamp(56px, 7vw, 96px) var(--marg) 0; }
+.appsida > section:not(.ah):not(.kallkod) { max-width: var(--max); margin: 0 auto; padding: clamp(56px, 7vw, 96px) var(--marg) 0; }
 .appsida h2 { font-size: clamp(32px, 4vw, 48px); margin-bottom: 28px; }
 .appsida > .ingress { display: flex; flex-direction: column; gap: 20px; max-width: 960px; }
 .ingress p { font-size: 20px; color: var(--text-2); max-width: 760px; }
@@ -307,10 +308,3 @@ pre { margin: 0; padding: 14px 16px; background: #0E0E0A; color: #EDE7D4; border
 .pris__plan li { position: relative; padding-left: 22px; font-size: 16px; }
 .pris__plan li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-djup); }
 .pris__not { margin-top: 20px; font-size: 15px; color: var(--muted); max-width: 760px; }
-.vidare { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 24px 32px; align-items: center; }
-.appsida > .vidare { margin: clamp(56px, 7vw, 96px) auto 0; padding: clamp(28px, 4vw, 44px); width: calc(100% - 2 * var(--marg)); max-width: calc(var(--max) - 2 * var(--marg)); background: color-mix(in srgb, var(--accent) 12%, var(--yta)); border: 1px solid var(--linje); border-radius: 32px; }
-.vidare img { width: 88px; height: 88px; border-radius: 22%; }
-.vidare h2 { font-size: clamp(24px, 2.6vw, 32px) !important; margin-bottom: 6px !important; }
-.vidare p { color: var(--text-2); }
-.vidare .knapprad { justify-content: flex-end; }
-@media (max-width: 760px) { .vidare { grid-template-columns: 1fr; } .vidare .knapprad { justify-content: flex-start; } }

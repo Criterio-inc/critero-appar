@@ -1,0 +1,395 @@
+<style>
+@font-face { font-family: "Bricolage Grotesque"; src: url("/assets/fonts/BricolageGrotesque-Variable.woff2") format("woff2"); font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("/assets/fonts/InstrumentSans-Variable.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+
+:root {
+  --bg: #F2F6EC; --vit: #FFFFFF; --ink: #17251A; --text: #34432F; --tyst: #46553F;
+  --gron: #2F7D3B; --morkgron: #1D4F27; --gul: #F5C84C; --gul-ink: #3D2F00; --orange: #B4572A; --persika: #F6D9C6;
+  --blad: #CFE5C4; --ljusgron: #E3F0DC;
+  --rubrik: "Bricolage Grotesque", system-ui, sans-serif; --sans: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --max: 1240px; --marg: clamp(20px, 4vw, 32px);
+}
+body { background: var(--bg); color: var(--ink); font: 17px/1.55 var(--sans); }
+a { color: var(--ink); text-underline-offset: 3px; }
+h1, h2, h3 { font-family: var(--rubrik); font-weight: 800; letter-spacing: -.025em; }
+.inre { max-width: var(--max); margin: 0 auto; padding-inline: var(--marg); }
+.ogon { font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gron); }
+.vb-h2 { font-size: clamp(36px, 4.8vw, 52px); line-height: 1.04; }
+
+.knapp { display: inline-flex; gap: 10px; align-items: center; justify-content: center; min-height: 56px; padding: 0 24px; border-radius: 18px; border: none; text-decoration: none; font: 700 16px var(--sans); cursor: pointer; transition: transform .15s ease; }
+.knapp:hover { transform: translateY(-1px); }
+.knapp--gron { background: var(--gron); color: var(--vit); box-shadow: 0 10px 24px rgba(47, 125, 59, .30); }
+.knapp--vit { background: var(--vit); color: var(--ink); border: 1px solid rgba(23, 37, 26, .12); }
+.knapp--liten { min-height: 46px; padding: 0 20px; font-size: 15px; border-radius: 14px; }
+.knapp svg { width: 20px; height: 20px; flex-shrink: 0; }
+@media (prefers-reduced-motion: reduce) { .knapp { transition: none; } .knapp:hover { transform: none; } }
+
+.telefon { width: 100%; height: auto; aspect-ratio: 600 / 1298; object-fit: cover; border: 7px solid var(--ink); border-radius: 34px; background: var(--ink); box-shadow: 0 26px 56px rgba(23, 37, 26, .25); }
+
+/* Sidhuvud */
+.sh { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; justify-content: space-between; padding-block: 22px; }
+.sh__logga { display: flex; gap: 12px; align-items: center; text-decoration: none; }
+.sh__logga img { width: 46px; height: 46px; border-radius: 12px; box-shadow: 0 0 0 1px rgba(23, 37, 26, .08), 0 4px 12px rgba(23, 37, 26, .12); }
+.sh__logga span { font: 800 26px var(--rubrik); letter-spacing: -.02em; }
+.sh nav { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; font-size: 16px; font-weight: 500; }
+.sh nav > a:not(.knapp) { padding: 10px 14px; min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; border-radius: 12px; }
+.sh nav > a:not(.knapp):hover { background: var(--ljusgron); }
+.sh nav .knapp { margin-left: 8px; }
+@media (max-width: 760px) { .sh nav > a:not(.knapp) { display: none; } }
+@media (max-width: 420px) { .sh { column-gap: 12px; } .sh__logga span { font-size: 22px; } .sh nav .knapp { margin-left: 0; } }
+
+/* Hero */
+.hero { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding-top: 16px; padding-bottom: 88px; }
+.hero__text { flex: 1 1 500px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+.hero h1 { font-size: clamp(48px, 6.6vw, 80px); line-height: .98; }
+.hero h1 span { position: relative; white-space: nowrap; color: var(--gron); }
+.hero h1 svg { position: absolute; left: 0; right: 0; bottom: -10px; width: 100%; height: 16px; }
+.hero__ingress { max-width: 540px; font-size: 20px; line-height: 1.6; color: var(--text); }
+.knapprad { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+.hero__fakta { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 15px; font-weight: 600; color: var(--tyst); }
+.collage { flex: 1 1 520px; min-width: 0; position: relative; aspect-ratio: 520 / 660; max-height: 660px; container-type: inline-size; }
+.collage__blad { position: absolute; left: 6%; top: 4.5%; width: 88%; height: 88%; border-radius: 46% 54% 40% 60% / 52% 44% 56% 48%; background: var(--blad); }
+.collage__sol { position: absolute; right: 2%; top: 1.2%; width: 23%; aspect-ratio: 1; border-radius: 50%; background: var(--gul); }
+.collage__tel1 { position: absolute; left: 10%; top: 12%; width: 39%; transform: rotate(-5deg); }
+.collage__tel2 { position: absolute; right: 10%; top: 4%; width: 41%; transform: rotate(4deg); }
+.collage .telefon { border-width: clamp(4px, 1.4cqi, 7px); border-radius: clamp(18px, 6.5cqi, 34px); }
+.lapp { position: absolute; display: inline-flex; align-items: center; gap: 6px; padding: 1.5cqi 2.7cqi; border-radius: 999px; font-weight: 700; font-size: clamp(12px, 2.9cqi, 15px); box-shadow: 0 8px 20px rgba(23, 37, 26, .16); }
+.lapp svg { width: 16px; height: 16px; }
+.lapp--byte { left: 0; top: 23%; background: var(--gron); color: var(--vit); transform: rotate(-8deg); }
+.lapp--skank { left: 2%; bottom: 21%; background: var(--gul); color: var(--gul-ink); transform: rotate(6deg); }
+.lapp--salj { right: 0; top: 44%; background: var(--orange); color: var(--vit); transform: rotate(7deg); }
+.lapp--ort { left: 30%; bottom: .6%; background: var(--vit); color: var(--ink); }
+.bubbla { position: absolute; right: 4%; bottom: 6%; max-width: 54%; padding: 2.7cqi 3.5cqi; border-radius: 22px 22px 6px 22px; background: var(--gron); color: var(--vit); font-size: clamp(12.5px, 3.1cqi, 16px); line-height: 1.4; font-weight: 500; box-shadow: 0 14px 30px rgba(23, 37, 26, .25); }
+
+/* Annonstyper */
+.typer { padding-bottom: clamp(72px, 9vw, 104px); }
+.typer__topp { display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: flex-end; justify-content: space-between; margin-bottom: 32px; }
+.typer__topp h2 { max-width: 640px; }
+.typer__topp p { max-width: 420px; font-size: 18px; line-height: 1.6; color: var(--tyst); }
+.typer ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+.typ { padding: 30px 28px 34px; border-radius: 30px; display: flex; flex-direction: column; gap: 12px; min-height: 220px; transition: transform .2s; }
+.typ:hover { transform: translateY(-4px) rotate(-1deg); }
+@media (prefers-reduced-motion: reduce) { .typ { transition: none; } .typ:hover { transform: none; } }
+.typ svg { width: 40px; height: 40px; }
+.typ h3 { font-size: 34px; margin-top: auto; }
+.typ p { font-size: 16px; line-height: 1.5; }
+.typ--byt { background: var(--gron); color: var(--vit); } .typ--byt p { color: #DCEFD6; }
+.typ--skank { background: var(--gul); color: var(--gul-ink); } .typ--skank p { color: #5A4500; }
+.typ--kop { background: var(--persika); color: #5A2A10; } .typ--kop p { color: #6E3A1C; }
+.typ--salj { background: var(--orange); color: var(--vit); } .typ--salj p { color: #FFF1E8; }
+
+/* Så går det till */
+.vit-yta { background: var(--vit); }
+.sa { display: flex; flex-wrap: wrap; gap: 56px; align-items: center; padding-block: clamp(72px, 9vw, 104px); }
+.sa__text { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.sa__text h2 { margin-bottom: 18px; }
+.steg { width: 100%; min-height: 44px; text-align: left; display: flex; gap: 18px; align-items: flex-start; padding: 22px 24px; border-radius: 24px; cursor: pointer; font-family: inherit; border: none; background: var(--bg); color: var(--ink); }
+.steg[aria-pressed="true"] { background: var(--gron); color: var(--vit); box-shadow: 0 14px 30px rgba(47, 125, 59, .25); }
+.steg__nr { flex-shrink: 0; display: flex; width: 40px; height: 40px; border-radius: 12px; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; background: var(--vit); color: var(--gron); }
+.steg[aria-pressed="true"] .steg__nr { background: var(--gul); color: var(--gul-ink); }
+.steg__text { display: flex; flex-direction: column; gap: 6px; }
+.steg__text strong { font: 800 24px var(--rubrik); letter-spacing: -.01em; }
+.steg__text span { font-size: 16px; line-height: 1.55; opacity: .9; }
+.sa__bild { flex: 1 1 380px; min-width: 0; display: flex; justify-content: center; }
+.sa__bild > div { position: relative; width: min(300px, 80%); padding-block: 30px; }
+.sa__bild > div::before { content: ""; position: absolute; left: -70px; right: -70px; top: 40px; bottom: 20px; border-radius: 48% 52% 44% 56% / 50% 46% 54% 50%; background: var(--ljusgron); }
+.sa__bild img { position: relative; }
+
+/* Växtrådgivaren */
+.radgivare { background: var(--morkgron); color: #EEF6E9; }
+.radgivare > div { display: flex; flex-wrap: wrap; gap: 56px; align-items: center; padding-block: clamp(72px, 9vw, 104px); }
+.radgivare__text { flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+.radgivare .ogon { color: #A9DBA0; }
+.radgivare h2 { font-size: clamp(38px, 5vw, 56px); line-height: 1.02; color: var(--vit); }
+.radgivare__text > p:not(.ogon) { max-width: 560px; font-size: 19px; line-height: 1.6; color: #C8DDC2; }
+.fragval { display: flex; flex-wrap: wrap; gap: 10px; }
+.fragval button { min-height: 44px; padding: 10px 16px; border-radius: 999px; cursor: pointer; font: 600 15px var(--sans); background: transparent; color: #EEF6E9; border: 1px solid rgba(238, 246, 233, .35); }
+.fragval button[aria-pressed="true"] { background: var(--gul); color: var(--gul-ink); border-color: var(--gul); }
+.samtal { display: flex; flex-direction: column; gap: 12px; margin-top: 6px; }
+.samtal__fraga { align-self: flex-end; max-width: 440px; padding: 14px 18px; border-radius: 20px 20px 6px 20px; background: var(--gron); font-size: 16px; line-height: 1.45; color: var(--vit); }
+.samtal__svar { align-self: flex-start; max-width: 560px; display: flex; gap: 12px; align-items: flex-start; }
+.samtal__svar > span { flex-shrink: 0; display: flex; width: 40px; height: 40px; border-radius: 12px; background: var(--gul); align-items: center; justify-content: center; }
+.samtal__svar svg { width: 22px; height: 22px; }
+.samtal__svar p { padding: 16px 20px; border-radius: 20px 20px 20px 6px; background: var(--vit); color: var(--ink); font-size: 16px; line-height: 1.6; }
+.samtal__not { margin: 4px 0 0 52px; font-size: 13px; color: #9FBF98; }
+.radgivare__bild { flex: 1 1 300px; min-width: 0; display: flex; justify-content: center; }
+.radgivare__bild > div { width: min(290px, 76%); transform: rotate(3deg); }
+.radgivare__bild .telefon { box-shadow: 0 30px 70px rgba(0, 0, 0, .4); }
+
+/* Tryggt */
+.tryggt { display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: flex-start; padding-block: clamp(72px, 9vw, 104px) 88px; }
+.tryggt__text { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+.tryggt__text h2 { font-size: clamp(34px, 4.4vw, 48px); line-height: 1.06; }
+.tryggt__text > p:not(.ogon) { font-size: 18px; line-height: 1.6; color: var(--tyst); }
+.tryggt ul { flex: 1 1 560px; min-width: 0; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.tryggt li { padding: 24px; background: var(--vit); border-radius: 24px; display: flex; flex-direction: column; gap: 10px; }
+.tryggt li > span { display: flex; width: 46px; height: 46px; border-radius: 14px; background: var(--ljusgron); align-items: center; justify-content: center; }
+.tryggt li svg { width: 24px; height: 24px; }
+.tryggt h3 { font-size: 21px; }
+.tryggt li p { font-size: 15px; line-height: 1.55; color: var(--tyst); }
+
+/* Priser */
+.priser { background: var(--ljusgron); }
+.priser > div { padding-block: clamp(72px, 9vw, 104px) clamp(64px, 8vw, 96px); }
+.priser__topp { display: flex; flex-wrap: wrap; gap: 20px 48px; align-items: flex-end; justify-content: space-between; margin-bottom: 40px; }
+.priser__topp > div:first-child { max-width: 640px; display: flex; flex-direction: column; gap: 14px; }
+.period { display: flex; gap: 6px; padding: 6px; background: var(--vit); border-radius: 999px; }
+.period button { min-height: 44px; padding: 8px 20px; border-radius: 999px; border: none; cursor: pointer; font: 600 15px var(--sans); background: transparent; color: var(--ink); }
+.period button[aria-pressed="true"] { background: var(--ink); color: var(--vit); }
+.planer { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 22px; align-items: stretch; }
+.plan { padding: 32px; background: var(--vit); border-radius: 30px; display: flex; flex-direction: column; gap: 16px; }
+.plan h3 { font-size: 26px; }
+.plan__belopp { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.plan__belopp strong { font: 800 clamp(48px, 5vw, 60px)/1 var(--rubrik); }
+.plan__belopp span, .plan > p:not(.plan__belopp) { font-size: 16px; color: var(--tyst); }
+.plan__belopp span { font-size: 17px; }
+.plan ul { list-style: none; margin: 0; padding: 16px 0 0; border-top: 1px solid rgba(23, 37, 26, .1); display: flex; flex-direction: column; gap: 10px; }
+.plan li { display: flex; gap: 10px; align-items: flex-start; font-size: 16px; line-height: 1.5; }
+.plan li::before { content: ""; flex-shrink: 0; width: 20px; height: 20px; margin-top: 2px; border-radius: 7px; background: var(--gron) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 12px no-repeat; }
+.plan--markerad { background: var(--gron); color: var(--vit); box-shadow: 0 24px 50px rgba(29, 79, 39, .28); }
+.plan--markerad h3 { color: var(--vit); }
+.plan--markerad .plan__belopp span, .plan--markerad > p:not(.plan__belopp) { color: #D3EAD0; }
+.plan--markerad ul { border-top-color: rgba(255, 255, 255, .18); }
+.plan--markerad li::before { background-color: var(--morkgron); }
+.plan--markerad .knapp { margin-top: auto; background: var(--vit); color: var(--morkgron); }
+.priser__fot { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: center; justify-content: space-between; }
+.priser__fot p:first-child { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 16px; font-weight: 600; }
+.priser__fot p:first-child span { display: inline-flex; padding: 6px 12px; border-radius: 10px; background: var(--gul); color: var(--gul-ink); }
+.priser__fot p:last-child { font-size: 14px; color: var(--tyst); max-width: 760px; }
+
+/* Frågor */
+.fragor { max-width: 860px; margin: 0 auto; padding: clamp(72px, 9vw, 104px) var(--marg); }
+.fragor h2 { font-size: clamp(34px, 4.4vw, 48px); line-height: 1.06; margin-bottom: 28px; }
+.fragor__lista { display: flex; flex-direction: column; gap: 12px; }
+.fragor details { background: var(--vit); border-radius: 20px; }
+.fragor summary { min-height: 64px; display: flex; gap: 16px; align-items: center; justify-content: space-between; padding: 20px 24px; font: 700 18px var(--sans); cursor: pointer; list-style: none; }
+.fragor summary::-webkit-details-marker { display: none; }
+.fragor summary svg { width: 20px; height: 20px; flex-shrink: 0; transition: transform .2s; }
+.fragor details[open] summary svg { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .fragor summary svg { transition: none; } }
+.fragor details p { padding: 0 24px 22px; font-size: 16px; line-height: 1.65; color: var(--tyst); }
+
+/* Avslutet */
+.avslut { padding-bottom: 72px; }
+.avslut > div { position: relative; overflow: hidden; background: var(--gron); color: var(--vit); border-radius: 40px; padding: clamp(40px, 6vw, 72px) clamp(28px, 6vw, 64px); display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: center; justify-content: space-between; }
+.avslut > div::before { content: ""; position: absolute; right: -90px; bottom: -170px; width: 380px; height: 380px; border-radius: 50%; background: var(--gul); }
+.avslut__text { position: relative; flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.avslut h2 { font-size: clamp(38px, 5.2vw, 58px); line-height: 1.02; color: var(--vit); }
+.avslut p { max-width: 560px; font-size: 19px; line-height: 1.6; color: #DCEFD6; }
+@media (max-width: 700px) { .avslut > div::before { width: 220px; height: 220px; right: -90px; bottom: -130px; } }
+.avslut .knapp { position: relative; min-height: 62px; padding: 0 28px; font-size: 17px; background: var(--vit); color: var(--morkgron); box-shadow: 0 12px 28px rgba(0, 0, 0, .2); }
+
+/* Sidfot */
+.sf { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: center; padding-top: 8px; padding-bottom: 56px; font-size: 14px; color: var(--tyst); }
+.sf p { display: flex; gap: 10px; align-items: center; }
+.sf img { width: 28px; height: 28px; border-radius: 7px; }
+.sf ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.sf a { color: var(--tyst); min-height: 44px; display: inline-flex; align-items: center; }
+</style>
+
+<header class="sh inre">
+  <a class="sh__logga" href="#innehall"><img src="ikon" sizes="46px" width="46" height="46" alt=""><span>Växtbörsen</span></a>
+  <nav aria-label="Sidans delar">
+    <a href="#sa">Så går det till</a>
+    <a href="#radgivare">Växtrådgivaren</a>
+    <a href="#priser">Priser</a>
+    <a href="#fragor">Frågor</a>
+    <a class="knapp knapp--gron knapp--liten" href="{{lankar.appStore}}">Ladda ned</a>
+  </nav>
+</header>
+
+<main id="innehall">
+  <section class="hero inre" aria-labelledby="hero-rubrik">
+    <div class="hero__text">
+      <p class="ogon">Marknadsplatsen för svenska odlare</p>
+      <h1 id="hero-rubrik">Plantorna du har över är någon annans <span>fynd<svg aria-hidden="true" viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M3 14 C 50 4, 120 2, 197 10" fill="none" stroke="#F5C84C" stroke-width="7" stroke-linecap="round"/></svg></span>.</h1>
+      <p class="hero__ingress">Byt sticklingar med grannen, skänk bort plantor du inte får plats med eller hitta just den perenn du letat efter. En annons tar en minut, och ni kommer överens i chatten.</p>
+      <div class="knapprad">
+        <a class="knapp knapp--gron" href="{{lankar.appStore}}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.7.9-.8 0-2-.9-3.3-.8-1.7 0-3.2 1-4.1 2.5-1.8 3-.5 7.5 1.2 10 .8 1.2 1.8 2.6 3.1 2.5 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.4-1-2.4-4.2zM14 5.2c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Ladda ned i App Store</a>
+        <a class="knapp knapp--vit" href="{{lankar.hemsida}}">Använd i webbläsaren</a>
+      </div>
+      <p class="hero__fakta"><span>Gratis att börja</span><span>Inget telefonnummer behövs</span><span>Byggt i Sverige</span></p>
+    </div>
+    <div class="collage">
+      <div class="collage__blad" aria-hidden="true"></div>
+      <div class="collage__sol" aria-hidden="true"></div>
+      <div class="collage__tel1"><img class="telefon" src="bild:01-iphone.webp" sizes="(min-width: 1100px) 210px, 36vw" alt="Senaste annonserna med rosor och pelargoner"></div>
+      <div class="collage__tel2"><img class="telefon" src="bild:02-iphone.webp" sizes="(min-width: 1100px) 220px, 38vw" alt="En annons för byte, med bilder och beskrivning"></div>
+      <span class="lapp lapp--byte" aria-hidden="true">Byte</span>
+      <span class="lapp lapp--skank" aria-hidden="true">Skänkes</span>
+      <span class="lapp lapp--salj" aria-hidden="true">Säljes</span>
+      <p class="bubbla" aria-hidden="true">Jag är intresserad! Finns rosen kvar?</p>
+      <span class="lapp lapp--ort" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#B4572A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Kungsbacka</span>
+    </div>
+  </section>
+
+  <section class="typer inre" aria-labelledby="typer-rubrik">
+    <div class="typer__topp">
+      <h2 class="vb-h2" id="typer-rubrik">Du bestämmer vad annonsen gäller</h2>
+      <p>Sticklingar, plantor, frön, lökar eller krukor du inte längre har plats för.</p>
+    </div>
+    <ul>
+      <li class="typ typ--byt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg><h3>Byt</h3><p>Din stickling mot grannens. Inga pengar behöver byta ägare.</p></li>
+      <li class="typ typ--skank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg><h3>Skänk</h3><p>Plantorna som inte får plats gör någon annan glad.</p></li>
+      <li class="typ typ--kop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><h3>Köp</h3><p>Hitta sorten du letat efter hos någon i din kommun.</p></li>
+      <li class="typ typ--salj"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2H2v10l9.3 9.3a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7" cy="7" r="1.5"/></svg><h3>Sälj</h3><p>Sätt ett pris på det du drivit upp, frön och lökar också.</p></li>
+    </ul>
+  </section>
+
+  <section class="vit-yta" id="sa" aria-labelledby="sa-rubrik">
+    <div class="sa inre">
+      <div class="sa__text">
+        <p class="ogon">Så går det till</p>
+        <h2 class="vb-h2" id="sa-rubrik">Från fönsterbräda till ny ägare</h2>
+        <button type="button" class="steg" aria-pressed="true" data-steg="0"><span class="steg__nr">1</span><span class="steg__text"><strong>Lägg ut det du har över</strong><span>Fotografera plantan, välj växttyp och kommun och skriv vad du söker. Klart på en minut.</span></span></button>
+        <button type="button" class="steg" aria-pressed="false" data-steg="1"><span class="steg__nr">2</span><span class="steg__text"><strong>Hitta något du vill ha</strong><span>Sök på kommun, växttyp eller fritext. Spara sökningar du gör ofta och samla favoriterna.</span></span></button>
+        <button type="button" class="steg" aria-pressed="false" data-steg="2"><span class="steg__nr">3</span><span class="steg__text"><strong>Kom överens</strong><span>Skriv i chatten och bestäm hur ni gör med hämtning eller byte.</span></span></button>
+      </div>
+      <div class="sa__bild">
+        <div>
+          <img class="telefon" data-stegbild="0" src="bild:05-iphone.webp" sizes="300px" alt="Formuläret Skapa ny annons" loading="lazy">
+          <img class="telefon" data-stegbild="1" src="bild:01-iphone.webp" sizes="300px" alt="Senaste annonserna i appen" loading="lazy" hidden>
+          <img class="telefon" data-stegbild="2" src="bild:03-iphone.webp" sizes="300px" alt="En chatt om en ros som ska hämtas" loading="lazy" hidden>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="radgivare" id="radgivare" aria-labelledby="radgivare-rubrik">
+    <div class="inre">
+      <div class="radgivare__text">
+        <p class="ogon">Ingår i appen</p>
+        <h2 id="radgivare-rubrik">Fråga växtrådgivaren</h2>
+        <p>Ska sticklingen stå i vatten eller jord? Varför gulnar bladen? Rådgivaren svarar på frågor om skötsel, förökning och övervintring, direkt i appen. Välj en fråga och se hur det kan låta.</p>
+        <div class="fragval" role="group" aria-label="Exempelfrågor" data-fragval hidden>
+          <button type="button" aria-pressed="true" data-fraga="0">Hur vattnar jag en pelargon på vintern?</button>
+          <button type="button" aria-pressed="false" data-fraga="1">Ska sticklingen stå i vatten eller jord?</button>
+          <button type="button" aria-pressed="false" data-fraga="2">Varför gulnar bladen?</button>
+        </div>
+        <div class="samtal" aria-live="polite">
+          <div data-samtal="0">
+            <p class="samtal__fraga">Hur vattnar jag en pelargon på vintern?</p>
+            <div class="samtal__svar"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#3D2F00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5.1-6C9.5 14.5 12 13 13 12"/></svg></span><p>Sparsamt. Låt jorden torka upp mellan vattningarna och ställ plantan ljust och svalt, gärna runt 10 till 15 grader. Pelargonen vilar på vintern och tar lättare skada av för mycket vatten än för lite.</p></div>
+          </div>
+          <div data-samtal="1" hidden>
+            <p class="samtal__fraga">Ska sticklingen stå i vatten eller jord?</p>
+            <div class="samtal__svar"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#3D2F00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5.1-6C9.5 14.5 12 13 13 12"/></svg></span><p>Många rotar sig fint i ett glas vatten, som monstera och palettblad. Plantera dem i jord när rötterna är ett par centimeter långa. Pelargoner och suckulenter vill hellre direkt i lätt fuktig jord.</p></div>
+          </div>
+          <div data-samtal="2" hidden>
+            <p class="samtal__fraga">Varför gulnar bladen?</p>
+            <div class="samtal__svar"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#3D2F00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5.1-6C9.5 14.5 12 13 13 12"/></svg></span><p>Oftast är det för mycket vatten. Känn efter en bit ned i jorden, och vänta med nästa vattning om den är blöt. Gulnar bara de nedersta bladen kan det vara plantan som gör sig av med gamla blad.</p></div>
+          </div>
+          <p class="samtal__not">Exempel på svar. Gratis ingår fem frågor om dagen.</p>
+        </div>
+      </div>
+      <div class="radgivare__bild">
+        <div><img class="telefon" src="bild:04-iphone.webp" sizes="290px" alt="Växtrådgivaren svarar på hur man vattnar en pelargon under vintern" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tryggt inre" aria-labelledby="tryggt-rubrik">
+    <div class="tryggt__text">
+      <p class="ogon">Tryggt och schysst</p>
+      <h2 id="tryggt-rubrik">Ett ställe där folk är snälla mot varandra</h2>
+      <p>Det ska kännas lika enkelt som att knacka på hos grannen. Därför finns några regler som sköts åt dig.</p>
+    </div>
+    <ul>
+      <li><span><svg viewBox="0 0 24 24" fill="none" stroke="#2F7D3B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg></span><h3>Bilderna granskas</h3><p>Varje bild kontrolleras automatiskt när den laddas upp.</p></li>
+      <li><span><svg viewBox="0 0 24 24" fill="none" stroke="#2F7D3B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><h3>Inga nummer ut</h3><p>Allt sker i chatten. Du ser när den andra är online.</p></li>
+      <li><span><svg viewBox="0 0 24 24" fill="none" stroke="#2F7D3B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/></svg></span><h3>Anmäl och blockera</h3><p>Annonser och meddelanden som inte hör hemma kan anmälas.</p></li>
+      <li><span><svg viewBox="0 0 24 24" fill="none" stroke="#2F7D3B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>Borta inom ett dygn</h3><p>Det som bryter mot reglerna tas bort inom 24 timmar.</p></li>
+    </ul>
+  </section>
+
+  <section class="priser" id="priser" aria-labelledby="priser-rubrik">
+    <div class="inre">
+      <div class="priser__topp">
+        <div><p class="ogon">Priser</p><h2 class="vb-h2" id="priser-rubrik">Grunden är gratis. Mer om du vill.</h2></div>
+        <div class="period" role="group" aria-label="Betala per månad eller per år" data-period hidden>
+          <button type="button" aria-pressed="true" data-per="man">Per månad</button>
+          <button type="button" aria-pressed="false" data-per="ar">Per år</button>
+        </div>
+      </div>
+      <div class="planer">
+        <div class="plan">
+          <h3>Gratis</h3>
+          <p class="plan__belopp"><strong>0 kr</strong></p>
+          <p>Allt du behöver för att byta och skänka.</p>
+          <ul><li>Obegränsat med annonser</li><li>Fem samtidiga konversationer</li><li>Fem frågor om dagen till rådgivaren</li><li>Tre bilder per annons</li></ul>
+        </div>
+        <div class="plan plan--markerad">
+          <h3>Plus</h3>
+          <p class="plan__belopp"><strong data-man="29 kr" data-ar="279 kr">29 kr</strong><span data-man="i månaden" data-ar="per år">i månaden</span></p>
+          <p data-man="För dig som byter ofta." data-ar="För dig som byter ofta. Du sparar 69 kr.">För dig som byter ofta.</p>
+          <ul><li>Obegränsat med konversationer</li><li>30 frågor om dagen till rådgivaren</li><li>Fem bilder per annons</li><li>Högre upp i sökresultaten</li></ul>
+          <a class="knapp" href="{{lankar.premium}}">Välj Plus</a>
+        </div>
+        <div class="plan">
+          <h3>Pro</h3>
+          <p class="plan__belopp"><strong data-man="79 kr" data-ar="759 kr">79 kr</strong><span data-man="i månaden" data-ar="per år">i månaden</span></p>
+          <p data-man="För plantskolan i garaget." data-ar="För plantskolan i garaget. Du sparar 189 kr.">För plantskolan i garaget.</p>
+          <ul><li>Obegränsad växtrådgivare</li><li>Tio bilder per annons</li><li>Detaljerad statistik för annonserna</li><li>Prioriterad support</li></ul>
+        </div>
+      </div>
+      <div class="priser__fot">
+        <p><span>Boost</span>Vill du synas extra? Lyft en annons i sju dagar för 19 kr.</p>
+        <p>Priserna gäller när du betalar på vaxtborsen.se. I appen visar App Store sitt eget pris, som kan skilja sig något. Prenumerationen förnyas automatiskt och kan sägas upp när som helst.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="fragor" id="fragor" aria-labelledby="fragor-rubrik">
+    <h2 id="fragor-rubrik">Vanliga frågor</h2>
+    <div class="fragor__lista">
+      <details open><summary>Kostar det något att lägga ut en annons?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Nej. Annonserna är gratis och obegränsade. Plus och Pro ger fler samtidiga konversationer, fler bilder per annons och mer hjälp av rådgivaren.</p></details>
+      <details><summary>Måste jag lämna ut mitt telefonnummer?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Nej. Alla överenskommelser sker i en egen chatt i appen. Varken telefonnummer eller mejladress behöver lämnas ut.</p></details>
+      <details><summary>Hur gör vi med hämtning och betalning?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Det bestämmer ni själva i chatten, oavsett om det gäller ett byte, en gåva eller ett köp.</p></details>
+      <details><summary>Kan jag använda Växtbörsen utan iPhone?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Ja. Växtbörsen fungerar också i webbläsaren, på datorn eller på en annan telefon.</p></details>
+      <details><summary>Vad får man annonsera?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Sticklingar, plantor, frön, lökar och krukor. Det som inte hör hemma kan anmälas och tas bort inom ett dygn.</p></details>
+      <details><summary>Hur säger jag upp Plus eller Pro?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>I Inställningar på din iPhone, under ditt namn och Prenumerationer. Du behåller nivån perioden ut.</p></details>
+    </div>
+  </section>
+
+  <section class="avslut inre" aria-labelledby="avslut-rubrik">
+    <div>
+      <div class="avslut__text">
+        <h2 id="avslut-rubrik">Din fönsterbräda är full. Någon annans är tom.</h2>
+        <p>Ju fler som är med, desto mer finns att byta. Lägg ut din första stickling i dag och tipsa odlarna där du bor.</p>
+      </div>
+      <a class="knapp" href="{{lankar.appStore}}">Ladda ned Växtbörsen</a>
+    </div>
+  </section>
+</main>
+
+<footer class="sf inre">
+  <p><img src="ikon" sizes="28px" width="28" height="28" alt="">Byggt i Sverige, för trädgårdar, balkonger och fönsterbrädor</p>
+  <ul>
+    <li><a href="{{lankar.villkor}}">Användarvillkor</a></li>
+    <li><a href="{{lankar.integritet}}">Personuppgifter</a></li>
+    <li><a href="mailto:kontakt@criteroconsulting.se">Kontakt</a></li>
+    <li><a href="https://appar.critero.se/">Fler appar från Critero</a></li>
+  </ul>
+</footer>
+
+<script>
+(() => {
+  // En grupp knappar där en i taget är vald och visar sitt innehåll.
+  const vaxla = (knappar, nyckel, visa) => {
+    for (const knapp of knappar) knapp.addEventListener("click", () => {
+      for (const k of knappar) k.setAttribute("aria-pressed", String(k === knapp));
+      visa(knapp.dataset[nyckel]);
+    });
+  };
+  const steg = [...document.querySelectorAll("[data-steg]")];
+  vaxla(steg, "steg", (i) => { for (const b of document.querySelectorAll("[data-stegbild]")) b.hidden = b.dataset.stegbild !== i; });
+
+  const fragval = document.querySelector("[data-fragval]");
+  fragval.hidden = false;
+  vaxla([...fragval.querySelectorAll("button")], "fraga", (i) => { for (const s of document.querySelectorAll("[data-samtal]")) s.hidden = s.dataset.samtal !== i; });
+
+  const period = document.querySelector("[data-period]");
+  period.hidden = false;
+  vaxla([...period.querySelectorAll("button")], "per", (p) => { for (const e of document.querySelectorAll("[data-man]")) e.textContent = e.dataset[p]; });
+})();
+</script>

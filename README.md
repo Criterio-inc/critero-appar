@@ -8,7 +8,8 @@ Sajten består bara av statiska sidor. Ett litet Node-skript bygger dem ur en js
 
 ```
 appar/<slug>.json      En fil per app: texter, länkar, bilder, källkod
-saljappar/<slug>.json  Betalapparna, som får egna sidor på <app>.critero.se
+saljappar/<slug>.json  Betalapparna: adress, bilder och länkar
+saljsidor/<slug>.html  Betalapparnas säljsidor i appens egen stil, på <app>.critero.se
 bilder/<slug>/         Ikon (1024 px) och skärmbilder i full storlek
 src/assets/            Stilmall, typsnitt (på sajten själv) och filterskriptet
 src/rot/               Filer som läggs i roten: favicon, robots.txt
@@ -18,6 +19,10 @@ verktyg/slapp.mjs      Släpper en ny Mac-version på GitHub och för in den på
 ```
 
 Bygget gör om bilderna till webp i några bredder och cachar dem i `.bildcache/`. Sidorna, sitemap och delningsbilden skapas på nytt varje gång.
+
+## Betalapparnas säljsidor
+
+Everfolio, Växtbörsen, Sparkboard och Romanförfattaren kostar pengar och har egna säljsidor med appens egna typsnitt och färger. Varje sida skrivs för hand i `saljsidor/<slug>.html` (stil, innehåll och ett litet skript för demorna), och bygget lägger till sidhuvudet, bilderna och länkarna ur `saljappar/<slug>.json`. Typsnitten ligger i `src/assets/fonts` tillsammans med sina licenser.
 
 ## Kom igång
 
