@@ -61,7 +61,7 @@
   },
   "lankar": {
     "support": "https://github.com/Criterio-inc/saecula-open/issues",
-    "nedladdning": "https://github.com/Criterio-inc/saecula-open/releases/download/v0.4.3/Saecula-0.4.3.dmg",
+    "nedladdning": "https://github.com/Criterio-inc/saecula-open/releases/download/v0.4.4/Saecula-0.4.4.dmg",
     "nedladdningText": "Ladda ned för Mac"
   },
   "release": {
@@ -118,5 +118,5 @@
     }
   ],
   "heroAntal": 1,
-  "version": "0.4.3"
+  "version": "0.4.4"
 }
