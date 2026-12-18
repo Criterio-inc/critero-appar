@@ -17,6 +17,8 @@ const SLUT = path.join(ROT, process.env.UT || "dist");
 const TMP = path.join(ROT, `.dist-${process.pid}`);
 const CACHE = path.join(ROT, ".bildcache");
 const SAJT = "https://appar.critero.se";
+// Betalapparna (saljappar/*.json) får samma sidmall men egen adress, <slug>.critero.se, och syns inte
+// i översikten. vercel.json skickar den adressens startsida till /<slug>/.
 // Utkast byggs bara lokalt med UTKAST=1, som dev-servern sätter. Ett vanligt bygge,
 // till exempel på Vercel, tar aldrig med dem. Utkasten ligger i utkast/appar och utkast/bilder,
 // som är gitignorerade, så att varken text eller bilder hamnar i det publika repot.
@@ -120,12 +122,16 @@ const STATUS = { appstore: "I App Store", mac: "Mac-app", webb: "Webbapp", ny: "
 const BILDROT = new Map();
 
 async function lasAppar() {
-  const kallor = [{ data: "appar", bilder: "bilder", utkast: false }];
+  const kallor = [{ data: "appar", bilder: "bilder", utkast: false }, { data: "saljappar", bilder: "bilder", utkast: false, salj: true }];
   if (VISA_UTKAST && (await finns(path.join(ROT, "utkast/appar")))) kallor.push({ data: "utkast/appar", bilder: "utkast/bilder", utkast: true });
   const appar = [];
   for (const kalla of kallor) for (const f of (await readdir(path.join(ROT, kalla.data))).filter((f) => f.endsWith(".json")).sort()) {
     const app = JSON.parse(await readFile(path.join(ROT, kalla.data, f), "utf8"));
     if (kalla.utkast) app.utkast = true;
+    if (kalla.salj) {
+      app.salj = true;
+      if (!/^https:\/\/[a-z0-9-]+\.critero\.se$/.test(app.adress || "")) throw new Error(`${f}: adress ska vara https://<namn>.critero.se`);
+    }
     if (BILDROT.has(app.slug)) throw new Error(`${f}: slug "${app.slug}" finns två gånger`);
     BILDROT.set(app.slug, path.join(ROT, kalla.bilder, app.slug));
     for (const k of KRAV) if (app[k] == null) throw new Error(`${f}: fältet "${k}" saknas`);
@@ -140,18 +146,18 @@ async function lasAppar() {
 }
 
 // ── Gemensamma delar ───────────────────────────────────────────────────────
-async function sidhuvud(aktiv) {
+async function sidhuvud(aktiv, bas = "") {
   return `
 <a class="hoppa" href="#innehall">Hoppa till innehållet</a>
 <header class="sh">
   <div class="sh__inre">
-    <a class="sh__logga" href="/" aria-label="Critero appar, till startsidan">
+    <a class="sh__logga" href="${bas}/" aria-label="Critero appar, till startsidan">
       <img src="/assets/critero-tecken.png" alt="" width="36" height="26">
       <span class="sh__namn">Critero</span><span class="sh__under">/ appar</span>
     </a>
     <nav class="sh__nav" aria-label="Huvudmeny">
-      <a href="/#apparna"${aktiv === "appar" ? ' aria-current="page"' : ""}>Apparna</a>
-      <a href="/#bygg-vidare">Bygg vidare</a>
+      <a href="${bas}/#apparna"${aktiv === "appar" ? ' aria-current="page"' : ""}>Apparna</a>
+      <a href="${bas}/#bygg-vidare">Bygg vidare</a>
       ${await extern("https://www.criteroconsulting.se", "Om Critero")}
       ${await extern("https://github.com/Criterio-inc", `${await ikon("github")}<span>GitHub</span>`, "knapp knapp--mork knapp--liten")}
       <button class="temaknapp" type="button" hidden aria-label="Mörkt läge" aria-pressed="false">${await ikon("moon", "ikon temaknapp__mane")}${await ikon("sun", "ikon temaknapp__sol")}</button>
@@ -174,8 +180,8 @@ async function sidfot() {
 </footer>`;
 }
 
-function sida({ titel, beskrivning, sokvag, kropp, delningsbild, tema }) {
-  const url = SAJT + sokvag;
+function sida({ titel, beskrivning, sokvag, kropp, delningsbild, tema, bas = SAJT }) {
+  const url = bas + sokvag;
   return `<!doctype html>
 <html lang="sv">
 <head>
@@ -189,7 +195,7 @@ function sida({ titel, beskrivning, sokvag, kropp, delningsbild, tema }) {
 <meta property="og:title" content="${esc(titel)}">
 <meta property="og:description" content="${esc(beskrivning)}">
 <meta property="og:url" content="${url}">
-${delningsbild ? `<meta property="og:image" content="${SAJT}${delningsbild}">` : ""}
+${delningsbild ? `<meta property="og:image" content="${bas}${delningsbild}">` : ""}
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F5F1E6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16150F" media="(prefers-color-scheme: dark)">
@@ -347,6 +353,8 @@ async function knappar(app) {
   if (l.appStore) ut.push(await extern(l.appStore, `${await ikon("smartphone")}<span>Hämta i App Store</span>`, "knapp knapp--accent"));
   if (l.macAppStore) ut.push(await extern(l.macAppStore, `${await ikon("monitor")}<span>Hämta i Mac App Store</span>`, `knapp ${ut.length ? "knapp--sekundar" : "knapp--accent"}`));
   if (l.nedladdning) ut.push(await extern(l.nedladdning, `${await ikon("download")}<span>${esc(l.nedladdningText || "Ladda ned för Mac")}</span>`, `knapp ${ut.length ? "knapp--sekundar" : "knapp--accent"}`));
+  if (l.hemsida) ut.push(await extern(l.hemsida, `${await ikon("globe")}<span>Till ${esc(new URL(l.hemsida).hostname)}</span>`, `knapp ${ut.length ? "knapp--sekundar" : "knapp--accent"}`));
+  if (l.deltagare) ut.push(await extern(l.deltagare, `${await ikon("qr-code")}<span>Gå med i en workshop</span>`, "knapp knapp--ljus"));
   if (l.webb) ut.push(await extern(l.webb, `${await ikon(app.kategorier.includes("spel") ? "gamepad-2" : "globe")}<span>${esc(l.webbText || (app.kategorier.includes("spel") ? "Spela i webbläsaren" : "Öppna webbappen"))}</span>`, `knapp ${ut.length ? "knapp--sekundar" : "knapp--accent"}`));
   return ut;
 }
@@ -359,10 +367,13 @@ async function appsida(app, alla, ikoner, bilder) {
   const accent = app.accent || "#2E5A45";
   const knapprad = await knappar(app);
   const ingenNedladdning = !knapprad.length;
-  if (ingenNedladdning && !k.publik) knapprad.push(`<span class="knapp knapp--inaktiv" aria-disabled="true">${esc(app.saknasText || "Nedladdning kommer")}</span>`);
-  knapprad.push(k.publik
-    ? await extern(k.url, `${await ikon("github")}<span>${ingenNedladdning ? "Hämta koden på GitHub" : "Källkod"}</span>`, `knapp ${ingenNedladdning ? "knapp--accent" : "knapp--ljus"}`)
-    : `<a class="knapp knapp--ljus" href="#kallkod">${await ikon("code-xml")}<span>Källkoden kommer</span></a>`);
+  const bas = app.salj ? SAJT : "";
+  if (!app.salj) {
+    if (ingenNedladdning && !k.publik) knapprad.push(`<span class="knapp knapp--inaktiv" aria-disabled="true">${esc(app.saknasText || "Nedladdning kommer")}</span>`);
+    knapprad.push(k.publik
+      ? await extern(k.url, `${await ikon("github")}<span>${ingenNedladdning ? "Hämta koden på GitHub" : "Källkod"}</span>`, `knapp ${ingenNedladdning ? "knapp--accent" : "knapp--ljus"}`)
+      : `<a class="knapp knapp--ljus" href="#kallkod">${await ikon("code-xml")}<span>Källkoden kommer</span></a>`);
+  }
 
   const heroBilder = b.slice(0, app.heroAntal ?? 2);
   const hero = heroBilder.length ? `
@@ -416,6 +427,26 @@ async function appsida(app, alla, ikoner, bilder) {
   </section>`);
   }
 
+  if (app.priser?.planer?.length) {
+    const pr = app.priser;
+    const planer = pr.planer.map((x) => `
+      <li class="pris__plan${x.markerad ? " pris__plan--markerad" : ""}">
+        <h3>${esc(x.namn)}</h3>
+        <p class="pris__belopp"><strong>${esc(x.pris)}</strong>${x.per ? ` <span>${esc(x.per)}</span>` : ""}</p>
+        ${x.text ? `<p class="pris__text">${esc(x.text)}</p>` : ""}
+        ${x.lista?.length ? `<ul role="list">${x.lista.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
+      </li>`).join("");
+    sektioner.push(`
+  <section class="pris" aria-labelledby="pris-rubrik">
+    <p class="ogon">Priset</p>
+    <h2 id="pris-rubrik">${esc(pr.rubrik || "Vad kostar det?")}</h2>
+    ${pr.text ? `<p class="pris__ingress">${esc(pr.text)}</p>` : ""}
+    <ul class="pris__planer pris__planer--${pr.planer.length}" role="list">${planer}
+    </ul>
+    ${pr.not ? `<p class="pris__not">${esc(pr.not)}</p>` : ""}
+  </section>`);
+  }
+
   if (app.integritet) {
     const lista = await Promise.all((app.integritet.lista || []).map(async (p) => `<li>${p.ikon ? await ikon(p.ikon, "ikon", "duotone") : ""}<div><h3>${esc(p.titel)}</h3><p>${esc(p.text)}</p></div></li>`));
     sektioner.push(`
@@ -431,7 +462,7 @@ async function appsida(app, alla, ikoner, bilder) {
 
   // Källkoden: publikt repo visar klonkommandot, annars ett ärligt besked.
   const byggdMed = (app.kallkod?.byggdMed || []).map((t) => `<li>${esc(t)}</li>`).join("");
-  sektioner.push(`
+  if (!app.salj) sektioner.push(`
   <section class="kallkod" id="kallkod" aria-labelledby="kod-rubrik">
     <div class="kallkod__text">
       <p class="ogon ogon--ljus">${k.publik ? `Öppen källkod${k.licens ? ` · ${esc(k.licens)}` : ""}` : "Källkod"}</p>
@@ -444,6 +475,21 @@ async function appsida(app, alla, ikoner, bilder) {
     </div>
     ${byggdMed ? `<div class="kallkod__med"><h3>Byggd med</h3><ul role="list">${byggdMed}</ul></div>` : ""}
   </section>`);
+
+  if (app.salj) {
+    const dit = l.hemsida
+      ? await extern(l.hemsida, `<span>Till ${esc(new URL(l.hemsida).hostname)}</span>${await ikon("arrow-up-right")}`, "knapp knapp--accent")
+      : await extern(l.appStore, `${await ikon("smartphone")}<span>Hämta i App Store</span>`, "knapp knapp--accent");
+    sektioner.push(`
+  <section class="vidare" aria-labelledby="vidare-rubrik">
+    <img src="${ik.src}" srcset="${ik.srcset}" sizes="88px" width="88" height="88" alt="">
+    <div>
+      <h2 id="vidare-rubrik">${l.hemsida ? `Allt om ${esc(app.namn)} finns på ${esc(new URL(l.hemsida).hostname)}` : `Hämta ${esc(app.namn)}`}</h2>
+      <p>${l.hemsida ? "Där finns hela beskrivningen, inloggningen och villkoren." : "Appen finns i App Store. Frågor och svar finns på supportsidan."}</p>
+    </div>
+    <div class="knapprad">${dit}${!l.hemsida && l.support ? await extern(l.support, "<span>Support</span>", "knapp knapp--ljus") : ""}</div>
+  </section>`);
+  }
 
   if (app.fragor?.length) {
     sektioner.push(`
@@ -459,7 +505,7 @@ async function appsida(app, alla, ikoner, bilder) {
     ["Pris", app.pris || "Gratis"],
     ["Version", app.version],
   ].filter(([, v]) => v);
-  const stod = [l.support && ["Support", l.support], l.integritet && ["Integritet", l.integritet]].filter(Boolean);
+  const stod = [l.hemsida && ["Webbplats", l.hemsida], l.support && ["Support", l.support], l.integritet && ["Integritet", l.integritet], l.villkor && ["Villkor", l.villkor]].filter(Boolean);
   sektioner.push(`
   <section class="fakta" aria-label="Fakta om ${esc(app.namn)}">
     <dl>
@@ -469,14 +515,14 @@ async function appsida(app, alla, ikoner, bilder) {
   </section>`);
 
   const andra = alla.filter((a) => a.slug !== app.slug).slice(0, 8);
-  const fler = andra.map((a) => `<li><a href="/${a.slug}/"><img src="${ikoner[a.slug].src}" srcset="${ikoner[a.slug].srcset}" sizes="56px" width="56" height="56" alt="" loading="lazy"><span>${esc(a.namn)}</span></a></li>`).join("");
+  const fler = andra.map((a) => `<li><a href="${bas}/${a.slug}/"><img src="${ikoner[a.slug].src}" srcset="${ikoner[a.slug].srcset}" sizes="56px" width="56" height="56" alt="" loading="lazy"><span>${esc(a.namn)}</span></a></li>`).join("");
 
-  const kropp = `${await sidhuvud()}
+  const kropp = `${await sidhuvud("", bas)}
 <main id="innehall" class="appsida">
   ${app.utkast ? `<p class="utkastrad" role="note"><strong>Utkast.</strong> Sidan syns bara i den lokala förhandsvisningen och följer inte med när sajten publiceras.</p>` : ""}
   <section class="ah" aria-labelledby="app-rubrik">
     <div class="ah__text">
-      <a class="tillbaka" href="/#apparna">${await ikon("arrow-left")}<span>Alla appar</span></a>
+      <a class="tillbaka" href="${bas}/#apparna">${await ikon("arrow-left")}<span>${app.salj ? "Alla appar från Critero" : "Alla appar"}</span></a>
       <img class="ah__ikon" src="${ik.src}" srcset="${ik.srcset}" sizes="112px" width="112" height="112" alt="">
       <p class="ogon">${esc(plattformsrad(app))}</p>
       <h1 id="app-rubrik">${esc(app.namn)}</h1>
@@ -484,14 +530,14 @@ async function appsida(app, alla, ikoner, bilder) {
       <div class="knapprad">
         ${knapprad.join("\n        ")}
       </div>
-      <p class="ah__fakta">${esc([app.pris || "Gratis", k.publik && `Öppen källkod${k.licens ? ` (${k.licens})` : ""}`, app.version && `Version ${app.version}`].filter(Boolean).join(" · "))}</p>
+      <p class="ah__fakta">${esc(app.salj ? app.prisrad || "" : [app.pris || "Gratis", k.publik && `Öppen källkod${k.licens ? ` (${k.licens})` : ""}`, app.version && `Version ${app.version}`].filter(Boolean).join(" · "))}</p>
     </div>${hero}
   </section>
 ${sektioner.join("\n")}
   <nav class="fler" aria-labelledby="fler-rubrik">
-    <h2 id="fler-rubrik">Fler appar</h2>
+    <h2 id="fler-rubrik">${app.salj ? "Gratisappar från Critero" : "Fler appar"}</h2>
     <ul role="list">${fler}</ul>
-    <p><a href="/#apparna">Se alla ${alla.length} appar</a></p>
+    <p><a href="${bas}/#apparna">Se alla ${alla.length} appar</a></p>
   </nav>
 </main>
 ${await sidfot()}`;
@@ -499,10 +545,11 @@ ${await sidfot()}`;
   return sida({
     titel: `${app.namn} · ${app.rad}`,
     beskrivning: app.beskrivning || app.kort,
-    sokvag: `/${app.slug}/`,
+    sokvag: app.salj ? "/" : `/${app.slug}/`,
     kropp,
     delningsbild: ik.png,
     tema: tema(accent),
+    bas: app.salj ? app.adress : SAJT,
   });
 }
 
@@ -549,10 +596,12 @@ async function bygg() {
   await cp(path.join(SRC, "assets"), path.join(TMP, "assets"), { recursive: true });
   await cp(path.join(SRC, "rot"), TMP, { recursive: true });
 
-  const appar = await lasAppar();
+  const allaAppar = await lasAppar();
+  const appar = allaAppar.filter((a) => !a.salj);
+  const salj = allaAppar.filter((a) => a.salj);
   const ikoner = {};
   const bilder = {};
-  for (const app of appar) {
+  for (const app of allaAppar) {
     ikoner[app.slug] = await appikon(app);
     bilder[app.slug] = [];
     for (const x of app.bilder || []) {
@@ -571,6 +620,7 @@ async function bygg() {
 
   await skriv("index.html", await startsida(appar, ikoner, bilder));
   for (const app of appar) await skriv(`${app.slug}/index.html`, await appsida(app, appar, ikoner, bilder));
+  for (const app of salj) await skriv(`${app.slug}/index.html`, await appsida(app, appar, ikoner, bilder));
   await skriv("404.html", await sida404());
   await delningsbild(appar);
 
@@ -584,7 +634,7 @@ ${urls.map((u) => `  <url><loc>${SAJT}${u}</loc><lastmod>${idag}</lastmod></url>
 
   await rm(SLUT, { recursive: true, force: true });
   await rename(TMP, SLUT);
-  console.log(`Byggt: ${appar.length} appar, ${urls.length} sidor på ${((Date.now() - start) / 1000).toFixed(1)} s → ${path.relative(ROT, SLUT)}/${VISA_UTKAST ? " (med utkast)" : ""}`);
+  console.log(`Byggt: ${appar.length} appar och ${salj.length} betalappar, ${urls.length + salj.length} sidor på ${((Date.now() - start) / 1000).toFixed(1)} s → ${path.relative(ROT, SLUT)}/${VISA_UTKAST ? " (med utkast)" : ""}`);
 }
 
 bygg().catch(async (e) => {

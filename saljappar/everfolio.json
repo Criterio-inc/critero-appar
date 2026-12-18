@@ -1,0 +1,171 @@
+{
+  "slug": "everfolio",
+  "namn": "Everfolio",
+  "adress": "https://everfolio.critero.se",
+  "rad": "Albumen på vinden förtjänar bättre än att glömmas.",
+  "kort": "Fota gamla fotoalbum sida för sida och sök i bildtexterna, även de handskrivna.",
+  "beskrivning": "Everfolio gör gamla fotoalbum sökbara i telefonen. Fota albumsidan som den ligger, så läser appen av bildtexterna, även de handskrivna.",
+  "plattformar": [
+    "iPhone"
+  ],
+  "kategorier": [
+    "iphone"
+  ],
+  "status": "appstore",
+  "ikon": "ikon.png",
+  "accent": "#2F5A43",
+  "ingress": [
+    "Fota albumsidan som den ligger. Everfolio rätar upp bilden, lägger sidan i rätt bok och läser av bildtexterna. Om tjugo år hittar du fortfarande ”mormor vid bryggan” på några sekunder.",
+    "Någon skrev en gång med blyerts under bilden vem som var med och vilket år det var. Den raden är det som gör ett foto till ett minne, och den försvinner när albumet bara fotas av. Everfolio läser av bildtexterna ordagrant, även handskrivna, och ger varje sida en egen beskrivning."
+  ],
+  "funktioner": {
+    "rubrik": "Från vinden till hyllan på en kväll",
+    "lista": [
+      {
+        "ikon": "crop",
+        "titel": "Rätar upp sneda sidor",
+        "text": "Justera hörnen med fingret om något hamnat snett. Resten sköter appen."
+      },
+      {
+        "ikon": "pen-nib",
+        "titel": "Läser handskrift",
+        "text": "Bildtexter och handskrivna rader blir text du kan söka i."
+      },
+      {
+        "ikon": "magnifying-glass",
+        "titel": "Sök i minnena",
+        "text": "Sök på det som står skrivet, eller beskriv minnet med dina egna ord."
+      },
+      {
+        "ikon": "book-open",
+        "titel": "Bläddra som förr",
+        "text": "Uppslag och sidnummer i samma ordning som i originalet."
+      },
+      {
+        "ikon": "paint-brush",
+        "titel": "Egna akvarellpärmar",
+        "text": "Varje album blir en bok på hyllan, med en pärm som är målad just för den."
+      },
+      {
+        "ikon": "house",
+        "titel": "Originalen stannar hemma",
+        "text": "Du fotar sidan som den ligger. Inga foton behöver lossas eller skickas iväg."
+      }
+    ]
+  },
+  "bilder": [
+    {
+      "fil": "01-iphone.webp",
+      "enhet": "iphone",
+      "text": "Fota sidan som den ligger, så hittar appen fotot"
+    },
+    {
+      "fil": "02-iphone.webp",
+      "enhet": "iphone",
+      "text": "Varje album blir en bok på hyllan"
+    },
+    {
+      "fil": "03-iphone.webp",
+      "enhet": "iphone",
+      "text": "Albumets sidor i samma ordning som i originalet"
+    },
+    {
+      "fil": "04-iphone.webp",
+      "enhet": "iphone",
+      "text": "Bläddra i uppslagen med bildtexten avläst"
+    },
+    {
+      "fil": "05-iphone.webp",
+      "enhet": "iphone",
+      "text": "Sök på det som står skrivet under fotot"
+    }
+  ],
+  "priser": {
+    "rubrik": "Ett helt album gratis att prova",
+    "text": "Arkivet kostar 199 kr om året. Det är mindre än 17 kronor i månaden, och då ingår första albumet.",
+    "planer": [
+      {
+        "namn": "Prova",
+        "pris": "0 kr",
+        "text": "Sextio sidor, nog för ett helt album.",
+        "lista": [
+          "Allt i appen, upp till 60 sidor",
+          "Sök i bildtexter och beskrivningar",
+          "Ingen prenumeration för att börja"
+        ]
+      },
+      {
+        "namn": "Everfolio-arkivet",
+        "pris": "199 kr",
+        "per": "om året",
+        "text": "Håller hyllan öppen: lagringen, sökningen och läsningen.",
+        "lista": [
+          "Första albumet ingår",
+          "Albumen lagras i Stockholm",
+          "Slutar du betala raderas ingenting"
+        ],
+        "markerad": true
+      },
+      {
+        "namn": "Fler album",
+        "pris": "99 kr",
+        "per": "per album",
+        "text": "Köps en gång och är ditt för alltid.",
+        "lista": [
+          "En albumplats rymmer 80 sidor",
+          "Ingen extra månadskostnad",
+          "Egen pärm på hyllan"
+        ]
+      }
+    ],
+    "not": "Prenumerationen dras via ditt Apple-konto och förnyas automatiskt. Du säger upp den i App Store-inställningarna."
+  },
+  "integritet": {
+    "rubrik": "Tryggt att lämna över",
+    "text": "Du lämnar över något som inte går att ersätta, så det ska vara enkelt att veta var det tar vägen. Everfolio görs i Sverige, albumen lagras i Stockholm och villkoren finns på svenska.",
+    "lista": [
+      {
+        "ikon": "archive",
+        "titel": "Inget försvinner om du slutar betala",
+        "text": "Arkivet blir ett bibliotek att bläddra och söka i tills du öppnar hyllan igen."
+      },
+      {
+        "ikon": "user-gear",
+        "titel": "Du bestämmer över kontot",
+        "text": "Raderar du kontot i appen försvinner albumen och alla skannade sidor för gott."
+      }
+    ]
+  },
+  "lankar": {
+    "appStore": "https://apps.apple.com/se/app/everfolio/id6804448574",
+    "support": "https://dokument.criteroconsulting.se/annat/everfolio-support/",
+    "integritet": "https://dokument.criteroconsulting.se/annat/everfolio-integritet/",
+    "villkor": "https://dokument.criteroconsulting.se/annat/everfolio-villkor/"
+  },
+  "krav": "iPhone med iOS 15.1 eller senare",
+  "prisrad": "60 sidor gratis · Sedan 199 kr om året",
+  "pris": "60 sidor gratis, sedan 199 kr om året. Fler album 99 kr styck.",
+  "version": "1.0",
+  "fragor": [
+    {
+      "fraga": "Måste jag ta ut fotona ur albumet?",
+      "svar": "Nej. Du fotar sidan som den ligger, och Everfolio rätar upp bilden. Det går också bra att hämta en bild du redan har i biblioteket."
+    },
+    {
+      "fraga": "Klarar den handskrivna bildtexter?",
+      "svar": "Ja. Bildtexterna läses av ordagrant, även de som är skrivna för hand, och varje sida får en beskrivning. Det är därför du kan söka i albumen."
+    },
+    {
+      "fraga": "Vad händer om jag slutar prenumerera?",
+      "svar": "Ingenting raderas. Arkivet blir ett bibliotek som du kan bläddra och söka i, och du kan öppna hyllan igen när du vill skanna mer."
+    },
+    {
+      "fraga": "Hur många sidor får plats?",
+      "svar": "Sextio sidor är gratis. Med arkivet ingår första albumet, och varje albumplats du köper till rymmer 80 sidor."
+    },
+    {
+      "fraga": "Var lagras bilderna?",
+      "svar": "I Stockholm. Everfolio görs i Sverige av Critero Consulting AB."
+    }
+  ]
+}
