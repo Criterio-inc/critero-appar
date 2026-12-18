@@ -130,5 +130,6 @@
       "fraga": "Är Mac-appen samma som webbversionen?",
       "svar": "Nästan. Mac-appen att ladda ned är version 1.0 från oktober, med nio banor och det äldre gränssnittet. Webbversionen är nyare och har tio banor."
     }
-  ]
+  ],
+  "version": "1.0.0"
 }
