@@ -102,6 +102,10 @@
     "support": null,
     "nedladdningText": "Ladda ned för Mac"
   },
+  "release": {
+    "repo": "Criterio-inc/toytorque",
+    "fil": "ToyTorque"
+  },
   "krav": [
     "Mac: macOS 13.3 eller senare, Intel eller Apple Silicon. Appen är signerad och notariserad av Apple.",
     "Webb: dator med tangentbord. Handkontroll fungerar också, i menyerna och i loppet."

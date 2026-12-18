@@ -79,6 +79,10 @@
   "lankar": {
     "support": "https://github.com/Criterio-inc/modellvagen/issues"
   },
+  "release": {
+    "repo": "Criterio-inc/modellvagen",
+    "fil": "Modellvagen"
+  },
   "krav": "Mac med macOS 14 eller senare. Molnmodeller kräver egna API-nycklar, och modeller på datorn kräver Ollama.",
   "pris": "Gratis",
   "version": "0.1 under uppbyggnad",

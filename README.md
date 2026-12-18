@@ -8,11 +8,13 @@ Sajten består bara av statiska sidor. Ett litet Node-skript bygger dem ur en js
 
 ```
 appar/<slug>.json      En fil per app: texter, länkar, bilder, källkod
+saljappar/<slug>.json  Betalapparna, som får egna sidor på <app>.critero.se
 bilder/<slug>/         Ikon (1024 px) och skärmbilder i full storlek
 src/assets/            Stilmall, typsnitt (på sajten själv) och filterskriptet
 src/rot/               Filer som läggs i roten: favicon, robots.txt
 verktyg/bygg.mjs       Bygger dist/ ur allt ovan
 verktyg/dev.mjs        Lokal server som bygger om när något ändras
+verktyg/slapp.mjs      Släpper en ny Mac-version på GitHub och för in den på sajten
 ```
 
 Bygget gör om bilderna till webp i några bredder och cachar dem i `.bildcache/`. Sidorna, sitemap och delningsbilden skapas på nytt varje gång.
@@ -37,9 +39,21 @@ Fält som måste finnas: `slug`, `namn`, `rad`, `kort`, `plattformar`, `kategori
 
 Appar som inte är klara att visas ligger i `utkast/appar/` och `utkast/bilder/`. Mappen följer inte med till GitHub, och den läses bara av den lokala förhandsvisningen (`npm run dev`). När en app ska ut flyttas dess json till `appar/` och bilderna till `bilder/`.
 
+## Släppa en ny Mac-version
+
+En app som laddas ned som dmg har `"release": { "repo": "Criterio-inc/<repo>", "fil": "<Filnamn>" }` i sin json-fil. Repot måste vara publikt. När appens eget release-skript har byggt och notariserat dmg:n:
+
+```bash
+node verktyg/slapp.mjs toytorque ~/Desktop/ToyTorque-1.1.0.dmg 1.1.0
+```
+
+Verktyget visar vad som ska hända och frågar innan det skapar releasen `v1.1.0` med filen `ToyTorque-1.1.0.dmg`. Sedan skriver det in versionen och nedladdningslänken i `appar/toytorque.json`, committar bara den filen och pushar. Pushen får Vercel att bygga om sajten.
+
+Har releasen redan skapats på annat sätt räcker `node verktyg/slapp.mjs <slug>`. Då förs den senaste releasen in på sajten. `--torr` visar vad som skulle hända utan att ändra något.
+
 ## Publicering
 
-Vercel kör `npm run bygg` och publicerar `dist/` (se `vercel.json`). Domänen appar.critero.se pekas hit med en CNAME hos One.com.
+Vercel kör `npm run bygg` och publicerar `dist/` (se `vercel.json`). Domänen appar.critero.se pekas hit med en CNAME hos One.com, och betalapparnas underdomäner likaså. Startsidan byggs till `startsida/` och nås via en omskrivning i `vercel.json`, eftersom Vercel annars serverar rotens index.html även på underdomänerna.
 
 ## Licens
 

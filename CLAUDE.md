@@ -17,6 +17,7 @@ Statisk sajt som presenterar Pär Levanders fria appar och spel. Byggs med `node
 - **Ljust och mörkt läge.** Alla färger ligger som `light-dark()`-värden i `:root` i site.css. Skriv aldrig en hårdkodad färg i en regel, lägg till ett värde i `:root` i stället. Knappen i sidhuvudet sparar valet i localStorage (`src/assets/js/tema.js`).
 - **Ikoner.** Phosphor (`@phosphor-icons/core`, MIT). I json-filerna anges Phosphors namn, t.ex. `"ikon": "magnifying-glass"`; funktioner och integritet ritas i tvåton, knappar i fet linje. Namnen finns på phosphoricons.com.
 - **Tillgänglighet.** Klickytor minst 44 px, synlig fokusmarkering, alt-text på skärmbilder (fältet `text`), `prefers-reduced-motion` respekteras.
+- **Nya Mac-versioner.** En app som laddas ned som dmg har `release.repo` och `release.fil` i sin json-fil. Ändra aldrig `version` eller `lankar.nedladdning` för hand för en sådan app. Släpp med `node verktyg/slapp.mjs <slug> <dmg> <version>`, som skapar GitHub-releasen och pushar json-filen, eller för in en befintlig release med `node verktyg/slapp.mjs <slug>`. Releasen blir publik direkt, så kör aldrig verktyget med `--ja` utan Pärs ja till just den versionen. Repot måste vara publikt.
 
 ## Bygga och titta
 
