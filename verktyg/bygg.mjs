@@ -184,6 +184,7 @@ function sida({ titel, beskrivning, sokvag, kropp, delningsbild, tema }) {
 ${delningsbild ? `<meta property="og:image" content="${SAJT}${delningsbild}">` : ""}
 <meta name="theme-color" content="#F5F1E6">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/SpaceGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v=__CSS__">

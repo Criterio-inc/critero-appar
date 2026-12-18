@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- appar.critero.se: fyra appbrickor. Den fjärde står öppen med en orange prick,
+       platsen för nästa app eller för den som bygger vidare. Ikonfamiljen, grön platta. -->
+  <rect width="1024" height="1024" fill="#3B7257"/>
+  <g fill="#F5F1E6">
+    <rect x="82" y="82" width="385" height="385" rx="96"/>
+    <rect x="82" y="557" width="385" height="385" rx="96"/>
+    <rect x="557" y="557" width="385" height="385" rx="96"/>
+  </g>
+  <rect x="557" y="82" width="385" height="385" rx="96" fill="#F5F1E6"/>
+  <rect x="637" y="162" width="225" height="225" rx="44" fill="#3B7257"/>
+  <circle cx="749.5" cy="274.5" r="50" fill="#CC5A3E"/>
+</svg>
