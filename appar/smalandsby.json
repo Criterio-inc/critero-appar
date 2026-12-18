@@ -25,17 +25,17 @@
       {
         "titel": "20 fall som blir svårare",
         "text": "Fallen blir svårare efter hand, och i några av dem spelar även klockslaget roll.",
-        "ikon": "puzzle"
+        "ikon": "puzzle-piece"
       },
       {
         "titel": "Vittnen som ljuger",
         "text": "I svårare fall ljuger någon, och då gäller det att hitta vem.",
-        "ikon": "message-circle-warning"
+        "ikon": "chat-circle-dots"
       },
       {
         "titel": "Anslagstavlan",
         "text": "För varje löst fall kommer en ny lapp upp på tavlan, och byns stora gåta växer fram lapp för lapp.",
-        "ikon": "pin"
+        "ikon": "push-pin"
       },
       {
         "titel": "Tips som förklarar",

@@ -28,7 +28,7 @@
       {
         "titel": "En ny ort varje dag",
         "text": "Måndag i Snöby, tisdag i Sjöviken vid sjön, onsdag i Centrum med torget, torsdag på Sjukhusbacken där akuten måste hållas öppen och fredag på Bruket med lastgården i veckans snöstorm.",
-        "ikon": "calendar-days"
+        "ikon": "calendar-dots"
       },
       {
         "titel": "Vallen ska hamna rätt",
@@ -43,7 +43,7 @@
       {
         "titel": "Tre kameror",
         "text": "Kör bakifrån, inifrån hytten eller med fågelvy över hela orten.",
-        "ikon": "video"
+        "ikon": "video-camera"
       },
       {
         "titel": "För hela familjen",

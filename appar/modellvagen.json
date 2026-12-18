@@ -1,0 +1,107 @@
+{
+  "slug": "modellvagen",
+  "namn": "Modellvågen",
+  "ordning": 9,
+  "rad": "Låt flera AI-modeller göra samma analys av dina egna dokument, och väg dem mot varandra.",
+  "kort": "Jämför AI-modeller på dina egna dokument: tid, tokens, kostnad och dina egna betyg, sida vid sida.",
+  "plattformar": [
+    "Mac"
+  ],
+  "kategorier": [
+    "mac"
+  ],
+  "status": "mac",
+  "statusEtikett": "Under arbete",
+  "ikon": "ikon.png",
+  "accent": "#3D6E50",
+  "ingress": [
+    "Vilken AI-modell klarar just ditt uppdrag bäst? Modellvågen låter flera modeller göra samma analys av dina egna dokument, sida vid sida. Appen mäter tiden, tokens, minnet och kostnaden, och svaren bedömer du själv, gärna utan att veta vilken modell som skrev vad.",
+    "Till sist väger du ihop allt efter det som betyder mest för ditt uppdrag och kan fråga vågen varför den landade som den gjorde. Modellerna kan ligga i molnet eller köras på din egen dator, och ett dokument som du märker som känsligt skickas aldrig till molnet.",
+    "Modellvågen är under uppbyggnad. Koden är öppen under MIT-licens redan nu, men det finns ingen färdig app att hämta än. Gränssnittet är på svenska."
+  ],
+  "funktioner": {
+    "rubrik": "Samma uppdrag, flera modeller",
+    "lista": [
+      {
+        "titel": "Dina egna dokument",
+        "text": "Läser PDF, Word, RTF, OpenDocument-text, Markdown och vanlig text.",
+        "ikon": "file-text"
+      },
+      {
+        "titel": "Molnet eller datorn",
+        "text": "Frågar Claude, OpenAI, Gemini, Mistral och OpenRouter med din egen API-nyckel, och modeller som körs på datorn via Ollama.",
+        "ikon": "cloud"
+      },
+      {
+        "titel": "Allt mäts",
+        "text": "Total tid, tid till första ordet, tokens in och ut, tokens per sekund, högsta minnet för modeller på datorn och kostnaden när priset är känt.",
+        "ikon": "timer"
+      },
+      {
+        "titel": "Granska blint",
+        "text": "Betygsätt träffsäkerhet, språk och struktur och notera påhittade uppgifter. I fliken Granska blint heter svaren Svar A, B och C.",
+        "ikon": "eye-slash"
+      },
+      {
+        "titel": "Vågen",
+        "text": "Väger modellerna mot varandra efter säkerhet, kvalitet, språk, tid, tillgänglighet och kostnad, med reglage för hur mycket varje del ska väga.",
+        "ikon": "scales"
+      },
+      {
+        "titel": "Fråga om resultaten",
+        "text": "Ett samtal där du ställer frågor om resultaten till en modell du väljer.",
+        "ikon": "chat-text"
+      }
+    ]
+  },
+  "bilder": [],
+  "integritet": {
+    "rubrik": "Känsliga dokument stannar på datorn",
+    "text": "Varje dokument har en molnspärr. Är det märkt som känsligt får bara modeller som körs på din egen dator läsa det, och svaren på det skickas aldrig med när du pratar med vågen. Dokument, svar och betyg sparas bara på datorn. Det du skickar till en molntjänst omfattas av den tjänstens villkor.",
+    "lista": [
+      {
+        "titel": "Molnspärr per dokument",
+        "text": "Spärren ligger i appens kärna och har egna tester.",
+        "ikon": "lock"
+      },
+      {
+        "titel": "Nycklar i nyckelringen",
+        "text": "API-nycklarna sparas i macOS-nyckelringen och visas aldrig igen.",
+        "ikon": "key"
+      },
+      {
+        "titel": "Ingen egen server",
+        "text": "Inget konto och ingen statistik. Trafiken går bara till de tjänster du väljer.",
+        "ikon": "eye-slash"
+      }
+    ]
+  },
+  "lankar": {
+    "support": "https://github.com/Criterio-inc/modellvagen/issues"
+  },
+  "krav": "Mac med macOS 14 eller senare. Molnmodeller kräver egna API-nycklar, och modeller på datorn kräver Ollama.",
+  "pris": "Gratis",
+  "version": "0.1 under uppbyggnad",
+  "kallkod": {
+    "repo": "Criterio-inc/modellvagen",
+    "publik": true,
+    "licens": "MIT",
+    "byggdMed": [
+      "Swift",
+      "SwiftUI",
+      "Ollama",
+      "Claude Code"
+    ]
+  },
+  "beskrivning": "Modellvågen är en Mac-app som jämför AI-modeller på dina egna dokument: tid, tokens, kostnad och dina egna betyg. Känsliga dokument stannar på datorn. Öppen källkod under MIT-licens.",
+  "fragor": [
+    {
+      "fraga": "Finns det en färdig app att ladda ned?",
+      "svar": "Inte än. Version 0.1 är under uppbyggnad. Vill du prova redan nu bygger du appen själv ur repot, och README på GitHub visar hur."
+    },
+    {
+      "fraga": "Vilken modell passar på min egen dator?",
+      "svar": "På en Mac med 48 GB minne gav gemma4:26b bäst svensk dokumentanalys i Pärs prov. Med mindre minne är gemma4:12b ett bra första val."
+    }
+  ]
+}

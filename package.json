@@ -8,7 +8,9 @@
     "dev": "node verktyg/dev.mjs"
   },
   "devDependencies": {
-    "lucide-static": "^1.55.0",
     "sharp": "^0.35.5"
+  },
+  "dependencies": {
+    "@phosphor-icons/core": "^2.1.1"
   }
 }

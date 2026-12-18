@@ -37,21 +37,28 @@ function accentText(hex) {
 }
 const tema = (hex) => `--accent:${hex};--accent-ink:${accentText(hex)}`;
 
+// Ikonerna kommer från Phosphor (@phosphor-icons/core, MIT). Funktioner och integritet ritas i tvåton
+// ("duotone"), knappar och pilar i fet linje ("bold"). Ikonnamnen i appar/*.json är Phosphors namn.
+const UI_IKONER = { github: "github-logo", "code-xml": "code", smartphone: "device-mobile", download: "download-simple", "gamepad-2": "game-controller" };
 const ikonCache = new Map();
-async function ikon(namn, klass = "ikon") {
-  if (!ikonCache.has(namn)) {
+async function ikon(namn, klass = "ikon", vikt = "bold") {
+  const nyckel = `${vikt}/${namn}`;
+  if (!ikonCache.has(nyckel)) {
     const egen = path.join(SRC, "ikoner", `${namn}.svg`);
-    const fil = (await finns(egen)) ? egen : path.join(ROT, "node_modules/lucide-static/icons", `${namn}.svg`);
+    const ph = UI_IKONER[namn] || namn;
+    const fil = (await finns(egen)) ? egen : path.join(ROT, "node_modules/@phosphor-icons/core/assets", vikt, `${ph}-${vikt}.svg`);
+    if (!(await finns(fil))) throw new Error(`Ikonen "${namn}" finns inte i Phosphor (${vikt}).`);
     const svg = (await readFile(fil, "utf8"))
       .replace(/<!--[\s\S]*?-->/g, "")
-      .replace(/\s(width|height)="24"/g, "")
+      .replace(/(<svg[^>]*?)\s(width|height)="[^"]*"/g, "$1")
+      .replace(/(<svg[^>]*?)\s(width|height)="[^"]*"/g, "$1")
       .replace(/class="[^"]*"/, "")
       .replace("<svg", '<svg aria-hidden="true" focusable="false" class="__K"')
       .replace(/\n\s*/g, "")
       .trim();
-    ikonCache.set(namn, svg);
+    ikonCache.set(nyckel, svg);
   }
-  return ikonCache.get(namn).replace("__K", klass);
+  return ikonCache.get(nyckel).replace("__K", klass);
 }
 
 // Externa länkar öppnas i nytt fönster så att besökaren hittar tillbaka (Pärs regel för sajterna).
@@ -96,7 +103,7 @@ async function bild(slug, fil, bredder) {
 
 // Ikonen blir också en png för delningsbilder och apple-touch.
 async function appikon(app) {
-  const i = await bild(app.slug, app.ikon, [96, 192, 384]);
+  const i = await bild(app.slug, app.ikon, [96, 192, 384, 640]);
   const png = path.join(TMP, "bilder", app.slug, "ikon-512.png");
   await sharp(path.join(BILDROT.get(app.slug), app.ikon)).resize(512, 512).png().toFile(png);
   return { ...i, png: `/bilder/${app.slug}/ikon-512.png` };
@@ -147,6 +154,7 @@ async function sidhuvud(aktiv) {
       <a href="/#bygg-vidare">Bygg vidare</a>
       ${await extern("https://www.criteroconsulting.se", "Om Critero")}
       ${await extern("https://github.com/Criterio-inc", `${await ikon("github")}<span>GitHub</span>`, "knapp knapp--mork knapp--liten")}
+      <button class="temaknapp" type="button" hidden aria-label="Mörkt läge" aria-pressed="false">${await ikon("moon", "ikon temaknapp__mane")}${await ikon("sun", "ikon temaknapp__sol")}</button>
     </nav>
   </div>
 </header>`;
@@ -182,12 +190,16 @@ function sida({ titel, beskrivning, sokvag, kropp, delningsbild, tema }) {
 <meta property="og:description" content="${esc(beskrivning)}">
 <meta property="og:url" content="${url}">
 ${delningsbild ? `<meta property="og:image" content="${SAJT}${delningsbild}">` : ""}
-<meta name="theme-color" content="#F5F1E6">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F5F1E6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16150F" media="(prefers-color-scheme: dark)">
+<script>try{var t=localStorage.getItem("tema");if(t==="ljust"||t==="mork")document.documentElement.dataset.tema=t}catch(e){}</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/SpaceGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v=__CSS__">
+<script src="/assets/js/tema.js?v=__CSS__" defer></script>
 </head>
 <body${tema ? ` style="${tema}"` : ""}>
 ${kropp}
@@ -247,7 +259,7 @@ async function startsida(appar, ikoner, bilder) {
       ? await extern(utvald.lankar.appStore, `<span>Hämta i App Store</span>${await ikon("arrow-up-right")}`, "knapp knapp--sekundar")
       : "";
     utvaldHtml = `
-  <section class="utvald" aria-labelledby="utvald-rubrik" style="${tema(utvald.accent || "#174F49")}">
+  <section class="utvald" aria-labelledby="utvald-rubrik" style="${tema(utvald.accent || "#2E5A45")}">
     <div class="utvald__text">
       <p class="ogon">${esc(utvald.utvaldEtikett || "Nytt i App Store")}</p>
       <div class="utvald__namn">
@@ -344,7 +356,7 @@ async function appsida(app, alla, ikoner, bilder) {
   const b = bilder[app.slug] || [];
   const k = kallkod(app);
   const l = app.lankar || {};
-  const accent = app.accent || "#174F49";
+  const accent = app.accent || "#2E5A45";
   const knapprad = await knappar(app);
   const ingenNedladdning = !knapprad.length;
   if (ingenNedladdning && !k.publik) knapprad.push(`<span class="knapp knapp--inaktiv" aria-disabled="true">${esc(app.saknasText || "Nedladdning kommer")}</span>`);
@@ -356,7 +368,10 @@ async function appsida(app, alla, ikoner, bilder) {
   const hero = heroBilder.length ? `
     <div class="ah__bilder ah__bilder--${heroBilder.map((x) => x.enhet).join("-")}">
       ${heroBilder.map((x, i) => `<img class="enhet enhet--${x.enhet}${i ? " enhet--fram" : ""}" src="${x.src}" srcset="${x.srcset}" sizes="${x.enhet === "iphone" ? "(min-width: 900px) 18vw, 40vw" : "(min-width: 900px) 46vw, 92vw"}" width="${x.w}" height="${x.h}" alt="${esc(x.text)}"${i ? ' loading="lazy"' : ""}>`).join("\n      ")}
-    </div>` : "";
+    </div>` : `
+    <div class="ah__bilder ah__bilder--ikon">
+      <img class="ah__storikon" src="${ik.src}" srcset="${ik.srcset}" sizes="(min-width: 900px) 300px, 50vw" width="300" height="300" alt="">
+    </div>`;
 
   const sektioner = [];
 
@@ -378,7 +393,7 @@ async function appsida(app, alla, ikoner, bilder) {
   if (app.funktioner?.lista?.length) {
     const lista = await Promise.all(app.funktioner.lista.map(async (f) => `
       <li>
-        ${f.ikon ? `<span class="funk__ikon">${await ikon(f.ikon)}</span>` : ""}
+        ${f.ikon ? `<span class="funk__ikon">${await ikon(f.ikon, "ikon", "duotone")}</span>` : ""}
         <h3>${esc(f.titel)}</h3>
         <p>${esc(f.text)}</p>
       </li>`));
@@ -402,7 +417,7 @@ async function appsida(app, alla, ikoner, bilder) {
   }
 
   if (app.integritet) {
-    const lista = await Promise.all((app.integritet.lista || []).map(async (p) => `<li>${p.ikon ? await ikon(p.ikon) : ""}<div><h3>${esc(p.titel)}</h3><p>${esc(p.text)}</p></div></li>`));
+    const lista = await Promise.all((app.integritet.lista || []).map(async (p) => `<li>${p.ikon ? await ikon(p.ikon, "ikon", "duotone") : ""}<div><h3>${esc(p.titel)}</h3><p>${esc(p.text)}</p></div></li>`));
     sektioner.push(`
   <section class="integ${lista.length ? "" : " integ--enkel"}" aria-labelledby="integ-rubrik">
     <div class="integ__text">

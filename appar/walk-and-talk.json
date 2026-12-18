@@ -29,7 +29,7 @@
       {
         "titel": "Inspelat eller tyst läge",
         "text": "I inspelat läge spelar telefonen in med sin egen mikrofon. I tyst läge registrerar du svaret med Ja, Nej, Kanske, Delvis eller på en skala 1 till 5. Öppna frågor skrivs om till slutna av telefonens språkmodell.",
-        "ikon": "mic"
+        "ikon": "microphone"
       },
       {
         "titel": "Headset och röststyrning",
@@ -39,12 +39,12 @@
       {
         "titel": "Utskrift på svenska",
         "text": "Utskrift med KB-Whisper, Kungliga bibliotekets talmodell, helt på telefonen. Utskriften delas upp på chef och medarbetare, så att du ser vem som sa vad.",
-        "ikon": "captions"
+        "ikon": "closed-captioning"
       },
       {
         "titel": "Sammanfattning och PDF",
         "text": "Sammanfattning fråga för fråga och en helhetsbild, gjord av Apples språkmodell på telefonen och avidentifierad. Dela som PDF eller text. Ljud följer aldrig med.",
-        "ikon": "file-check"
+        "ikon": "file-pdf"
       },
       {
         "titel": "Medarbetarens telefon, om ni vill",
@@ -107,7 +107,7 @@
       {
         "titel": "Utskrift på telefonen",
         "text": "Talet blir text med Kungliga bibliotekets talmodell, utan att ljudet lämnar telefonen.",
-        "ikon": "smartphone"
+        "ikon": "device-mobile"
       }
     ]
   },

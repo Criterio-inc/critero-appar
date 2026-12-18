@@ -24,17 +24,17 @@
       {
         "titel": "Iscensätter utan att ändra fakta",
         "text": "Rubriker kommer ord för ord, siffror räknas upp och foton sveps in. En automatik väljer efter vad elementet är och var det står, och du ändrar det du vill.",
-        "ikon": "wand-sparkles"
+        "ikon": "magic-wand"
       },
       {
         "titel": "Regi i chatt",
         "text": "Skriv ”låt ikonerna komma en och en” så syns ändringen direkt, och den går att ångra.",
-        "ikon": "message-square"
+        "ikon": "chat-text"
       },
       {
         "titel": "Effekter att bygga vidare på",
         "text": "Dosprompt på tjock-tv, avgångstavla, filmförtext, världskarta, radar, kalkylark som kraschar, nyhetssändning och gruppchatt, alla ritade i kod med syntetiskt ljud.",
-        "ikon": "layers"
+        "ikon": "stack"
       },
       {
         "titel": "Dokument till plan",
@@ -44,12 +44,12 @@
       {
         "titel": "Tal och musik",
         "text": "Röst per presentation och delar av bilden som kommer när rösten säger ordet.",
-        "ikon": "audio-lines"
+        "ikon": "waveform"
       },
       {
         "titel": "Film som reserv",
         "text": "Samma scener blir en mp4 i 1920 × 1080 och 60 bilder per sekund, med kapitel.",
-        "ikon": "film"
+        "ikon": "film-strip"
       }
     ]
   },

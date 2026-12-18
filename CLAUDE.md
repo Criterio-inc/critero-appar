@@ -13,7 +13,9 @@ Statisk sajt som presenterar Pär Levanders fria appar och spel. Byggs med `node
 - **Språk.** Naturlig svenska enligt skillen naturlig-svenska: inga tankstreck som klister, rubriker med versal bara först, svensk typografi.
 - **Externa länkar** öppnas i nytt fönster med en dold text "(öppnas i nytt fönster)". Använd hjälparen `extern()` i bygg.mjs.
 - **Inga externa värdar för typsnitt eller skript.** Typsnitten ligger i `src/assets/fonts`. Ingen spårning.
-- **Design.** Husets formspråk från criteroconsulting.se (Space Grotesk, JetBrains Mono, sand och blågrönt). Varje appsida får sin accent ur `accent` i json-filen, och textfärgen på accentknappar räknas fram för kontrast. Orange är bara dekor.
+- **Design.** Husets formspråk från criteroconsulting.se (Space Grotesk, JetBrains Mono, sand och skogsgrönt #2E5A45, inget blått). Varje appsida får sin accent ur `accent` i json-filen, och textfärgen på accentknappar räknas fram för kontrast. Orange är bara dekor.
+- **Ljust och mörkt läge.** Alla färger ligger som `light-dark()`-värden i `:root` i site.css. Skriv aldrig en hårdkodad färg i en regel, lägg till ett värde i `:root` i stället. Knappen i sidhuvudet sparar valet i localStorage (`src/assets/js/tema.js`).
+- **Ikoner.** Phosphor (`@phosphor-icons/core`, MIT). I json-filerna anges Phosphors namn, t.ex. `"ikon": "magnifying-glass"`; funktioner och integritet ritas i tvåton, knappar i fet linje. Namnen finns på phosphoricons.com.
 - **Tillgänglighet.** Klickytor minst 44 px, synlig fokusmarkering, alt-text på skärmbilder (fältet `text`), `prefers-reduced-motion` respekteras.
 
 ## Bygga och titta

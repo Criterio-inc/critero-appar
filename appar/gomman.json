@@ -26,17 +26,17 @@
       {
         "titel": "Spara som det passar dig",
         "text": "Dela till Gömman från Safari, Bilder och de flesta andra appar. Du kan också klistra in, ta ett kort med kameran eller trycka på mikrofonen och prata. Det du säger blir text.",
-        "ikon": "share-2"
+        "ikon": "share-network"
       },
       {
         "titel": "Sammanfattning på enheten",
         "text": "På enheter med Apple Intelligence får längre dikteringar en rubrik och en kort sammanfattning, gjord direkt på enheten.",
-        "ikon": "sparkles"
+        "ikon": "sparkle"
       },
       {
         "titel": "Hitta det igen",
         "text": "Sök i rubriker, anteckningar, länkar och det du har dikterat. Gömman läser också texten i dina bilder, så ett fotat recept eller en skärmbild går att hitta på ett ord som står i den.",
-        "ikon": "search"
+        "ikon": "magnifying-glass"
       },
       {
         "titel": "Länkar och bilder",
@@ -51,7 +51,7 @@
       {
         "titel": "Med dig på alla enheter",
         "text": "På iPad och Mac läggs sakerna ut i flera spalter, sorterade per månad. Allt följer med mellan dina enheter via ditt eget iCloud.",
-        "ikon": "monitor-smartphone"
+        "ikon": "devices"
       }
     ]
   },
@@ -124,12 +124,12 @@
       {
         "titel": "Inget konto",
         "text": "Ladda ned och börja spara. Inga lösenord att komma ihåg.",
-        "ikon": "user-x"
+        "ikon": "user-minus"
       },
       {
         "titel": "Ingen spårning",
         "text": "Ingen reklam och ingen statistik över hur du använder appen.",
-        "ikon": "eye-off"
+        "ikon": "eye-slash"
       }
     ]
   },

@@ -40,7 +40,7 @@
       {
         "titel": "Ringbanor och konster",
         "text": "Glödande ringbanor på tid och poäng för konster som roll, loop, ryggflygning och lågflyg.",
-        "ikon": "rotate-ccw"
+        "ikon": "arrow-counter-clockwise"
       },
       {
         "titel": "Fotoläge",
@@ -50,7 +50,7 @@
       {
         "titel": "Dygn, väder och musik",
         "text": "Ett dygn tar 24 minuter, vädret skiftar med moln och molnhav, och musiken skapas medan du flyger.",
-        "ikon": "sun-moon"
+        "ikon": "cloud-sun"
       }
     ]
   },
