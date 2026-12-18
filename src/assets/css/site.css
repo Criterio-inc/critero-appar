@@ -196,12 +196,13 @@ pre { margin: 0; padding: 14px 16px; background: #0E0E0A; color: #EDE7D4; border
 /* ── Appsidan ────────────────────────────────────────────────── */
 .ah { --tona: color-mix(in srgb, var(--accent) 11%, var(--bg)); max-width: var(--max); margin: 24px auto 0; padding: clamp(28px, 4vw, 52px) clamp(24px, 4vw, 56px); background: var(--tona); border-radius: 32px; display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 40px; align-items: center; overflow: hidden; }
 @media (max-width: 1260px) { .ah { margin-inline: var(--marg); } }
-.ah__text { display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
+.ah__text { display: flex; flex-direction: column; gap: 18px; align-items: flex-start; container-type: inline-size; }
 .tillbaka { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; text-decoration: none; color: var(--muted); }
 .tillbaka:hover { color: var(--ink); }
 .ah__ikon { width: 112px; height: 112px; border-radius: 22%; box-shadow: 0 14px 30px var(--skugga-stor); }
 .ah .ogon { color: var(--ink); opacity: .75; }
-.ah h1 { font-size: clamp(48px, 6.4vw, 84px); letter-spacing: -.04em; line-height: .95; }
+/* Långa appnamn krymps så att de ryms på en rad i textspalten (--tecken sätts i bygg.mjs). */
+.ah h1 { font-size: min(clamp(48px, 6.4vw, 84px), calc(100cqi / (var(--tecken, 8) * .58))); letter-spacing: -.04em; line-height: .95; }
 .ah__rad { font-size: clamp(19px, 1.9vw, 22px); max-width: 520px; color: var(--text-2); }
 .ah__fakta { font-family: var(--mono); font-size: 14px; color: var(--muted); }
 .ah__bilder { position: relative; display: flex; justify-content: center; align-items: flex-end; gap: 0; min-height: 360px; }
@@ -221,7 +222,7 @@ pre { margin: 0; padding: 14px 16px; background: #0E0E0A; color: #EDE7D4; border
 .ah__bilder--iphone-iphone .enhet:first-child { transform: rotate(-3deg); }
 @media (max-width: 860px) { .ah { grid-template-columns: 1fr; } .ah__bilder { min-height: 0; } }
 
-.appsida > section:not(.ah):not(.kallkod) { max-width: var(--max); margin: 0 auto; padding: clamp(56px, 7vw, 96px) var(--marg) 0; }
+.appsida > section:not(.ah):not(.kallkod):not(.vidare) { max-width: var(--max); margin: 0 auto; padding: clamp(56px, 7vw, 96px) var(--marg) 0; }
 .appsida h2 { font-size: clamp(32px, 4vw, 48px); margin-bottom: 28px; }
 .appsida > .ingress { display: flex; flex-direction: column; gap: 20px; max-width: 960px; }
 .ingress p { font-size: 20px; color: var(--text-2); max-width: 760px; }
@@ -289,3 +290,27 @@ pre { margin: 0; padding: 14px 16px; background: #0E0E0A; color: #EDE7D4; border
 
 .saknas { max-width: 720px; margin: 0 auto; padding: 120px var(--marg); display: flex; flex-direction: column; gap: 20px; }
 .saknas h1 { font-size: clamp(40px, 6vw, 64px); }
+
+/* Betalapparnas prisruta och avslut (saljappar/*.json) */
+.pris .ogon { color: var(--accent-djup); margin-bottom: 10px; }
+.pris__ingress { font-size: 19px; color: var(--text-2); max-width: 720px; margin: -8px 0 28px; }
+.pris__planer { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px; align-items: stretch; }
+.pris__planer--1 { grid-template-columns: minmax(0, 560px); }
+.pris__plan { display: flex; flex-direction: column; gap: 12px; padding: 30px; background: var(--yta); border: 1px solid var(--linje); border-radius: var(--radie); }
+.pris__plan--markerad { border: 2px solid var(--accent-djup); box-shadow: 0 18px 40px -28px color-mix(in srgb, var(--accent) 70%, transparent); }
+.pris__plan h3 { font-size: 20px; }
+.pris__belopp { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.pris__belopp strong { font-size: clamp(36px, 4vw, 44px); line-height: 1; letter-spacing: -.02em; }
+.pris__belopp span { font-size: 15px; color: var(--muted); }
+.pris__text { color: var(--text-2); font-size: 16px; }
+.pris__plan ul { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; padding-top: 16px; border-top: 1px solid var(--linje); }
+.pris__plan li { position: relative; padding-left: 22px; font-size: 16px; }
+.pris__plan li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-djup); }
+.pris__not { margin-top: 20px; font-size: 15px; color: var(--muted); max-width: 760px; }
+.vidare { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 24px 32px; align-items: center; }
+.appsida > .vidare { margin: clamp(56px, 7vw, 96px) auto 0; padding: clamp(28px, 4vw, 44px); width: calc(100% - 2 * var(--marg)); max-width: calc(var(--max) - 2 * var(--marg)); background: color-mix(in srgb, var(--accent) 12%, var(--yta)); border: 1px solid var(--linje); border-radius: 32px; }
+.vidare img { width: 88px; height: 88px; border-radius: 22%; }
+.vidare h2 { font-size: clamp(24px, 2.6vw, 32px) !important; margin-bottom: 6px !important; }
+.vidare p { color: var(--text-2); }
+.vidare .knapprad { justify-content: flex-end; }
+@media (max-width: 760px) { .vidare { grid-template-columns: 1fr; } .vidare .knapprad { justify-content: flex-start; } }

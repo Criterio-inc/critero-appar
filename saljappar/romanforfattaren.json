@@ -1,0 +1,134 @@
+{
+  "slug": "romanforfattaren",
+  "namn": "Romanförfattaren",
+  "adress": "https://romanforfattaren.critero.se",
+  "rad": "Skrivstöd på svenska för dig som skriver roman.",
+  "kort": "Ett eget hem för din roman, med kapitel, karaktärer och miljöer, och en AI som bollplank.",
+  "beskrivning": "Romanförfattaren är skrivstöd på svenska för dig som skriver roman: ordning på kapitel, karaktärer och miljöer, och en AI som bollplank när du behöver det.",
+  "plattformar": [
+    "Webb"
+  ],
+  "kategorier": [
+    "webb"
+  ],
+  "status": "webb",
+  "ikon": "ikon.png",
+  "accent": "#3F7355",
+  "ingress": [
+    "Idén har kanske legat och skavt i flera år, och första kapitlet finns i ett dokument som heter ”Nytt dokument (3)”. Romanförfattaren ger berättelsen ett eget hem, med ordning på kapitel, karaktärer och miljöer, och en AI som finns där när du behöver ett bollplank.",
+    "Har du redan ett påbörjat manus? Ladda upp Word-filen, så sorterar AI:n in kapitlen, karaktärerna och miljöerna åt dig. Sedan skriver du vidare där du slutade. Demoboken Skuggor över Västerhavet följer med ditt konto, så att du kan kika i en färdig roman innan du börjar på din egen."
+  ],
+  "funktioner": {
+    "rubrik": "Allt du behöver för att skriva din roman",
+    "lista": [
+      {
+        "ikon": "chat-teardrop-text",
+        "titel": "Ett bollplank för scener och dialog",
+        "text": "AI:n hjälper dig utveckla scener, dialog och karaktärer utifrån dina egna anteckningar. Be om feedback eller prova ett annat perspektiv."
+      },
+      {
+        "ikon": "users-three",
+        "titel": "Karaktärerna",
+        "text": "Håll koll på vilka de är, hur de hänger ihop och hur de förändras genom berättelsen."
+      },
+      {
+        "ikon": "map-trifold",
+        "titel": "Handlingstrådar och miljöer",
+        "text": "Ordning på trådarna, platserna och anteckningarna, så att berättelsen hänger ihop från första sidan till sista."
+      },
+      {
+        "ikon": "microphone-stage",
+        "titel": "Berättarröst och research",
+        "text": "Bestäm hur berättelsen ska låta och samla det du tagit reda på på samma ställe som texten."
+      },
+      {
+        "ikon": "clock-counter-clockwise",
+        "titel": "Versionshistorik och skrivstatistik",
+        "text": "Gå tillbaka till en äldre version och se hur många ord du skrivit, dag för dag."
+      },
+      {
+        "ikon": "sparkle",
+        "titel": "Alternativa formuleringar",
+        "text": "Markera texten och få förslag på andra sätt att säga samma sak. Du väljer själv vad som får stå kvar."
+      },
+      {
+        "ikon": "export",
+        "titel": "Ut i världen",
+        "text": "Exportera manuset till Word, PDF eller ren text när det är dags att visa det för någon."
+      }
+    ]
+  },
+  "bilder": [
+    {
+      "fil": "01-webb.webp",
+      "enhet": "webb",
+      "text": "Skrivvyn med demoboken Skuggor över Västerhavet"
+    }
+  ],
+  "priser": {
+    "rubrik": "Mindre än en pocketbok i månaden",
+    "text": "De 30 första användarna skriver gratis för alltid. Därefter kostar Romanförfattaren 49 kronor i månaden, och du kan avsluta när du vill. Allt du skriver är alltid ditt.",
+    "planer": [
+      {
+        "namn": "Romanförfattaren",
+        "pris": "49 kr",
+        "per": "i månaden eller 490 kr om året",
+        "text": "Gratis för alltid för de 30 första.",
+        "lista": [
+          "Obegränsat antal projekt och kapitel",
+          "AI-bollplank för scener, dialog och feedback",
+          "Ta med ditt påbörjade manus",
+          "Berättarröst, research och versionshistorik",
+          "Export till Word, PDF och text"
+        ],
+        "markerad": true
+      }
+    ],
+    "not": "Priserna är inklusive moms. Betalningen sköts av Stripe."
+  },
+  "integritet": {
+    "rubrik": "Du äger allt du skriver",
+    "text": "Texterna är dina, och AI-modellerna tränar aldrig på dem.",
+    "lista": [
+      {
+        "ikon": "sparkle",
+        "titel": "Byggt på Claude",
+        "text": "Skrivstödet i appen drivs av Claude, AI-modeller från Anthropic."
+      },
+      {
+        "ikon": "seal-check",
+        "titel": "Testat av bibliotekarie och författare",
+        "text": "Romanförfattaren har kvalitetssäkrats och testats av bibliotekarie och författare."
+      }
+    ]
+  },
+  "lankar": {
+    "hemsida": "https://romanforfattaren.se",
+    "integritet": "https://romanforfattaren.se/integritet"
+  },
+  "krav": "En webbläsare",
+  "prisrad": "Gratis för de 30 första · Sedan 49 kr i månaden",
+  "pris": "Gratis för de 30 första, sedan 49 kr i månaden eller 490 kr om året.",
+  "fragor": [
+    {
+      "fraga": "Tränar AI:n på mina texter?",
+      "svar": "Nej. Texterna är dina, och AI-modellerna tränar aldrig på dem."
+    },
+    {
+      "fraga": "Kan jag ta med ett manus jag redan börjat på?",
+      "svar": "Ja. Ladda upp Word-filen, så sorterar AI:n in kapitlen, karaktärerna och miljöerna åt dig. Det fungerar också med ren text och Markdown."
+    },
+    {
+      "fraga": "Kan jag få ut texten?",
+      "svar": "Ja, när som helst. Exportera till Word, PDF eller ren text."
+    },
+    {
+      "fraga": "Hur säger jag upp prenumerationen?",
+      "svar": "Under Hantera prenumeration i appen. Där kan du också byta kort och se dina kvitton."
+    },
+    {
+      "fraga": "Vem ligger bakom?",
+      "svar": "Jag heter Pär Levander och driver företaget Critero, där jag till vardags hjälper organisationer att utvecklas med hjälp av digitalisering och AI på ett klokt sätt. Romanförfattaren är mitt sidosommarprojekt: jag är ingen utvecklare, utan har byggt hela verktyget i dialog med AI på kvällar och helger. Om jag kan bygga en app på det sättet, då kan du skriva din bok."
+    }
+  ]
+}
