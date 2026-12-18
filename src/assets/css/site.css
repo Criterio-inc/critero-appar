@@ -179,6 +179,14 @@ ul[role="list"], ol[role="list"] { list-style: none; margin: 0; padding: 0; }
 .utkastrad { max-width: var(--max); margin: 20px auto 0; padding: 14px 20px; border: 1px dashed #A9523A; border-radius: 14px; background: light-dark(#FBEFE9, #3A2018); color: light-dark(#5E2416, #F6D5CA); font-size: 16px; }
 @media (max-width: 1260px) { .utkastrad { margin-inline: var(--marg); } }
 
+.betal { max-width: var(--max); margin: 0 auto; padding: clamp(64px, 8vw, 104px) var(--marg) 96px; }
+.betal__topp { display: flex; flex-direction: column; gap: 12px; max-width: 640px; margin-bottom: 32px; }
+.betal h2 { font-size: clamp(34px, 4.4vw, 52px); }
+.betal__topp p { color: var(--text-2); font-size: 18px; }
+.betal__lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px; }
+.kort--betal .kort__fot { flex-wrap: wrap; }
+.kort__adress { display: inline-flex; gap: 6px; align-items: center; font-family: var(--mono); font-size: 13px; color: var(--muted); white-space: nowrap; }
+
 .bygg { background: var(--mork); color: #EDE7D4; }
 .bygg__inre { max-width: var(--max); margin: 0 auto; padding: clamp(64px, 8vw, 104px) var(--marg); }
 .bygg__topp { display: flex; flex-wrap: wrap; gap: 28px 48px; align-items: end; justify-content: space-between; margin-bottom: 40px; }

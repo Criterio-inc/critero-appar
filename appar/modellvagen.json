@@ -11,13 +11,12 @@
     "mac"
   ],
   "status": "mac",
-  "statusEtikett": "Under arbete",
   "ikon": "ikon.png",
   "accent": "#3D6E50",
   "ingress": [
     "Vilken AI-modell klarar just ditt uppdrag bäst? Modellvågen låter flera modeller göra samma analys av dina egna dokument, sida vid sida. Appen mäter tiden, tokens, minnet och kostnaden, och svaren bedömer du själv, gärna utan att veta vilken modell som skrev vad.",
     "Till sist väger du ihop allt efter det som betyder mest för ditt uppdrag och kan fråga vågen varför den landade som den gjorde. Modellerna kan ligga i molnet eller köras på din egen dator, och ett dokument som du märker som känsligt skickas aldrig till molnet.",
-    "Modellvågen är under uppbyggnad, men Mac-appen går att ladda ned och koden är öppen under MIT-licens. Gränssnittet är på svenska."
+    "Mac-appen går att ladda ned, och koden är öppen under MIT-licens. Gränssnittet är på svenska."
   ],
   "funktioner": {
     "rubrik": "Samma uppdrag, flera modeller",
@@ -54,7 +53,28 @@
       }
     ]
   },
-  "bilder": [],
+  "bilder": [
+    {
+      "fil": "01-mac.png",
+      "enhet": "mac",
+      "text": "Vågen rangordnar modellerna efter profilen Säkerhet först, och reglagen bestämmer hur mycket varje egenskap väger"
+    },
+    {
+      "fil": "02-mac.png",
+      "enhet": "mac",
+      "text": "Prestanda för modellerna på datorn: snabbast svar, först med första ordet, skrivfart och minne, med alla mätvärden i en tabell"
+    },
+    {
+      "fil": "03-mac.png",
+      "enhet": "mac",
+      "text": "Granska blint: två svar på samma fråga heter Svar A och Svar B och betygsätts för träffsäkerhet, språk, struktur och påhittade uppgifter"
+    },
+    {
+      "fil": "04-mac.png",
+      "enhet": "mac",
+      "text": "Resultatet som ett rutnät med modellerna på raderna och dokumenten i kolumnerna, med tid och betyg i varje ruta"
+    }
+  ],
   "integritet": {
     "rubrik": "Känsliga dokument stannar på datorn",
     "text": "Varje dokument har en molnspärr. Är det märkt som känsligt får bara modeller som körs på din egen dator läsa det, och svaren på det skickas aldrig med när du pratar med vågen. Dokument, svar och betyg sparas bara på datorn. Det du skickar till en molntjänst omfattas av den tjänstens villkor.",
@@ -103,11 +123,12 @@
   "fragor": [
     {
       "fraga": "Finns det en färdig app att ladda ned?",
-      "svar": "Ja. Knappen högst upp laddar ned den senaste versionen av Mac-appen. Modellvågen är fortfarande under arbete, så räkna med skavanker. Vill du ändra i den bygger du appen själv ur repot, och README på GitHub visar hur."
+      "svar": "Ja. Knappen högst upp laddar ned den senaste versionen av Mac-appen. Vill du ändra i den bygger du appen själv ur repot, och README på GitHub visar hur."
     },
     {
       "fraga": "Vilken modell passar på min egen dator?",
       "svar": "På en Mac med 48 GB minne gav gemma4:26b bäst svensk dokumentanalys i Pärs prov. Med mindre minne är gemma4:12b ett bra första val."
     }
-  ]
+  ],
+  "heroAntal": 1
 }

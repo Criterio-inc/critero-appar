@@ -12,13 +12,12 @@
     "mac"
   ],
   "status": "mac",
-  "statusEtikett": "Testdemo",
   "ikon": "ikon.png",
   "accent": "#D4AF6A",
   "ingress": [
     "Saecula är ett historiskt strategispel där du leder ett rike genom århundradena från den 1 januari 1444. Kartan rymmer 235 riken i Europa, Nordafrika och Främre Orienten, och tiden går i realtid tills du pausar.",
     "Ekonomi, diplomati, krig, religion och inrikespolitik hänger ihop, och de andra rikena driver sina egna intressen även när du väntar. Historien ger förutsättningarna men bestämmer inte hur det slutar.",
-    "Spelet är en spelbar testdemo. Gränssnittet är på svenska med engelska som alternativ, och dina synpunkter formar nästa version."
+    "Nedladdningen är hela spelet, med alla 235 riken och utan tidsgräns. Gränssnittet är på svenska med engelska som alternativ. Spelet utvecklas vidare, och dina synpunkter formar nästa version."
   ],
   "funktioner": {
     "rubrik": null,
@@ -86,7 +85,7 @@
       "Kartdata från Natural Earth"
     ]
   },
-  "beskrivning": "Saecula är ett historiskt strategispel för Mac där du leder ett av 235 riken från 1444. Gratis testdemo med öppen källkod under MIT-licens.",
+  "beskrivning": "Saecula är ett historiskt strategispel för Mac där du leder ett av 235 riken från 1444. Gratis, med öppen källkod under MIT-licens.",
   "bilder": [
     {
       "fil": "01-mac.png",
@@ -96,7 +95,7 @@
     {
       "fil": "02-mac.png",
       "enhet": "mac",
-      "text": "Demot föreslår tre riken att börja med: Sverige, Frankrike och Venedig"
+      "text": "Spelet föreslår tre riken att börja med: Sverige, Frankrike och Venedig"
     },
     {
       "fil": "03-mac.png",
@@ -107,7 +106,7 @@
   "fragor": [
     {
       "fraga": "Är spelet färdigt?",
-      "svar": "Nej, Saecula är en spelbar testdemo. Knappen Lämna synpunkter i huvudmenyn öppnar ett mejl till oss, och det du skriver formar nästa version."
+      "svar": "Du kan spela hela kampanjer med alla 235 riken, utan tidsgräns. Balansen och de historiska kartgränserna finslipas fortfarande. Knappen Lämna synpunkter i huvudmenyn öppnar ett mejl till oss, och det du skriver formar nästa version."
     },
     {
       "fraga": "Hur historiskt korrekt är det?",

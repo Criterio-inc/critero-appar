@@ -242,8 +242,25 @@ async function appkort(app, ik) {
       </li>`;
 }
 
+// Betalapparna visas för sig längst ned på startsidan och länkar till sina egna adresser.
+async function betalkortet(app, ik) {
+  const adress = new URL(app.adress).hostname;
+  return `
+      <li class="kort kort--betal">
+        ${await extern(app.adress, `
+          <img class="kort__ikon" src="${ik.src}" srcset="${ik.srcset}" sizes="72px" width="72" height="72" alt="" loading="lazy">
+          <span class="kort__namn">${esc(app.namn)}</span>
+          <span class="kort__platt">${esc(plattformsrad(app))}</span>`, "kort__lank")}
+        <p class="kort__text">${esc(app.kort)}</p>
+        <div class="kort__fot">
+          ${statusMarke(app)}
+          <span class="kort__adress">${esc(adress)}${await ikon("arrow-up-right")}</span>
+        </div>
+      </li>`;
+}
+
 // ── Startsidan ─────────────────────────────────────────────────────────────
-async function startsida(appar, ikoner, bilder) {
+async function startsida(appar, salj, ikoner, bilder) {
   const iStore = appar.filter((a) => a.status === "appstore").length;
   const publika = appar.filter((a) => kallkod(a).publik).length;
   const utvald = appar.find((a) => a.utvald);
@@ -285,6 +302,7 @@ async function startsida(appar, ikoner, bilder) {
   }
 
   const kort = (await Promise.all(appar.map((a) => appkort(a, ikoner[a.slug])))).join("");
+  const betalkort = (await Promise.all(salj.map((a) => betalkortet(a, ikoner[a.slug])))).join("");
 
   const kropp = `${await sidhuvud("appar")}
 <main id="innehall">
@@ -333,6 +351,16 @@ ${utvaldHtml}
       </ol>
     </div>
   </section>
+${betalkort ? `
+  <section class="betal" id="storre-appar" aria-labelledby="betal-rubrik">
+    <div class="betal__topp">
+      <p class="ogon">Med AI inbyggt</p>
+      <h2 id="betal-rubrik">Större appar</h2>
+      <p>Fyra mer avancerade appar med konton och AI som gör en del av jobbet. AI:n läser handskriften i gamla fotoalbum, är bollplank när du skriver roman, sammanfattar idéerna efter en workshop och svarar på frågor om odling. Sådant kostar att driva, så apparna har ett pris. Var och en har en egen sida där du kan läsa mer.</p>
+    </div>
+    <ul class="betal__lista" role="list">${betalkort}
+    </ul>
+  </section>` : ""}
 </main>
 ${await sidfot()}
 <script src="/assets/js/filter.js" defer></script>`;
@@ -659,7 +687,7 @@ async function bygg() {
 
   // Startsidan ligger inte i roten: Vercel serverar en fil före en omskrivning, och då skulle
   // betalapparnas adresser (<app>.critero.se/) få startsidan. vercel.json skickar / hit.
-  await skriv("startsida/index.html", await startsida(appar, ikoner, bilder));
+  await skriv("startsida/index.html", await startsida(appar, salj, ikoner, bilder));
   for (const app of appar) await skriv(`${app.slug}/index.html`, await appsida(app, appar, ikoner, bilder));
   for (const app of salj) {
     const mallfil = path.join(ROT, "saljsidor", `${app.slug}.html`);
