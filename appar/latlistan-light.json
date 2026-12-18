@@ -1,0 +1,118 @@
+{
+  "slug": "latlistan-light",
+  "namn": "Låtlistan Light",
+  "ordning": 12,
+  "rad": "Musikspelet där gästerna placerar låtar rätt i tid.",
+  "kort": "Sällskapsspel där gästerna placerar låtar rätt i tid från sina mobiler.",
+  "plattformar": [
+    "Mac"
+  ],
+  "kategorier": [
+    "mac",
+    "spel"
+  ],
+  "status": "mac",
+  "ikon": "ikon.png",
+  "accent": "#E0A800",
+  "ingress": [
+    "Ett sällskapsspel för en kväll med vänner. Värden startar spelet på en Mac som är kopplad till skärm och högtalare. Gästerna går med från mobilen genom att skanna en QR-kod och tävlar om att placera låtar rätt i tid på sin egen tidslinje. Först till tio rätt vinner.",
+    "Light-versionen behöver inga konton och inga nycklar. Värden väljer bland tio färdiga teman, och låtarna kommer ur en inbyggd låtbank som är kontrollerad mot Apples katalog. Värdens dator spelar ett 30 sekunders klipp av varje låt, och DJ:n kommenterar rundorna med Macens inbyggda svenska röst.",
+    "Spelet bygger på BeatBrawl, ett musikquiz av Anders Bjarby, och delas under samma licens som originalet, Creative Commons Erkännande 4.0."
+  ],
+  "funktioner": {
+    "rubrik": null,
+    "lista": [
+      {
+        "titel": "Med på en halv minut",
+        "text": "Gästerna skannar QR-koden, skriver sitt namn och får ett scennamn, till exempel DJ Anna eller Kapten Bo. Värden trycker Start.",
+        "ikon": "qr-code"
+      },
+      {
+        "titel": "Tio teman",
+        "text": "Svenska klassiker, Melodifestivalen & Eurovision, Schlager & dansband, Allsång & sommarplågor, Pophits världen runt, Rockklassiker, Disco, funk & soul, Hiphop & R&B, Dans & elektroniskt samt Film, tv & musikal. Välj ett eller flera, eller kör Blandat.",
+        "ikon": "playlist"
+      },
+      {
+        "titel": "537 kontrollerade låtar",
+        "text": "Låtbanken är kontrollerad mot Apples katalog och spänner från 1956 till 2024. Spelet plockar fyrtio låtar med spridning över decennierna, och låtar som spelats tidigare samma kväll hamnar sist i kön.",
+        "ikon": "music-notes"
+      },
+      {
+        "titel": "Två spellägen",
+        "text": "I det enklare läget placerar du kortet före eller efter korten du redan har. I det svårare gissar du årtalet: närmast får en poäng och exakt rätt får två.",
+        "ikon": "clock-counter-clockwise"
+      },
+      {
+        "titel": "En DJ som kommenterar",
+        "text": "När alla svarat avslöjas facit, och DJ:n säger låten, året och hur det gick. DJ:n går att provlyssna och stänga av.",
+        "ikon": "microphone-stage"
+      },
+      {
+        "titel": "Tappar du wifi:t finns spelet kvar",
+        "text": "Öppna samma sida igen och tryck på återanslut, så är du med igen.",
+        "ikon": "wifi-high"
+      }
+    ]
+  },
+  "integritet": {
+    "rubrik": "Dina uppgifter",
+    "text": "Spelet ligger bara i minnet på värdens Mac och försvinner när appen stängs, och inget sparas mellan spelen. Det finns inga konton, ingen AI och inga nycklar. Värdens dator hämtar låtklippen från Apple, och gästernas mobiler sparar bara en nyckel för att kunna återansluta.",
+    "lista": []
+  },
+  "lankar": {
+    "support": "https://github.com/Criterio-inc/latlistan-light-open/issues"
+  },
+  "release": {
+    "repo": "Criterio-inc/latlistan-light-open",
+    "fil": "Latlistan-Light"
+  },
+  "krav": [
+    "En Mac med macOS 13.5 (Ventura) eller senare, på Intel eller Apple-chip",
+    "Internet, för låtklippen från Apple",
+    "Gästerna på samma wifi som Macen"
+  ],
+  "pris": "Gratis",
+  "kallkod": {
+    "repo": "Criterio-inc/latlistan-light-open",
+    "publik": true,
+    "licens": "CC BY 4.0",
+    "byggdMed": [
+      "React",
+      "Vite",
+      "Express",
+      "Socket.io",
+      "Tauri",
+      "Bygger på BeatBrawl av Anders Bjarby (CC BY 4.0)",
+      "Låtklipp från Apple"
+    ]
+  },
+  "beskrivning": "Låtlistan Light är ett sällskapsspel för Mac där gästerna placerar låtar rätt i tid från mobilen. Inga konton och inga nycklar. Gratis och öppen källkod under CC BY 4.0.",
+  "bilder": [
+    {
+      "fil": "02-mac.png",
+      "enhet": "mac",
+      "text": "Värdens skärm under en runda, med gästerna till vänster"
+    },
+    {
+      "fil": "03-iphone.png",
+      "enhet": "iphone",
+      "text": "En gäst placerar låten efter 2010 på sin tidslinje"
+    },
+    {
+      "fil": "01-mac.png",
+      "enhet": "mac",
+      "text": "Värden väljer teman och spelläge"
+    }
+  ],
+  "fragor": [
+    {
+      "fraga": "Behöver gästerna installera något?",
+      "svar": "Nej. Gästerna skannar QR-koden med mobilkameran och spelar i webbläsaren. Bara värdens Mac behöver appen."
+    },
+    {
+      "fraga": "Kostar det något?",
+      "svar": "Nej. Spelet är gratis, och låtklippen spelas från Apple utan konto eller abonnemang."
+    }
+  ],
+  "heroAntal": 2
+}
