@@ -30,6 +30,7 @@ const APPAR = {
   snosvangen: { repo: "snosvangen" },
   smalandsby: { repo: "smalandsby" },
   vida: { repo: "vida" },
+  slidestage: { repo: "slidestage" },
 };
 
 const [slug, ...flaggor] = process.argv.slice(2);
