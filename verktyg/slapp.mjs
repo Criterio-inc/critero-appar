@@ -54,7 +54,7 @@ if (dmg) {
   catch { fel(`${path.basename(kalla)} är inte notariserad (stapler validate). Kör appens release-skript först.`); }
   const tagg = `v${version}`;
   let finns = true;
-  try { gh("api", `repos/${rel.repo}/releases/tags/${tagg}`, "--jq", ".id"); } catch { finns = false; }
+  try { kor("gh", ["api", `repos/${rel.repo}/releases/tags/${tagg}`, "--jq", ".id"], { stdio: "pipe" }); } catch { finns = false; }
   if (finns) fel(`Releasen ${tagg} finns redan i ${rel.repo}. Höj versionen, eller kör utan dmg för att bara föra in den på sajten.`);
 
   const filnamn = `${rel.fil || app.namn}-${version}.dmg`;
