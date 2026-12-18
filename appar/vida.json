@@ -5,11 +5,13 @@
   "rad": "Ett lugnt och utmanande flygspel i en oändlig värld av raviner, dyner, skogar, berg och hav.",
   "kort": "Ett flygspel över raviner och berg. Ingen väg, bara luft.",
   "plattformar": [
-    "Webb"
+    "Webb",
+    "Mac"
   ],
   "kategorier": [
     "spel",
-    "webb"
+    "webb",
+    "mac"
   ],
   "status": "webb",
   "ikon": "ikon.png",
@@ -74,12 +76,20 @@
   "lankar": {
     "appStore": null,
     "macAppStore": null,
-    "nedladdning": null,
+    "nedladdning": "https://github.com/Criterio-inc/vida-open/releases/download/v1.0.0/Vida-1.0.0.dmg",
     "webb": "https://www.criteroconsulting.se/spel/vida/",
     "integritet": null,
-    "support": null
+    "support": null,
+    "nedladdningText": "Ladda ned för Mac"
   },
-  "krav": "En dator med tangentbord",
+  "release": {
+    "repo": "Criterio-inc/vida-open",
+    "fil": "Vida"
+  },
+  "krav": [
+    "En dator med tangentbord",
+    "Mac-appen: macOS 13.3 eller senare, på Intel eller Apple-chip"
+  ],
   "pris": "Gratis",
   "kallkod": {
     "repo": "Criterio-inc/vida-open",
@@ -93,5 +103,6 @@
   },
   "statusEtikett": "I webbläsaren",
   "beskrivning": "Vida är ett lugnt och utmanande flygspel i en värld som aldrig tar slut, med raviner, dyner, skogar, berg och hav. Spela gratis i webbläsaren.",
-  "heroAntal": 1
+  "heroAntal": 1,
+  "version": "1.0.0"
 }
