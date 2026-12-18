@@ -78,7 +78,7 @@
   },
   "lankar": {
     "support": "https://github.com/Criterio-inc/modellvagen/issues",
-    "nedladdning": "https://github.com/Criterio-inc/modellvagen/releases/download/v0.2.0/Modellvagen-0.2.0.dmg",
+    "nedladdning": "https://github.com/Criterio-inc/modellvagen/releases/download/v0.2.1/Modellvagen-0.2.1.dmg",
     "nedladdningText": "Ladda ned för Mac"
   },
   "release": {
@@ -87,7 +87,7 @@
   },
   "krav": "Mac med macOS 14 eller senare. Molnmodeller kräver egna API-nycklar, och modeller på datorn kräver Ollama.",
   "pris": "Gratis",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "kallkod": {
     "repo": "Criterio-inc/modellvagen",
     "publik": true,
