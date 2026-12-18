@@ -59,7 +59,9 @@
     "lista": []
   },
   "lankar": {
-    "support": "https://github.com/Criterio-inc/glimt-open/issues"
+    "support": "https://github.com/Criterio-inc/glimt-open/issues",
+    "nedladdning": "https://github.com/Criterio-inc/glimt-open/releases/download/v0.3.0/Glimt-0.3.0.dmg",
+    "nedladdningText": "Ladda ned för Mac"
   },
   "release": {
     "repo": "Criterio-inc/glimt-open",
@@ -103,5 +105,6 @@
       "svar": "Nej. Glimt har ingen server och gör inga nätanrop. Bilden stannar på din Mac tills du själv kopierar, sparar eller delar den."
     }
   ],
-  "heroAntal": 1
+  "heroAntal": 1,
+  "version": "0.3.0"
 }
