@@ -122,7 +122,7 @@
     },
     {
       "fraga": "Finns det en färdig app att ladda ned?",
-      "svar": "Inte än. Du bygger Mac-appen själv ur repot, och README på GitHub visar hur."
+      "svar": "Ja. Knappen högst upp laddar ned en skivavbild med Mac-appen, som kräver en Mac med Apple-chip. Vill du ändra i verktyget bygger du appen själv ur repot, och README på GitHub visar hur."
     }
   ],
   "version": "1.0.0"

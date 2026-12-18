@@ -103,7 +103,7 @@
   "fragor": [
     {
       "fraga": "Finns det en färdig app att ladda ned?",
-      "svar": "Inte än. Version 0.1 är under uppbyggnad. Vill du prova redan nu bygger du appen själv ur repot, och README på GitHub visar hur."
+      "svar": "Ja. Knappen högst upp laddar ned den senaste versionen av Mac-appen. Modellvågen är fortfarande under arbete, så räkna med skavanker. Vill du ändra i den bygger du appen själv ur repot, och README på GitHub visar hur."
     },
     {
       "fraga": "Vilken modell passar på min egen dator?",
