@@ -60,7 +60,9 @@
     "lista": []
   },
   "lankar": {
-    "support": "https://github.com/Criterio-inc/latlistan-light-open/issues"
+    "support": "https://github.com/Criterio-inc/latlistan-light-open/issues",
+    "nedladdning": "https://github.com/Criterio-inc/latlistan-light-open/releases/download/v1.0.0/Latlistan-Light-1.0.0.dmg",
+    "nedladdningText": "Ladda ned för Mac"
   },
   "release": {
     "repo": "Criterio-inc/latlistan-light-open",
@@ -114,5 +116,6 @@
       "svar": "Nej. Spelet är gratis, och låtklippen spelas från Apple utan konto eller abonnemang."
     }
   ],
-  "heroAntal": 2
+  "heroAntal": 2,
+  "version": "1.0.0"
 }
