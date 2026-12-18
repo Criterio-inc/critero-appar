@@ -7,12 +7,14 @@
   "plattformar": [
     "iPhone",
     "iPad",
-    "Webb"
+    "Webb",
+    "Mac"
   ],
   "kategorier": [
     "iphone",
     "spel",
-    "webb"
+    "webb",
+    "mac"
   ],
   "status": "appstore",
   "ikon": "ikon.png",
@@ -92,14 +94,20 @@
   "lankar": {
     "appStore": "https://apps.apple.com/se/app/sn%C3%B6sv%C3%A4ngen-ploga-sn%C3%B6by/id6826277865",
     "macAppStore": null,
-    "nedladdning": null,
+    "nedladdning": "https://github.com/Criterio-inc/snosvangen-open/releases/download/v1.1.0/Snosvangen-1.1.0.dmg",
     "webb": "https://www.criteroconsulting.se/spel/snosvangen/",
     "integritet": "https://www.criteroconsulting.se/spel/snosvangen/om.html#integritet",
-    "support": "https://www.criteroconsulting.se/spel/snosvangen/om.html#support"
+    "support": "https://www.criteroconsulting.se/spel/snosvangen/om.html#support",
+    "nedladdningText": "Ladda ned för Mac"
+  },
+  "release": {
+    "repo": "Criterio-inc/snosvangen-open",
+    "fil": "Snosvangen"
   },
   "krav": [
     "iPhone och iPad med iOS 16 eller senare, spelas liggande",
-    "Webben: tangentbord på datorn eller pekkontroller på mobil och surfplatta"
+    "Webben: tangentbord på datorn eller pekkontroller på mobil och surfplatta",
+    "Mac: macOS 13.3 eller senare, på Intel eller Apple-chip"
   ],
   "pris": "Gratis",
   "kallkod": {
@@ -114,7 +122,7 @@
       "Ikoner från Lucide"
     ]
   },
-  "version": "1.1",
+  "version": "1.1.0",
   "beskrivning": "Snösvängen är ett lugnt plogspel för hela familjen. Ploga en snöig småort före gryningen, på iPhone, iPad eller i webbläsaren. Gratis och utan reklam.",
   "heroAntal": 1
 }
