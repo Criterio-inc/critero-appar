@@ -51,6 +51,10 @@ Verktyget visar vad som ska hända och frågar innan det skapar releasen `v1.1.0
 
 Har releasen redan skapats på annat sätt räcker `node verktyg/slapp.mjs <slug>`. Då förs den senaste releasen in på sajten. `--torr` visar vad som skulle hända utan att ändra något.
 
+Har appen en öppen kopia (`<repo>-open`), uppdatera den först med `node verktyg/oppen-kallkod.mjs <slug> --publicera`, eftersom releasens tagg sätts på kopians huvudgren.
+
+Spel med en webbversion på criteroconsulting.se/spel (`"webb": "https://www.criteroconsulting.se/spel/<namn>/"` i `lankar`) byggs om efter släppet med `verktyg/spel.mjs` i `~/Projects/criteroconsulting-webb`, från spelets main som den ligger på GitHub. Bygget lånar spelets `node_modules`, så `npm install` måste vara körd i spelets mapp. `--utan-webb` hoppar över steget och `node verktyg/slapp.mjs <slug> --bara-webb` bygger bara om webbversionen. Går webbsteget fel är releasen och sajten ändå klara.
+
 ## Publicering
 
 Vercel kör `npm run bygg` och publicerar `dist/` (se `vercel.json`). Domänen appar.critero.se pekas hit med en CNAME hos One.com, och betalapparnas underdomäner likaså. Startsidan byggs till `startsida/` och nås via en omskrivning i `vercel.json`, eftersom Vercel annars serverar rotens index.html även på underdomänerna.

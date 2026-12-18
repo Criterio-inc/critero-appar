@@ -2,11 +2,17 @@
 //
 //   node verktyg/slapp.mjs <slug> <dmg> <version>   skapar releasen v<version> med dmg:n och uppdaterar sajten
 //   node verktyg/slapp.mjs <slug>                   för in den senaste releasen som redan finns på GitHub
+//   node verktyg/slapp.mjs <slug> --bara-webb       bygger bara om spelets webbversion på criteroconsulting.se/spel
 //
 // Flaggor:
-//   --ja          fråga inte innan releasen skapas (bara när Pär redan har sagt ja)
+//   --ja          fråga inte innan releasen skapas (bara när Pär redan har sagt ja till versionen)
 //   --text <fil>  releasetext i Markdown (annars en kort standardtext)
 //   --torr        visa vad som skulle hända, utan att ändra något
+//   --utan-webb   bygg inte om webbversionen
+//
+// Har appen en webbversion ("webb": "https://www.criteroconsulting.se/spel/<namn>/" i lankar) byggs den om
+// efter släppet med criteroconsulting-webb/verktyg/spel.mjs, från spelets main som den ligger på GitHub.
+// Pärs ja till versionen gäller då både releasen och webbversionen. Går webbsteget fel är releasen ändå klar.
 //
 // Appen måste ha "release": { "repo": "Criterio-inc/<repo>", "fil": "<Filnamn>" } i appar/<slug>.json
 // (eller saljappar/). Repot måste vara publikt, annars kan ingen ladda ned filen.
@@ -30,6 +36,9 @@ for (let i = 0; i < args.length; i++) {
 const [slug, dmg, version] = pos;
 const ja = flagga("--ja");
 const torr = flagga("--torr");
+const utanWebb = flagga("--utan-webb");
+const baraWebb = flagga("--bara-webb");
+const WEBBREPO = path.join(os.homedir(), "Projects", "criteroconsulting-webb");
 
 function fel(t) { console.error(`FEL: ${t}`); process.exit(1); }
 function kor(cmd, argv, opt = {}) { return execFileSync(cmd, argv, { encoding: "utf8", cwd: ROT, ...opt }).trim(); }
@@ -41,6 +50,40 @@ if (!jsonFil) fel(`Hittar ingen appar/${slug}.json eller saljappar/${slug}.json`
 const app = JSON.parse(readFileSync(jsonFil, "utf8"));
 const rel = app.release;
 if (!rel?.repo) fel(`${path.relative(ROT, jsonFil)} saknar "release": { "repo": "Criterio-inc/<repo>", "fil": "<Filnamn>" }`);
+
+// Spelets webbversion på criteroconsulting.se/spel/<namn>/, om appen har en.
+const webbNamn = app.lankar?.webb?.match(/^https:\/\/www\.criteroconsulting\.se\/spel\/([a-z0-9-]+)\/?$/)?.[1] ?? null;
+const webbAdress = webbNamn && `https://www.criteroconsulting.se/spel/${webbNamn}/`;
+function byggWebb() {
+  console.log(`\nWebbversionen: bygger om ${webbAdress}`);
+  try {
+    execFileSync("node", [path.join(WEBBREPO, "verktyg", "spel.mjs"), webbNamn], { cwd: WEBBREPO, stdio: "inherit" });
+  } catch {
+    const klart = baraWebb ? "" : ", men releasen och appar.critero.se är klara";
+    console.error(`\nWebbversionen kunde inte byggas${klart}. Rätta felet ovan och kör:\n  node verktyg/slapp.mjs ${slug} --bara-webb`);
+    process.exitCode = 1;
+  }
+}
+async function fraga(text) {
+  if (ja) return;
+  if (!process.stdin.isTTY) fel("Ingen terminal att fråga i. Kör med --ja när Pär redan har sagt ja.");
+  const rl = createInterface({ input: process.stdin, output: process.stdout });
+  const svar = (await rl.question(`\n${text} (j/n) `)).trim().toLowerCase();
+  rl.close();
+  if (svar !== "j" && svar !== "ja") { console.log("Avbrutet, inget ändrat."); process.exit(0); }
+}
+
+if (baraWebb) {
+  if (!webbNamn) fel(`${app.namn} har ingen webbversion på criteroconsulting.se/spel (lankar.webb).`);
+  if (!existsSync(WEBBREPO)) fel(`Hittar inte ${WEBBREPO}.`);
+  if (torr || !ja) console.log(`\nWebbversionen av ${app.namn}: ${webbAdress}`);
+  if (torr) { console.log("--torr: inget byggt."); process.exit(0); }
+  await fraga("Ladda upp nu? Sidan ändras direkt.");
+  byggWebb();
+  process.exit();
+}
+const webbSteg = Boolean(dmg && webbNamn && !utanWebb);
+if (webbSteg && !existsSync(WEBBREPO)) fel(`${app.namn} har en webbversion, men ${WEBBREPO} saknas. Kör med --utan-webb.`);
 
 const synlighet = gh("api", `repos/${rel.repo}`, "--jq", ".visibility");
 if (synlighet !== "public") fel(`${rel.repo} är ${synlighet}. Från ett privat repo kan ingen ladda ned filen. Släpp till ett publikt repo i stället.`);
@@ -63,14 +106,9 @@ if (dmg) {
   console.log(`  repo:  https://github.com/${rel.repo} (publikt)`);
   console.log(`  fil:   ${filnamn} (${mb} MB), från ${kalla}`);
   console.log(`  tagg:  ${tagg} på ${rel.repo}s huvudgren som den ligger på GitHub nu`);
+  if (webbSteg) console.log(`  webb:  ${webbAdress} byggs om från spelets main`);
   if (torr) { console.log("\n--torr: inget skapat."); process.exit(0); }
-  if (!ja) {
-    if (!process.stdin.isTTY) fel("Ingen terminal att fråga i. Kör med --ja när Pär redan har sagt ja.");
-    const rl = createInterface({ input: process.stdin, output: process.stdout });
-    const svar = (await rl.question("\nSläppa nu? Releasen blir publik direkt. (j/n) ")).trim().toLowerCase();
-    rl.close();
-    if (svar !== "j" && svar !== "ja") { console.log("Avbrutet, inget släppt."); process.exit(0); }
-  }
+  await fraga(webbSteg ? "Släppa nu? Releasen och webbversionen blir publika direkt." : "Släppa nu? Releasen blir publik direkt.");
 
   const tmp = mkdtempSync(path.join(os.tmpdir(), "slapp-"));
   try {
@@ -98,13 +136,18 @@ const fore = JSON.stringify(app);
 app.version = nyVersion;
 app.lankar.nedladdning = lank;
 if (!app.lankar.nedladdningText) app.lankar.nedladdningText = "Ladda ned för Mac";
-if (JSON.stringify(app) === fore) { console.log(`Sajten visar redan ${app.namn} ${nyVersion}.`); process.exit(0); }
+if (JSON.stringify(app) === fore) {
+  console.log(`Sajten visar redan ${app.namn} ${nyVersion}.`);
+} else {
+  console.log(`\nSajten: ${app.namn} ${nyVersion}, ${tillgang.name}`);
+  if (torr) { console.log("--torr: json-filen är inte ändrad."); process.exit(0); }
+  writeFileSync(jsonFil, JSON.stringify(app, null, 2) + "\n");
+  const relFil = path.relative(ROT, jsonFil);
+  kor("git", ["commit", "-q", "-m", `${app.namn} ${nyVersion} på sajten`, "--", relFil]);
+  kor("git", ["pull", "-q", "--rebase", "--autostash", "origin", "main"]);
+  kor("git", ["push", "-q", "origin", "main"]);
+  console.log(`Pushat. Vercel bygger om sajten nu: https://appar.critero.se/${slug}/`);
+}
 
-console.log(`\nSajten: ${app.namn} ${nyVersion}, ${tillgang.name}`);
-if (torr) { console.log("--torr: json-filen är inte ändrad."); process.exit(0); }
-writeFileSync(jsonFil, JSON.stringify(app, null, 2) + "\n");
-const relFil = path.relative(ROT, jsonFil);
-kor("git", ["commit", "-q", "-m", `${app.namn} ${nyVersion} på sajten`, "--", relFil]);
-kor("git", ["pull", "-q", "--rebase", "--autostash", "origin", "main"]);
-kor("git", ["push", "-q", "origin", "main"]);
-console.log(`Pushat. Vercel bygger om sajten nu: https://appar.critero.se/${slug}/`);
+// 3. Webbversionen, när en ny version har släppts.
+if (webbSteg) byggWebb();
