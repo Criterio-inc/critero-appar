@@ -96,11 +96,15 @@
   "lankar": {
     "appStore": null,
     "macAppStore": null,
-    "nedladdning": "https://github.com/Criterio-inc/toytorque/releases/download/v1.0.0/ToyTorque-1.0.0.dmg",
+    "nedladdning": "https://github.com/Criterio-inc/toytorque/releases/download/v1.1.0/ToyTorque-1.1.0.dmg",
     "webb": "https://www.criteroconsulting.se/spel/toytorque/",
     "integritet": null,
     "support": null,
     "nedladdningText": "Ladda ned för Mac"
+  },
+  "release": {
+    "repo": "Criterio-inc/toytorque",
+    "fil": "ToyTorque"
   },
   "krav": [
     "Mac: macOS 13.3 eller senare, Intel eller Apple Silicon. Appen är signerad och notariserad av Apple.",
@@ -126,5 +130,6 @@
       "fraga": "Är Mac-appen samma som webbversionen?",
       "svar": "Nästan. Mac-appen att ladda ned är version 1.0 från oktober, med nio banor och det äldre gränssnittet. Webbversionen är nyare och har tio banor."
     }
-  ]
+  ],
+  "version": "1.1.0"
 }

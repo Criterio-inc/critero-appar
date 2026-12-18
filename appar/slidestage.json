@@ -86,9 +86,19 @@
     "lista": []
   },
   "lankar": {
-    "support": "https://github.com/Criterio-inc/slidestage-open/issues"
+    "support": "https://github.com/Criterio-inc/slidestage-open/issues",
+    "nedladdning": "https://github.com/Criterio-inc/slidestage-open/releases/download/v1.0.0/SlideStage-1.0.0.dmg",
+    "nedladdningText": "Ladda ned för Mac"
   },
-  "krav": "Mac med Node 22 eller senare och Claude Code. Inläst tal kräver ett eget ElevenLabs-konto.",
+  "release": {
+    "repo": "Criterio-inc/slidestage-open",
+    "fil": "SlideStage"
+  },
+  "krav": [
+    "Mac-appen: Mac med Apple-chip och macOS 11 eller senare",
+    "Chatten med Claude kräver Claude Code, och inläst tal ett eget ElevenLabs-konto",
+    "Bygga själv ur källkoden: Node 22 eller senare"
+  ],
   "pris": "Gratis",
   "kallkod": {
     "repo": "Criterio-inc/slidestage-open",
@@ -112,7 +122,8 @@
     },
     {
       "fraga": "Finns det en färdig app att ladda ned?",
-      "svar": "Inte än. Du bygger Mac-appen själv ur repot, och README på GitHub visar hur."
+      "svar": "Ja. Knappen högst upp laddar ned en skivavbild med Mac-appen, som kräver en Mac med Apple-chip. Vill du ändra i verktyget bygger du appen själv ur repot, och README på GitHub visar hur."
     }
-  ]
+  ],
+  "version": "1.0.0"
 }

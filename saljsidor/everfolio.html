@@ -1,0 +1,381 @@
+<style>
+@font-face { font-family: "Fraunces"; src: url("/assets/fonts/Fraunces-Variable.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("/assets/fonts/Fraunces-Italic-Variable.woff2") format("woff2"); font-weight: 400 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("/assets/fonts/InstrumentSans-Variable.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("/assets/fonts/JetBrainsMono-Variable.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+
+:root {
+  --bg: #ECE5D3; --yta: #F7F3E8; --papper: #FBF8F0; --ink: #1F1D17; --text: #3D3A2F; --tyst: #4F4A3C; --svag: #615C4D;
+  --gron: #2F5A43; --gron-kant: #2A503C; --rod: #B04A3E; --guld: #F1D3A6; --gron-text: #F1ECDD; --gron-tyst: #CFD8C9;
+  --serif: "Fraunces", Georgia, serif; --sans: "Instrument Sans", "Segoe UI", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace;
+  --max: 1240px; --marg: clamp(20px, 4vw, 32px);
+}
+body { background: var(--bg); color: var(--ink); font: 17px/1.55 var(--sans); }
+a { color: var(--ink); text-underline-offset: 3px; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -.015em; }
+h1 em { font-style: italic; color: var(--rod); }
+.inre { max-width: var(--max); margin: 0 auto; padding-inline: var(--marg); }
+.ogon { font: 600 13px var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--gron); }
+.ev-h2 { font-size: clamp(36px, 5vw, 54px); line-height: 1.08; }
+
+.knapp { display: inline-flex; gap: 10px; align-items: center; justify-content: center; min-height: 56px; padding: 0 24px; border-radius: 999px; border: none; text-decoration: none; font: 600 16px var(--sans); cursor: pointer; transition: transform .15s ease; }
+.knapp:hover { transform: translateY(-1px); }
+.knapp--mork { background: var(--ink); color: #F7F3E8; box-shadow: 0 10px 24px rgba(31, 29, 23, .25); }
+.knapp--ljus { background: var(--yta); color: var(--ink); border: 1px solid rgba(31, 29, 23, .14); }
+.knapp--liten { min-height: 46px; padding: 0 20px; font-size: 15px; }
+.knapp svg { width: 20px; height: 20px; flex-shrink: 0; }
+@media (prefers-reduced-motion: reduce) { .knapp { transition: none; } .knapp:hover { transform: none; } }
+
+/* Sidhuvud */
+.sh { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; justify-content: space-between; padding-block: 22px; }
+.sh__logga { display: flex; gap: 12px; align-items: center; text-decoration: none; }
+.sh__logga img { width: 44px; height: 44px; border-radius: 11px; box-shadow: 0 4px 12px rgba(31, 29, 23, .18); }
+.sh__logga span { font: 600 26px var(--serif); }
+.sh nav { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; font-size: 16px; }
+.sh nav > a:not(.knapp) { padding: 10px 14px; min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; border-radius: 999px; }
+.sh nav > a:not(.knapp):hover { background: rgba(31, 29, 23, .06); }
+.sh nav .knapp { margin-left: 8px; }
+@media (max-width: 720px) { .sh nav > a:not(.knapp) { display: none; } }
+@media (max-width: 420px) { .sh { column-gap: 12px; } .sh__logga span { font-size: 23px; } .sh nav .knapp { margin-left: 0; } }
+
+/* Hero */
+.hero { display: flex; flex-wrap: wrap; gap: 56px; align-items: center; padding-top: 16px; padding-bottom: 80px; }
+.hero__text { flex: 1 1 500px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+.hero h1 { font-size: clamp(46px, 6.4vw, 76px); line-height: 1.02; }
+.hero__ingress { max-width: 540px; font-size: 20px; line-height: 1.6; color: var(--text); }
+.knapprad { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+.hero__fakta { font: 13px var(--mono); color: var(--tyst); }
+.collage { flex: 1 1 520px; min-width: 0; position: relative; aspect-ratio: 520 / 640; max-height: 640px; container-type: inline-size; }
+.collage__platta { position: absolute; left: 8%; right: 4%; top: 6%; bottom: 5%; border-radius: 40px; background: var(--gron); box-shadow: inset 0 0 0 10px var(--gron-kant); }
+.telefon { width: 100%; height: auto; aspect-ratio: 600 / 1299; object-fit: cover; border: 7px solid var(--ink); border-radius: 34px; background: var(--ink); box-shadow: 0 26px 60px rgba(31, 29, 23, .28); }
+.collage__tel1 { position: absolute; left: 14%; top: 11%; width: 40%; transform: rotate(-5deg); }
+.collage__tel2 { position: absolute; right: 9%; top: 4%; width: 42%; transform: rotate(4deg); }
+.collage .telefon { border-width: clamp(4px, 1.4cqi, 7px); border-radius: clamp(18px, 6.5cqi, 34px); }
+.fotokort { position: absolute; left: 0; bottom: 10%; width: 44%; padding: 2.7cqi 2.7cqi 3.4cqi; background: var(--papper); box-shadow: 0 18px 40px rgba(31, 29, 23, .28); transform: rotate(-7deg); }
+.fotokort__bild { position: relative; aspect-ratio: 230 / 140; background: linear-gradient(180deg, #B9CFD9 0%, #DBE5E4 52%, #7F9A6E 53%, #5F7C52 100%); }
+.fotokort__bild::after { content: ""; position: absolute; right: 13%; top: 16%; width: 13%; aspect-ratio: 1; border-radius: 50%; background: #F2D27A; }
+.fotokort p { margin: 2.3cqi .8cqi 0; font: italic clamp(12px, 3.1cqi, 16px)/1.3 var(--serif); color: #3A3427; }
+.sokkort { position: absolute; right: 0; bottom: 0; width: 52%; display: flex; flex-direction: column; gap: 1.5cqi; padding: 2.7cqi 3cqi; background: var(--yta); border-radius: 20px; box-shadow: 0 16px 36px rgba(31, 29, 23, .22); }
+.sokkort__falt { display: flex; gap: 8px; align-items: center; padding: 1.7cqi 2.3cqi; background: var(--bg); border-radius: 12px; font-size: clamp(12px, 2.9cqi, 15px); }
+.sokkort__falt svg { width: 16px; height: 16px; flex-shrink: 0; }
+.sokkort__falt small { margin-left: auto; font: clamp(10px, 2.3cqi, 12px) var(--mono); color: var(--svag); }
+.sokkort p { font-size: clamp(11.5px, 2.7cqi, 14px); line-height: 1.4; color: var(--text); }
+mark { background: var(--guld); color: inherit; padding: 0 3px; border-radius: 4px; }
+
+/* Berättelsen */
+.yta { background: var(--yta); }
+.berattelse { display: flex; flex-wrap: wrap; gap: 56px 72px; align-items: center; padding-block: clamp(64px, 8vw, 96px); }
+.berattelse__text { flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+.berattelse__text > p:not(.ogon) { font-size: 19px; line-height: 1.65; color: var(--text); }
+.sokord { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.sokord span { padding: 10px 16px; border-radius: 999px; background: var(--bg); font: italic 17px var(--serif); }
+.sokord span.vald { background: var(--gron); color: var(--yta); }
+.berattelse__bilder { flex: 1 1 420px; min-width: 0; display: flex; justify-content: center; gap: 28px; align-items: flex-start; }
+.berattelse__bilder > div { width: min(250px, 46%); }
+.berattelse__bilder > div:first-child { margin-top: 48px; }
+
+/* Så går det till */
+.sa { padding-block: clamp(72px, 9vw, 104px) clamp(64px, 8vw, 96px); }
+.sa__topp { max-width: 720px; margin-bottom: 44px; display: flex; flex-direction: column; gap: 14px; }
+.sa__rad { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
+.sa ol { flex: 1 1 460px; min-width: 0; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.steg { width: 100%; min-height: 44px; text-align: left; display: flex; gap: 18px; align-items: flex-start; padding: 22px 24px; border-radius: 22px; cursor: pointer; font-family: inherit; color: var(--ink); background: transparent; border: 2px solid transparent; transition: background .2s; }
+.steg[aria-pressed="true"] { background: var(--yta); border-color: var(--gron); box-shadow: 0 12px 30px rgba(31, 29, 23, .10); }
+.steg__nr { flex-shrink: 0; display: flex; width: 40px; height: 40px; border-radius: 50%; align-items: center; justify-content: center; font: 600 18px var(--serif); background: rgba(31, 29, 23, .08); }
+.steg[aria-pressed="true"] .steg__nr { background: var(--gron); color: var(--yta); }
+.steg__text { display: flex; flex-direction: column; gap: 6px; }
+.steg__text strong { font: 600 24px var(--serif); }
+.steg__text span { font-size: 16px; line-height: 1.55; opacity: .88; }
+@media (prefers-reduced-motion: reduce) { .steg { transition: none; } }
+.sa__bild { flex: 1 1 400px; min-width: 0; display: flex; justify-content: center; }
+.sa__bild > div { position: relative; width: min(300px, 80%); padding-block: 36px; }
+.sa__bild > div::before { content: ""; position: absolute; left: -60px; right: -60px; top: 0; bottom: 0; border-radius: 50%; background: radial-gradient(circle, #D9CFB6 0%, rgba(217, 207, 182, 0) 70%); }
+.sa__bild img { position: relative; }
+
+/* Funktionsbandet */
+.band { background: var(--gron); color: var(--gron-text); }
+.band ul { list-style: none; margin: 0 auto; padding-block: 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 36px; }
+.band li { display: flex; flex-direction: column; gap: 10px; }
+.band svg { width: 34px; height: 34px; }
+.band h3 { font-size: 23px; color: var(--papper); }
+.band p { font-size: 16px; line-height: 1.55; color: var(--gron-tyst); }
+
+/* Priset */
+.pris { padding-block: clamp(72px, 9vw, 104px) clamp(64px, 8vw, 96px); }
+.pris__topp { display: flex; flex-wrap: wrap; gap: 20px 48px; align-items: flex-end; justify-content: space-between; margin-bottom: 40px; }
+.pris__topp > div { max-width: 680px; display: flex; flex-direction: column; gap: 14px; }
+.pris__topp > p { max-width: 380px; font-size: 17px; line-height: 1.6; color: var(--tyst); }
+.planer { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 22px; align-items: stretch; }
+.plan { position: relative; display: flex; flex-direction: column; gap: 16px; padding: 32px; background: var(--yta); border-radius: 28px; }
+.plan h3 { font: 600 17px var(--sans); letter-spacing: 0; }
+.plan__belopp { display: flex; align-items: baseline; gap: 8px; }
+.plan__belopp strong { font: 600 clamp(48px, 5vw, 60px)/1 var(--serif); }
+.plan__belopp span { font-size: 17px; color: var(--tyst); }
+.plan > p:not(.plan__belopp) { font-size: 16px; color: var(--tyst); }
+.plan ul { list-style: none; margin: 0; padding: 16px 0 0; border-top: 1px solid rgba(31, 29, 23, .1); display: flex; flex-direction: column; gap: 10px; }
+.plan li { display: flex; gap: 10px; align-items: flex-start; font-size: 16px; line-height: 1.5; }
+.plan li::before { content: ""; flex-shrink: 0; width: 18px; height: 18px; margin-top: 3px; border-radius: 50%; background: var(--gron) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 12px no-repeat; }
+.plan--markerad { background: var(--ink); color: var(--yta); box-shadow: 0 24px 50px rgba(31, 29, 23, .25); }
+.plan--markerad .plan__belopp span, .plan--markerad > p:not(.plan__belopp) { color: #C9C2AD; }
+.plan--markerad ul { border-top-color: rgba(247, 243, 232, .14); }
+.plan__etikett { position: absolute; right: 24px; top: -14px; padding: 6px 14px; border-radius: 999px; background: var(--rod); color: #FFFFFF; font-size: 13px; font-weight: 600; }
+.plan--markerad .knapp { margin-top: auto; background: var(--yta); color: var(--ink); }
+.raknare { margin-top: 24px; padding: 26px 32px; border-radius: 24px; border: 2px dashed rgba(31, 29, 23, .2); display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between; }
+.raknare__val { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; }
+.raknare__val > p { font: 600 24px var(--serif); }
+.stegare { display: flex; gap: 6px; align-items: center; padding: 6px; background: var(--yta); border-radius: 999px; }
+.stegare button { width: 44px; height: 44px; border-radius: 50%; border: none; background: var(--bg); font: 600 22px var(--sans); color: var(--ink); cursor: pointer; }
+.stegare button:last-child { background: var(--ink); color: var(--yta); }
+.stegare output { min-width: 110px; text-align: center; font-size: 18px; font-weight: 600; }
+.raknare__summa { font-size: 18px; line-height: 1.5; }
+.raknare__summa strong { font: 600 26px var(--serif); }
+.raknare__summa span { color: var(--svag); }
+.pris__not { margin-top: 16px; font-size: 14px; color: var(--svag); }
+
+/* Tryggt */
+.tryggt { padding-bottom: clamp(72px, 9vw, 104px); }
+.tryggt > div { background: var(--yta); border-radius: 40px; padding: clamp(32px, 6vw, 64px); display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: center; }
+.tryggt__text { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+.tryggt__text h2 { font-size: clamp(34px, 4.4vw, 48px); line-height: 1.1; }
+.tryggt__text > p:not(.ogon) { font-size: 18px; line-height: 1.65; color: var(--text); }
+.tryggt__lankar { display: flex; flex-wrap: wrap; gap: 20px; font-size: 16px; }
+.tryggt__lankar a { min-height: 44px; display: inline-flex; align-items: center; }
+.tryggt ul { flex: 1 1 420px; min-width: 0; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.tryggt li { display: flex; gap: 16px; padding: 20px 22px; background: var(--bg); border-radius: 20px; }
+.tryggt li > span { flex-shrink: 0; display: flex; width: 44px; height: 44px; border-radius: 12px; background: var(--gron); align-items: center; justify-content: center; }
+.tryggt li svg { width: 22px; height: 22px; }
+.tryggt h3 { font-size: 20px; margin-bottom: 4px; }
+.tryggt li p { font-size: 15px; line-height: 1.55; color: var(--tyst); }
+
+/* Frågor */
+.fragor { max-width: 860px; margin: 0 auto; padding: 0 var(--marg) clamp(72px, 9vw, 104px); }
+.fragor h2 { font-size: clamp(34px, 4.4vw, 48px); line-height: 1.1; margin-bottom: 28px; }
+.fragor__lista { display: flex; flex-direction: column; gap: 12px; }
+.fragor details { background: var(--yta); border-radius: 20px; }
+.fragor summary { min-height: 64px; display: flex; gap: 16px; align-items: center; justify-content: space-between; padding: 20px 24px; font: 600 19px var(--sans); cursor: pointer; list-style: none; }
+.fragor summary::-webkit-details-marker { display: none; }
+.fragor summary svg { width: 20px; height: 20px; flex-shrink: 0; transition: transform .2s; }
+.fragor details[open] summary svg { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .fragor summary svg { transition: none; } }
+.fragor details p { padding: 0 24px 22px; font-size: 16px; line-height: 1.65; color: var(--tyst); }
+
+/* Avslutet */
+.avslut { padding-bottom: 72px; }
+.avslut > div { position: relative; overflow: hidden; background: var(--gron); color: var(--yta); border-radius: 40px; padding: clamp(40px, 6vw, 72px) clamp(28px, 6vw, 64px); display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: center; justify-content: space-between; }
+.avslut > div::before { content: ""; position: absolute; right: -60px; top: -80px; width: 320px; height: 320px; border-radius: 50%; background: var(--rod); opacity: .9; }
+@media (max-width: 700px) { .avslut > div::before { width: 200px; height: 200px; right: -80px; top: -100px; } }
+.avslut__text { position: relative; flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.avslut h2 { font-size: clamp(36px, 5vw, 56px); line-height: 1.05; color: var(--papper); }
+.avslut p { max-width: 560px; font-size: 19px; line-height: 1.6; color: #D6DECF; }
+.avslut .knapp { position: relative; min-height: 60px; padding: 0 28px; font-size: 17px; background: var(--yta); color: var(--ink); box-shadow: 0 12px 28px rgba(0, 0, 0, .25); }
+
+/* Sidfot */
+.sf { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: center; padding-top: 8px; padding-bottom: 56px; font-size: 14px; color: var(--svag); }
+.sf p { display: flex; gap: 10px; align-items: center; }
+.sf img { width: 28px; height: 28px; border-radius: 7px; }
+.sf ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.sf a { color: var(--svag); min-height: 44px; display: inline-flex; align-items: center; }
+</style>
+
+<header class="sh inre">
+  <a class="sh__logga" href="#innehall"><img src="ikon" sizes="44px" width="44" height="44" alt=""><span>Everfolio</span></a>
+  <nav aria-label="Sidans delar">
+    <a href="#sa">Så går det till</a>
+    <a href="#pris">Priset</a>
+    <a href="#fragor">Frågor</a>
+    <a class="knapp knapp--mork knapp--liten" href="{{lankar.appStore}}">Ladda ned</a>
+  </nav>
+</header>
+
+<main id="innehall">
+  <section class="hero inre" aria-labelledby="hero-rubrik">
+    <div class="hero__text">
+      <p class="ogon">För iPhone · Görs i Sverige</p>
+      <h1 id="hero-rubrik">Albumen på vinden förtjänar bättre än att <em>glömmas</em>.</h1>
+      <p class="hero__ingress">Fota albumsidan som den ligger. Everfolio rätar upp bilden, lägger sidan i rätt bok och läser av bildtexterna. Om tjugo år hittar du fortfarande ”mormor vid bryggan” på några sekunder.</p>
+      <div class="knapprad">
+        <a class="knapp knapp--mork" href="{{lankar.appStore}}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.7.9-.8 0-2-.9-3.3-.8-1.7 0-3.2 1-4.1 2.5-1.8 3-.5 7.5 1.2 10 .8 1.2 1.8 2.6 3.1 2.5 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.4-1-2.4-4.2zM14 5.2c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Ladda ned i App Store</a>
+        <a class="knapp knapp--ljus" href="#sa">Se hur det går till</a>
+      </div>
+      <p class="hero__fakta">60 sidor gratis · Sedan 199 kr om året · Lagras i Stockholm</p>
+    </div>
+    <div class="collage">
+      <div class="collage__platta" aria-hidden="true"></div>
+      <div class="collage__tel1"><img class="telefon" src="bild:02-iphone.webp" sizes="(min-width: 1100px) 210px, 36vw" alt="Hyllan i Everfolio med ett album för 1998"></div>
+      <div class="collage__tel2"><img class="telefon" src="bild:03-iphone.webp" sizes="(min-width: 1100px) 220px, 38vw" alt="Albumet Semestern 1998 med skannade sidor"></div>
+      <div class="fotokort" aria-hidden="true">
+        <div class="fotokort__bild"></div>
+        <p>Sommaren vid sjön 1998, Karin och Erik badar</p>
+      </div>
+      <div class="sokkort" aria-hidden="true">
+        <span class="sokkort__falt"><svg viewBox="0 0 24 24" fill="none" stroke="#615C4D" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>badar<small>1 träff</small></span>
+        <p>”Sommaren vid sjön 1998, Karin och Erik <mark>badar</mark>”</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="yta" aria-labelledby="berattelse-rubrik">
+    <div class="berattelse inre">
+      <div class="berattelse__text">
+        <p class="ogon">Mer än en mapp i kamerarullen</p>
+        <h2 class="ev-h2" id="berattelse-rubrik">Det viktigaste står under fotot.</h2>
+        <p>Någon skrev en gång med blyerts under bilden vem som var med och vilket år det var. Den raden är det som gör ett foto till ett minne, och den försvinner när albumet bara fotas av.</p>
+        <p>Everfolio läser av bildtexterna ordagrant, även handskrivna, och ger varje sida en egen beskrivning. Sök på det som står skrivet, eller beskriv minnet med dina egna ord.</p>
+        <p class="sokord" aria-label="Exempel på sökningar"><span>mormor vid bryggan</span><span>sommaren i Bohuslän 1987</span><span class="vald">badar</span></p>
+      </div>
+      <div class="berattelse__bilder">
+        <div><img class="telefon" src="bild:05-iphone.webp" sizes="250px" alt="Sökning på ordet badar som hittar en handskriven bildtext" loading="lazy"></div>
+        <div><img class="telefon" src="bild:04-iphone.webp" sizes="250px" alt="Ett uppslag i boken med sidnummer" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sa inre" id="sa" aria-labelledby="sa-rubrik">
+    <div class="sa__topp">
+      <p class="ogon">Så går det till</p>
+      <h2 class="ev-h2" id="sa-rubrik">Från vinden till hyllan på en kväll</h2>
+    </div>
+    <div class="sa__rad">
+      <ol>
+        <li><button type="button" class="steg" aria-pressed="true" data-steg="0"><span class="steg__nr">1</span><span class="steg__text"><strong>Fota sidan</strong><span>Lägg albumet på bordet och fota hela sidan. Fotona får sitta kvar, och det går lika bra att hämta en bild ur biblioteket.</span></span></button></li>
+        <li><button type="button" class="steg" aria-pressed="false" data-steg="1"><span class="steg__nr">2</span><span class="steg__text"><strong>Sidan hamnar i boken</strong><span>Everfolio rätar upp bilden och lägger sidan på sin plats, uppslag för uppslag, med bildtexten avläst.</span></span></button></li>
+        <li><button type="button" class="steg" aria-pressed="false" data-steg="2"><span class="steg__nr">3</span><span class="steg__text"><strong>Boken ställs på hyllan</strong><span>Varje album blir en bok med egen akvarellpärm. Hyllan växer i takt med att du skannar.</span></span></button></li>
+        <li><button type="button" class="steg" aria-pressed="false" data-steg="3"><span class="steg__nr">4</span><span class="steg__text"><strong>Bläddra och sök</strong><span>Bläddra som i originalet, eller sök på ett namn, ett år eller ett minne du bara minns ungefär.</span></span></button></li>
+      </ol>
+      <div class="sa__bild">
+        <div>
+          <img class="telefon" data-stegbild="0" src="bild:01-iphone.webp" sizes="300px" alt="Kameran i Everfolio med en ram runt albumsidan" loading="lazy">
+          <img class="telefon" data-stegbild="1" src="bild:03-iphone.webp" sizes="300px" alt="Albumet Semestern 1998 med skannade sidor" loading="lazy" hidden>
+          <img class="telefon" data-stegbild="2" src="bild:02-iphone.webp" sizes="300px" alt="Hyllan med albumet 1998" loading="lazy" hidden>
+          <img class="telefon" data-stegbild="3" src="bild:04-iphone.webp" sizes="300px" alt="Ett uppslag i boken med sidnummer" loading="lazy" hidden>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-label="Det här gör Everfolio">
+    <ul class="inre">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="#F1D3A6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg><h3>Rätar upp sneda sidor</h3><p>Justera hörnen med fingret om något hamnat snett. Resten sköter appen.</p></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="#F1D3A6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><h3>Läser handskrift</h3><p>Bildtexter och handskrivna rader blir text du kan söka i.</p></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="#F1D3A6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg><h3>Bläddra som förr</h3><p>Uppslag och sidnummer i samma ordning som i originalet.</p></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="#F1D3A6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.4 2.6a2 2 0 0 1 3 3L12 15l-4 1 1-4zM9.1 17.4C7.6 20 4 21 2 21c0-2 1-5.6 3.6-7.1"/></svg><h3>Egna akvarellpärmar</h3><p>Varje album blir en bok på hyllan, med en pärm som är målad just för den.</p></li>
+    </ul>
+  </section>
+
+  <section class="pris inre" id="pris" aria-labelledby="pris-rubrik">
+    <div class="pris__topp">
+      <div><p class="ogon">Priset</p><h2 class="ev-h2" id="pris-rubrik">Ett helt album gratis att prova</h2></div>
+      <p>Arkivet kostar 199 kr om året. Det är mindre än 17 kronor i månaden, och då ingår första albumet.</p>
+    </div>
+    <div class="planer">
+      <div class="plan">
+        <h3>Prova</h3>
+        <p class="plan__belopp"><strong>0 kr</strong></p>
+        <p>Sextio sidor, nog för ett helt album.</p>
+        <ul><li>Allt i appen, upp till 60 sidor</li><li>Sök i bildtexter och beskrivningar</li><li>Ingen prenumeration för att börja</li></ul>
+      </div>
+      <div class="plan plan--markerad">
+        <span class="plan__etikett">Första albumet ingår</span>
+        <h3>Everfolio-arkivet</h3>
+        <p class="plan__belopp"><strong>199 kr</strong><span>om året</span></p>
+        <p>Håller hyllan öppen: lagringen, sökningen och läsningen.</p>
+        <ul><li>Albumen lagras i Stockholm</li><li>Sökning och läsning av handskrift</li><li>Slutar du betala raderas ingenting</li></ul>
+        <a class="knapp" href="{{lankar.appStore}}">Börja med ett album</a>
+      </div>
+      <div class="plan">
+        <h3>Fler album</h3>
+        <p class="plan__belopp"><strong>99 kr</strong><span>per album</span></p>
+        <p>Köps en gång och är ditt för alltid.</p>
+        <ul><li>En albumplats rymmer 80 sidor</li><li>Ingen extra månadskostnad</li><li>Egen pärm på hyllan</li></ul>
+      </div>
+    </div>
+    <div class="raknare" data-raknare hidden>
+      <div class="raknare__val">
+        <p id="raknare-fraga">Hur många album har ni?</p>
+        <div class="stegare" role="group" aria-labelledby="raknare-fraga">
+          <button type="button" data-andra="-1" aria-label="Ett album färre">−</button>
+          <output aria-live="polite" data-antal>3 album</output>
+          <button type="button" data-andra="1" aria-label="Ett album till">+</button>
+        </div>
+      </div>
+      <p class="raknare__summa"><strong data-summa>397 kr</strong> första året<span>, sedan 199 kr om året</span></p>
+    </div>
+    <p class="pris__not">Prenumerationen dras via ditt Apple-konto och förnyas automatiskt. Du säger upp den i App Store-inställningarna.</p>
+  </section>
+
+  <section class="tryggt inre" aria-labelledby="tryggt-rubrik">
+    <div>
+      <div class="tryggt__text">
+        <p class="ogon">Tryggt att lämna över</p>
+        <h2 id="tryggt-rubrik">Görs i Sverige. Albumen lagras i Stockholm.</h2>
+        <p>Du lämnar över något som inte går att ersätta, så det ska vara enkelt att veta var det tar vägen. Villkoren och integritetspolicyn finns på svenska.</p>
+        <p class="tryggt__lankar"><a href="{{lankar.integritet}}">Integritetspolicy</a><a href="{{lankar.villkor}}">Användarvillkor</a></p>
+      </div>
+      <ul>
+        <li><span><svg viewBox="0 0 24 24" fill="none" stroke="#F7F3E8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg></span><div><h3>Inget försvinner om du slutar betala</h3><p>Arkivet blir ett bibliotek att bläddra och söka i tills du öppnar hyllan igen.</p></div></li>
+        <li><span><svg viewBox="0 0 24 24" fill="none" stroke="#F7F3E8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></span><div><h3>Du bestämmer över kontot</h3><p>Raderar du kontot i appen försvinner albumen och alla skannade sidor för gott.</p></div></li>
+        <li><span><svg viewBox="0 0 24 24" fill="none" stroke="#F7F3E8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><div><h3>Originalen stannar hemma</h3><p>Du fotar sidan som den ligger. Inga foton behöver lossas eller skickas iväg.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="fragor" id="fragor" aria-labelledby="fragor-rubrik">
+    <h2 id="fragor-rubrik">Vanliga frågor</h2>
+    <div class="fragor__lista">
+      <details open><summary>Måste jag ta ut fotona ur albumet?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Nej. Du fotar sidan som den ligger, och Everfolio rätar upp bilden. Det går också bra att hämta en bild du redan har i biblioteket.</p></details>
+      <details><summary>Klarar den handskrivna bildtexter?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Ja. Bildtexterna läses av ordagrant, även de som är skrivna för hand, och varje sida får en beskrivning. Det är därför du kan söka i albumen.</p></details>
+      <details><summary>Vad händer om jag slutar prenumerera?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Ingenting raderas. Arkivet blir ett bibliotek som du kan bläddra och söka i, och du kan öppna hyllan igen när du vill skanna mer.</p></details>
+      <details><summary>Hur många sidor får plats?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Sextio sidor är gratis. Med arkivet ingår första albumet, och varje albumplats du köper till rymmer 80 sidor.</p></details>
+      <details><summary>Var lagras bilderna?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>I Stockholm. Everfolio görs i Sverige av Critero Consulting AB.</p></details>
+      <details><summary>Vilka telefoner fungerar?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>iPhone med iOS 15.1 eller senare.</p></details>
+    </div>
+  </section>
+
+  <section class="avslut inre" aria-labelledby="avslut-rubrik">
+    <div>
+      <div class="avslut__text">
+        <h2 id="avslut-rubrik">Hämta ned ett album från vinden i kväll.</h2>
+        <p>Sextio sidor är gratis. Det räcker för att känna hur det är att söka i ett gammalt album för första gången.</p>
+      </div>
+      <a class="knapp" href="{{lankar.appStore}}">Ladda ned Everfolio</a>
+    </div>
+  </section>
+</main>
+
+<footer class="sf inre">
+  <p><img src="ikon" sizes="28px" width="28" height="28" alt="">Everfolio görs av Critero Consulting AB i Sverige</p>
+  <ul>
+    <li><a href="{{lankar.support}}">Support</a></li>
+    <li><a href="{{lankar.villkor}}">Villkor</a></li>
+    <li><a href="{{lankar.integritet}}">Integritet</a></li>
+    <li><a href="mailto:kontakt@criteroconsulting.se">Kontakt</a></li>
+    <li><a href="https://appar.critero.se/">Fler appar från Critero</a></li>
+  </ul>
+</footer>
+
+<script>
+(() => {
+  // Stegen: knappen visar sin skärmbild.
+  const steg = [...document.querySelectorAll("[data-steg]")];
+  const bilder = [...document.querySelectorAll("[data-stegbild]")];
+  for (const knapp of steg) knapp.addEventListener("click", () => {
+    for (const k of steg) k.setAttribute("aria-pressed", String(k === knapp));
+    for (const b of bilder) b.hidden = b.dataset.stegbild !== knapp.dataset.steg;
+  });
+  // Räknaren: arkivet 199 kr med första albumet, varje album till 99 kr en gång.
+  const raknare = document.querySelector("[data-raknare]");
+  if (!raknare) return;
+  raknare.hidden = false;
+  let antal = 3;
+  const kr = (x) => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " kr";
+  const visa = () => {
+    raknare.querySelector("[data-antal]").textContent = antal === 1 ? "1 album" : `${antal} album`;
+    raknare.querySelector("[data-summa]").textContent = kr(199 + (antal - 1) * 99);
+  };
+  for (const b of raknare.querySelectorAll("[data-andra]")) b.addEventListener("click", () => {
+    antal = Math.min(20, Math.max(1, antal + Number(b.dataset.andra)));
+    visa();
+  });
+  visa();
+})();
+</script>

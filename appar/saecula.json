@@ -1,0 +1,123 @@
+{
+  "slug": "saecula",
+  "namn": "Saecula",
+  "ordning": 14,
+  "rad": "Historiskt strategispel från 1444: led ett av 235 riken genom århundradena.",
+  "kort": "Led ett rike genom århundradena från 1444. Strategispel i realtid med paus.",
+  "plattformar": [
+    "Mac"
+  ],
+  "kategorier": [
+    "spel",
+    "mac"
+  ],
+  "status": "mac",
+  "statusEtikett": "Testdemo",
+  "ikon": "ikon.png",
+  "accent": "#D4AF6A",
+  "ingress": [
+    "Saecula är ett historiskt strategispel där du leder ett rike genom århundradena från den 1 januari 1444. Kartan rymmer 235 riken i Europa, Nordafrika och Främre Orienten, och tiden går i realtid tills du pausar.",
+    "Ekonomi, diplomati, krig, religion och inrikespolitik hänger ihop, och de andra rikena driver sina egna intressen även när du väntar. Historien ger förutsättningarna men bestämmer inte hur det slutar.",
+    "Spelet är en spelbar testdemo. Gränssnittet är på svenska med engelska som alternativ, och dina synpunkter formar nästa version."
+  ],
+  "funktioner": {
+    "rubrik": null,
+    "lista": [
+      {
+        "titel": "235 riken att välja bland",
+        "text": "Ta dig an Sverige, Frankrike eller Venedig med vägledning för de första stegen, eller välj fritt på kartan.",
+        "ikon": "crown"
+      },
+      {
+        "titel": "Realtid med paus",
+        "text": "Tiden går dag för dag i fem hastigheter. Pausa när du vill och ge order medan tiden står still.",
+        "ikon": "hourglass-medium"
+      },
+      {
+        "titel": "Varje tal förklaras",
+        "text": "Klicka på skattkammaren, månadsnettot eller ett annat värde och se hur det har räknats fram.",
+        "ikon": "calculator"
+      },
+      {
+        "titel": "Krig, allianser och fred",
+        "text": "Rekrytera arméer och flottor, belägra fästningar och förhandla fred. Växer du för fort sluter grannarna upp mot dig.",
+        "ikon": "sword"
+      },
+      {
+        "titel": "Åtta kartlägen",
+        "text": "Politik, terräng, diplomati, ekonomi, religion, kultur, handel och militär, var och en med sin egen bild av läget.",
+        "ikon": "map-trifold"
+      },
+      {
+        "titel": "Källgranskade riken",
+        "text": "Härskare och startläge bygger på redovisade källor. Det som är okänt står som okänt i stället för att fyllas i.",
+        "ikon": "scroll"
+      }
+    ]
+  },
+  "integritet": {
+    "rubrik": "Dina uppgifter",
+    "text": "Saecula har ingen server, inget konto och ingen telemetri. Kampanjerna sparas på din Mac, och knappen för synpunkter öppnar ett mejl som du själv skickar.",
+    "lista": []
+  },
+  "lankar": {
+    "support": "https://github.com/Criterio-inc/saecula-open/issues",
+    "nedladdning": "https://github.com/Criterio-inc/saecula-open/releases/download/v0.4.3/Saecula-0.4.3.dmg",
+    "nedladdningText": "Ladda ned för Mac"
+  },
+  "release": {
+    "repo": "Criterio-inc/saecula-open",
+    "fil": "Saecula"
+  },
+  "krav": [
+    "Mac-appen: macOS 26 (Tahoe) eller senare, på Intel eller Apple-chip",
+    "Köra spelet ur källkoden: Node.js 24 och en webbläsare med WebGL"
+  ],
+  "pris": "Gratis",
+  "kallkod": {
+    "repo": "Criterio-inc/saecula-open",
+    "publik": true,
+    "licens": "MIT",
+    "byggdMed": [
+      "TypeScript",
+      "React",
+      "PixiJS",
+      "Tauri",
+      "Kartdata från Natural Earth"
+    ]
+  },
+  "beskrivning": "Saecula är ett historiskt strategispel för Mac där du leder ett av 235 riken från 1444. Gratis testdemo med öppen källkod under MIT-licens.",
+  "bilder": [
+    {
+      "fil": "01-mac.png",
+      "enhet": "mac",
+      "text": "Kartbordet i januari 1444, med Sveriges panel till vänster och vägledningen för de första stegen till höger"
+    },
+    {
+      "fil": "02-mac.png",
+      "enhet": "mac",
+      "text": "Demot föreslår tre riken att börja med: Sverige, Frankrike och Venedig"
+    },
+    {
+      "fil": "03-mac.png",
+      "enhet": "mac",
+      "text": "Huvudmenyn, med en hamnstad i gryningsljus"
+    }
+  ],
+  "fragor": [
+    {
+      "fraga": "Är spelet färdigt?",
+      "svar": "Nej, Saecula är en spelbar testdemo. Knappen Lämna synpunkter i huvudmenyn öppnar ett mejl till oss, och det du skriver formar nästa version."
+    },
+    {
+      "fraga": "Hur historiskt korrekt är det?",
+      "svar": "Startläget bygger på redovisade källor, och varje rike har ett historiskt underlag som går att fälla ut. Det som är okänt står som okänt. Efter första dagen är det ditt spel som avgör, inte historien."
+    },
+    {
+      "fraga": "Sparas mina kampanjer?",
+      "svar": "Ja, på din Mac. Spelet sparar automatiskt vid varje nytt år, och du kan spara med eget namn eller exportera kampanjen till en fil."
+    }
+  ],
+  "heroAntal": 1,
+  "version": "0.4.3"
+}

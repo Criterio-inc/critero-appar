@@ -2,7 +2,7 @@
 // och serverar dist/ på http://localhost:4330 (PORT kan ändras).
 import http from "node:http";
 import { readFile, stat } from "node:fs/promises";
-import { watch } from "node:fs";
+import { watch, existsSync } from "node:fs";
 import { spawn } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -26,17 +26,19 @@ const byggOm = () => {
   clearTimeout(timer);
   timer = setTimeout(() => { bygger = bygger.then(bygg); }, 120);
 };
-for (const d of ["appar", "bilder", "src", "verktyg"]) watch(path.join(ROT, d), { recursive: true }, byggOm);
+for (const d of ["appar", "saljappar", "saljsidor", "bilder", "src", "verktyg", "utkast"]) if (existsSync(path.join(ROT, d))) watch(path.join(ROT, d), { recursive: true }, byggOm);
 
 http.createServer(async (req, res) => {
   await bygger;
   const url = new URL(req.url, "http://localhost");
-  let fil = path.join(DIST, decodeURIComponent(url.pathname));
+  let fil = path.join(DIST, url.pathname === "/" ? "/startsida/" : decodeURIComponent(url.pathname));
   if (!fil.startsWith(DIST)) { res.writeHead(400); return res.end(); }
   try {
     if ((await stat(fil)).isDirectory()) fil = path.join(fil, "index.html");
+    // Läs filen innan svaret börjar, så att en fil som försvinner mitt i en ombyggnad ger 404 i stället för en krasch.
+    const innehall = await readFile(fil);
     res.writeHead(200, { "content-type": TYPER[path.extname(fil)] || "application/octet-stream", "cache-control": "no-store" });
-    res.end(await readFile(fil));
+    res.end(innehall);
   } catch {
     res.writeHead(404, { "content-type": TYPER[".html"] });
     res.end(await readFile(path.join(DIST, "404.html")).catch(() => "404"));

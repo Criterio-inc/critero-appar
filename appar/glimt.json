@@ -1,0 +1,110 @@
+{
+  "slug": "glimt",
+  "namn": "Glimt",
+  "ordning": 9,
+  "rad": "Skärmbilder från menyraden: dra ut ett område, rita på det och kopiera eller spara.",
+  "kort": "Skärmbilder från menyraden. Tryck ⇧⌘9, dra ut ett område, rita och kopiera.",
+  "plattformar": [
+    "Mac"
+  ],
+  "kategorier": [
+    "mac"
+  ],
+  "status": "ny",
+  "ikon": "ikon.png",
+  "accent": "#A9523A",
+  "ingress": [
+    "Glimt tar skärmbilder från menyraden. Tryck ⇧⌘9, dra ut ett område, rita på det och kopiera eller spara.",
+    "Ingenting laddas upp till webben. Bilden kopierar du, sparar direkt i Hämtade filer, delar med Dela-menyn eller skickar till Gömman med en knapp, och där försvinner den aldrig av sig själv.",
+    "Glimt är en universell app för både Intel-Mac och Apple Silicon med macOS 14 eller senare, och den syns bara i menyraden, inte i Dock."
+  ],
+  "funktioner": {
+    "rubrik": null,
+    "lista": [
+      {
+        "titel": "Ett kortkommando",
+        "text": "Tryck ⇧⌘9 och dra ut ett område. Kortkommandot går att byta i menyn, och Återställ ger tillbaka ⇧⌘9.",
+        "ikon": "keyboard"
+      },
+      {
+        "titel": "Rita direkt på bilden",
+        "text": "Till höger om markeringen finns penna, linje, pil, rektangel, ellips, överstrykning, text, färg och tjocklek, och ångra. Scrollhjulet ändrar tjockleken.",
+        "ikon": "pencil-line"
+      },
+      {
+        "titel": "Rak, vågig eller taggad kant",
+        "text": "Med vågig eller taggad kant blir bilden genomskinlig utanför kanten och får en mjuk skugga, så att den syns även mot vitt.",
+        "ikon": "scissors"
+      },
+      {
+        "titel": "Kopiera, spara eller dela",
+        "text": "Under markeringen: Spara i Gömman, Dela, Kopiera, Spara och Stäng. ⌘C eller Retur kopierar, ⌘S sparar direkt i Hämtade filer och ⇧⌘S ger Spara som.",
+        "ikon": "copy"
+      },
+      {
+        "titel": "Styr med tangentbordet",
+        "text": "⌘A tar hela skärmen, piltangenterna flyttar markeringen, Shift ger raka vinklar, kvadrater och cirklar, och Esc avbryter.",
+        "ikon": "arrows-out-cardinal"
+      },
+      {
+        "titel": "Bor i menyraden",
+        "text": "Menyn har Ta skärmbild, Byt kortkommando, Starta vid inloggning, Visa Hämtade filer, Om Glimt och Avsluta. Start vid inloggning är på från början.",
+        "ikon": "list"
+      }
+    ]
+  },
+  "integritet": {
+    "rubrik": "Dina uppgifter",
+    "text": "Glimt har ingen server och gör inga nätanrop. Skärmbilderna stannar på din Mac tills du själv kopierar, sparar eller delar dem.",
+    "lista": []
+  },
+  "lankar": {
+    "support": "https://github.com/Criterio-inc/glimt-open/issues",
+    "nedladdning": "https://github.com/Criterio-inc/glimt-open/releases/download/v0.3.0/Glimt-0.3.0.dmg",
+    "nedladdningText": "Ladda ned för Mac"
+  },
+  "release": {
+    "repo": "Criterio-inc/glimt-open",
+    "fil": "Glimt"
+  },
+  "krav": [
+    "macOS 14 eller senare, på Intel eller Apple-chip",
+    "Behörighet för skärminspelning, som macOS frågar efter första gången"
+  ],
+  "pris": "Gratis",
+  "kallkod": {
+    "repo": "Criterio-inc/glimt-open",
+    "publik": true,
+    "licens": "MIT",
+    "byggdMed": [
+      "Swift",
+      "AppKit",
+      "XcodeGen"
+    ]
+  },
+  "beskrivning": "Glimt tar skärmbilder från menyraden på Macen. Dra ut ett område, rita på det och kopiera eller spara. Gratis och öppen källkod under MIT-licens.",
+  "bilder": [
+    {
+      "fil": "01-mac.png",
+      "enhet": "mac",
+      "text": "Markeringen med ritverktygen till höger, färgvalet och knapparna för att spara och dela"
+    },
+    {
+      "fil": "02-annat.png",
+      "enhet": "annat",
+      "text": "Ett färdigt utsnitt med taggad kant och mjuk skugga"
+    }
+  ],
+  "fragor": [
+    {
+      "fraga": "Varför ännu ett skärmbildsverktyg?",
+      "svar": "Glimt byggdes som ersättare för Lightshot, som bara finns för Intel-Mac och slutar fungera när Apple tar bort Rosetta."
+    },
+    {
+      "fraga": "Laddar Glimt upp mina bilder någonstans?",
+      "svar": "Nej. Glimt har ingen server och gör inga nätanrop. Bilden stannar på din Mac tills du själv kopierar, sparar eller delar den."
+    }
+  ],
+  "heroAntal": 1,
+  "version": "0.3.0"
+}

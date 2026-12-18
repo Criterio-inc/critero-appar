@@ -17,7 +17,7 @@
   "ingress": [
     "Vilken AI-modell klarar just ditt uppdrag bäst? Modellvågen låter flera modeller göra samma analys av dina egna dokument, sida vid sida. Appen mäter tiden, tokens, minnet och kostnaden, och svaren bedömer du själv, gärna utan att veta vilken modell som skrev vad.",
     "Till sist väger du ihop allt efter det som betyder mest för ditt uppdrag och kan fråga vågen varför den landade som den gjorde. Modellerna kan ligga i molnet eller köras på din egen dator, och ett dokument som du märker som känsligt skickas aldrig till molnet.",
-    "Modellvågen är under uppbyggnad. Koden är öppen under MIT-licens redan nu, men det finns ingen färdig app att hämta än. Gränssnittet är på svenska."
+    "Modellvågen är under uppbyggnad, men Mac-appen går att ladda ned och koden är öppen under MIT-licens. Gränssnittet är på svenska."
   ],
   "funktioner": {
     "rubrik": "Samma uppdrag, flera modeller",
@@ -77,11 +77,17 @@
     ]
   },
   "lankar": {
-    "support": "https://github.com/Criterio-inc/modellvagen/issues"
+    "support": "https://github.com/Criterio-inc/modellvagen/issues",
+    "nedladdning": "https://github.com/Criterio-inc/modellvagen/releases/download/v0.2.0/Modellvagen-0.2.0.dmg",
+    "nedladdningText": "Ladda ned för Mac"
+  },
+  "release": {
+    "repo": "Criterio-inc/modellvagen",
+    "fil": "Modellvagen"
   },
   "krav": "Mac med macOS 14 eller senare. Molnmodeller kräver egna API-nycklar, och modeller på datorn kräver Ollama.",
   "pris": "Gratis",
-  "version": "0.1 under uppbyggnad",
+  "version": "0.2.0",
   "kallkod": {
     "repo": "Criterio-inc/modellvagen",
     "publik": true,
@@ -97,7 +103,7 @@
   "fragor": [
     {
       "fraga": "Finns det en färdig app att ladda ned?",
-      "svar": "Inte än. Version 0.1 är under uppbyggnad. Vill du prova redan nu bygger du appen själv ur repot, och README på GitHub visar hur."
+      "svar": "Ja. Knappen högst upp laddar ned den senaste versionen av Mac-appen. Modellvågen är fortfarande under arbete, så räkna med skavanker. Vill du ändra i den bygger du appen själv ur repot, och README på GitHub visar hur."
     },
     {
       "fraga": "Vilken modell passar på min egen dator?",

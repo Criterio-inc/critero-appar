@@ -16,46 +16,7 @@
   ],
   "status": "appstore",
   "ikon": "ikon.png",
-  "accent": "#2F7D3B",
-  "ingress": [
-    "Plantorna du har över är någon annans fynd. Byt sticklingar med grannen, skänk bort plantor du inte får plats med eller hitta just den perenn du letat efter. En annons tar en minut, och ni kommer överens i chatten.",
-    "Annonsen kan gälla sticklingar, plantor, frön, lökar eller krukor du inte längre har plats för, och du bestämmer själv om det är ett byte, en gåva eller ett köp."
-  ],
-  "funktioner": {
-    "rubrik": "Från fönsterbräda till ny ägare",
-    "lista": [
-      {
-        "ikon": "arrows-left-right",
-        "titel": "Byt",
-        "text": "Din stickling mot grannens. Inga pengar behöver byta ägare."
-      },
-      {
-        "ikon": "gift",
-        "titel": "Skänk",
-        "text": "Plantorna som inte får plats gör någon annan glad."
-      },
-      {
-        "ikon": "basket",
-        "titel": "Köp",
-        "text": "Hitta sorten du letat efter hos någon i din kommun."
-      },
-      {
-        "ikon": "tag",
-        "titel": "Sälj",
-        "text": "Sätt ett pris på det du drivit upp, frön och lökar också."
-      },
-      {
-        "ikon": "plant",
-        "titel": "Fråga växtrådgivaren",
-        "text": "Ska sticklingen stå i vatten eller jord? Varför gulnar bladen? Rådgivaren svarar på frågor om skötsel, förökning och övervintring, direkt i appen."
-      },
-      {
-        "ikon": "chat-circle-text",
-        "titel": "Allt sker i chatten",
-        "text": "Ni kommer överens i en egen chatt. Varken telefonnummer eller mejladress behöver lämnas ut."
-      }
-    ]
-  },
+  "temafarg": "#F2F6EC",
   "bilder": [
     {
       "fil": "01-iphone.webp",
@@ -83,99 +44,11 @@
       "text": "Skapa en ny annons"
     }
   ],
-  "priser": {
-    "rubrik": "Grunden är gratis. Mer om du vill.",
-    "planer": [
-      {
-        "namn": "Gratis",
-        "pris": "0 kr",
-        "text": "Allt du behöver för att byta och skänka.",
-        "lista": [
-          "Obegränsat med annonser",
-          "Fem samtidiga konversationer",
-          "Fem frågor om dagen till rådgivaren",
-          "Tre bilder per annons"
-        ]
-      },
-      {
-        "namn": "Plus",
-        "pris": "29 kr",
-        "per": "i månaden eller 279 kr om året",
-        "text": "För dig som byter ofta.",
-        "lista": [
-          "Obegränsat med konversationer",
-          "30 frågor om dagen till rådgivaren",
-          "Fem bilder per annons",
-          "Högre upp i sökresultaten"
-        ],
-        "markerad": true
-      },
-      {
-        "namn": "Pro",
-        "pris": "79 kr",
-        "per": "i månaden eller 759 kr om året",
-        "text": "För plantskolan i garaget.",
-        "lista": [
-          "Obegränsad växtrådgivare",
-          "Tio bilder per annons",
-          "Detaljerad statistik för annonserna",
-          "Prioriterad support"
-        ]
-      }
-    ],
-    "not": "Vill du synas extra kan du lyfta en annons i sju dagar för 19 kr. Priserna gäller när du betalar på vaxtborsen.se. I appen visar App Store sitt eget pris, som kan skilja sig något. Prenumerationen förnyas automatiskt och kan sägas upp när som helst."
-  },
-  "integritet": {
-    "rubrik": "Ett ställe där folk är snälla mot varandra",
-    "text": "Det ska kännas lika enkelt som att knacka på hos grannen. Därför finns några regler som sköts åt dig.",
-    "lista": [
-      {
-        "ikon": "image",
-        "titel": "Bilderna granskas",
-        "text": "Varje bild kontrolleras automatiskt när den laddas upp."
-      },
-      {
-        "ikon": "flag",
-        "titel": "Anmäl och blockera",
-        "text": "Annonser och meddelanden som inte hör hemma kan anmälas."
-      },
-      {
-        "ikon": "clock-countdown",
-        "titel": "Borta inom ett dygn",
-        "text": "Det som bryter mot reglerna tas bort inom 24 timmar."
-      }
-    ]
-  },
   "lankar": {
     "appStore": "https://apps.apple.com/se/app/v%C3%A4xtb%C3%B6rsen-byt-k%C3%B6p-s%C3%A4lj/id6798597850",
     "hemsida": "https://vaxtborsen.se",
     "integritet": "https://vaxtborsen.se/personuppgiftshantering",
-    "villkor": "https://vaxtborsen.se/anvandarvillkor"
-  },
-  "krav": "iPhone eller iPad med iOS 15 eller senare, eller en webbläsare",
-  "prisrad": "Gratis att börja · Plus från 29 kr i månaden",
-  "pris": "Gratis att börja. Plus 29 kr i månaden, Pro 79 kr i månaden.",
-  "version": "1.1",
-  "fragor": [
-    {
-      "fraga": "Kostar det något att lägga ut en annons?",
-      "svar": "Nej. Annonserna är gratis och obegränsade. Plus och Pro ger fler samtidiga konversationer, fler bilder per annons och mer hjälp av rådgivaren."
-    },
-    {
-      "fraga": "Måste jag lämna ut mitt telefonnummer?",
-      "svar": "Nej. Alla överenskommelser sker i en egen chatt i appen. Varken telefonnummer eller mejladress behöver lämnas ut."
-    },
-    {
-      "fraga": "Hur gör vi med hämtning och betalning?",
-      "svar": "Det bestämmer ni själva i chatten, oavsett om det gäller ett byte, en gåva eller ett köp."
-    },
-    {
-      "fraga": "Kan jag använda Växtbörsen utan iPhone?",
-      "svar": "Ja. Växtbörsen fungerar också i webbläsaren, på datorn eller på en annan telefon."
-    },
-    {
-      "fraga": "Hur säger jag upp Plus eller Pro?",
-      "svar": "I Inställningar på din iPhone, under ditt namn och Prenumerationer. Du behåller nivån perioden ut."
-    }
-  ]
+    "villkor": "https://vaxtborsen.se/anvandarvillkor",
+    "premium": "https://vaxtborsen.se/premium"
+  }
 }

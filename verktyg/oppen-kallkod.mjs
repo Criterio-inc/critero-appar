@@ -7,6 +7,10 @@
 //   README.md          ersätter appens README (för appar som saknar en)
 //   README-tillagg.md  läggs sist i appens README
 //   filer/             kopieras in som de är (t.ex. licenstexter för typsnitt)
+// I APPAR kan en app också ha:
+//   utan        sökvägar som stryks; * matchar inom en mapp och ** över mappar
+//   byt         textersättningar i enskilda filer, { fil, fran (reguljärt uttryck), till }
+//   tredjepart  filer med andras licenstexter, där andras e-postadresser får stå kvar
 //
 //   node verktyg/oppen-kallkod.mjs <slug>              bygger kopian i .oppen-kallkod/<slug> för granskning
 //   node verktyg/oppen-kallkod.mjs <slug> --publicera  skapar repot första gången, annars pushar en ny version,
@@ -30,6 +34,22 @@ const APPAR = {
   snosvangen: { repo: "snosvangen" },
   smalandsby: { repo: "smalandsby" },
   vida: { repo: "vida" },
+  slidestage: { repo: "slidestage" },
+  glimt: { repo: "glimt" },
+  // Bygger på Anders Bjarbys musikquiz under CC BY 4.0: hans licens och namn följer med, ingen MIT.
+  "latlistan-light": { repo: "latlistan-light", licens: "CC-BY-4.0" },
+  saecula: {
+    repo: "saecula",
+    // Arbetsrapporter och fasplaner från bygget, och musiken, som är gjord på Sunos gratisplan och inte får delas under MIT.
+    utan: ["AGENTS.md", "KVARSTAENDE_PLAN.md", "*_VERIFICATION.md", "docs", "public/audio/music-*.m4a"],
+    byt: [
+      { fil: "CREDITS.md", fran: "från den lokala filen `[^`]*`", till: "som en lokal fil" },
+      { fil: "CREDITS.md", fran: "konto [^,]+, ", till: "" },
+      { fil: "CREDITS.md", fran: " Suno-sidor: [^\\n]*?\\)\\.", till: " Styckena följer inte med i den öppna koden." },
+      { fil: "CREDITS.md", fran: "Ingen licens för projektets egen kod har valts i denna fas\\.", till: "Projektets egen kod delas under MIT-licensen i LICENSE." },
+    ],
+    tredjepart: ["public/THIRD_PARTY_NOTICES.txt"],
+  },
 };
 
 const [slug, ...flaggor] = process.argv.slice(2);
@@ -44,7 +64,10 @@ const sh = (cmd, opt = {}) => execSync(cmd, { encoding: "utf8", stdio: ["ignore"
 const git = (dir, ...args) => execFileSync("git", ["-C", dir, ...args], { encoding: "utf8" }).trim();
 
 const arbetsrepo = path.join(os.homedir(), "Projects", app.repo);
-const json = JSON.parse(readFileSync(path.join(ROT, "appar", `${slug}.json`), "utf8"));
+// Appen kan ännu vara ett utkast (utkast/appar/), som flyttas till appar/ först efter Pärs ja.
+const jsonFil = [path.join(ROT, "appar", `${slug}.json`), path.join(ROT, "utkast", "appar", `${slug}.json`)].find(existsSync);
+if (!jsonFil) { console.error(`Hittar ingen json för ${slug} i appar/ eller utkast/appar/.`); process.exit(1); }
+const json = JSON.parse(readFileSync(jsonFil, "utf8"));
 const oppetNamn = `${app.repo}-open`;
 const ut = path.join(ROT, ".oppen-kallkod", slug);
 const tillagg = path.join(ROT, "oppen-kallkod", slug);
@@ -56,10 +79,26 @@ if (ocommitat) console.log(`Obs: ${app.repo} har ändringar som inte är commita
 rmSync(ut, { recursive: true, force: true });
 mkdirSync(ut, { recursive: true });
 sh(`git -C "${arbetsrepo}" archive --format=tar HEAD | tar -x -C "${ut}"`);
-for (const p of app.utan ?? []) rmSync(path.join(ut, p), { recursive: true, force: true });
+const allaFiler = (dir) => readdirSync(dir).flatMap((namn) => {
+  const fil = path.join(dir, namn);
+  if (namn === ".git" || namn === "node_modules") return [];
+  return statSync(fil).isDirectory() ? allaFiler(fil) : [path.relative(ut, fil)];
+});
+for (const p of app.utan ?? []) {
+  if (!p.includes("*")) { rmSync(path.join(ut, p), { recursive: true, force: true }); continue; }
+  const monster = new RegExp("^" + p.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*\*/g, "\u0000").replace(/\*/g, "[^/]*").replace(/\u0000/g, ".*") + "$");
+  for (const rel of allaFiler(ut)) if (monster.test(rel)) rmSync(path.join(ut, rel));
+}
+for (const { fil, fran, till } of app.byt ?? []) {
+  const f = path.join(ut, fil), fore = readFileSync(f, "utf8"), efter = fore.replace(new RegExp(fran, "g"), till);
+  if (efter === fore) { console.error(`Ersättningen ${fran} hittade inget i ${fil}. Kontrollera APPAR.${slug}.byt.`); process.exit(1); }
+  writeFileSync(f, efter);
+}
 
 // 2. Licens och tillägg.
-cpSync(path.join(ROT, "oppen-kallkod", "LICENSE"), path.join(ut, "LICENSE"));
+const LICENS = app.licens ?? "MIT";
+if (LICENS === "MIT") cpSync(path.join(ROT, "oppen-kallkod", "LICENSE"), path.join(ut, "LICENSE"));
+else if (!existsSync(path.join(ut, "LICENSE"))) { console.error(`${app.repo} saknar LICENSE, och licensen ${LICENS} ska behållas.`); process.exit(1); }
 if (existsSync(path.join(tillagg, "README.md"))) cpSync(path.join(tillagg, "README.md"), path.join(ut, "README.md"));
 if (existsSync(path.join(tillagg, "README-tillagg.md"))) {
   const readme = path.join(ut, "README.md");
@@ -70,14 +109,14 @@ if (existsSync(path.join(tillagg, "filer"))) cpSync(path.join(tillagg, "filer"),
 const pkg = path.join(ut, "package.json");
 if (existsSync(pkg)) {
   const p = JSON.parse(readFileSync(pkg, "utf8"));
-  if (p.license !== "MIT") {
-    p.license = "MIT";
+  if (p.license !== LICENS) {
+    p.license = LICENS;
     writeFileSync(pkg, JSON.stringify(p, null, 2) + "\n");
   }
 }
 
 // 3. Kontroll: inga hemligheter, ingen privat e-post, inga nyckelfiler.
-const fel = [];
+const fel = [], obs = [];
 const NYCKEL = /(sk-ant-[\w-]{10,}|sk-or-v1-[a-f0-9]{10,}|sk-proj-[\w-]{10,}|AIza[\w-]{30,}|ghp_[A-Za-z0-9]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY|sk_live_\w{10,}|whsec_\w{10,}|sb_secret_\w{10,})/;
 const FILNAMN = /(^|\/)(\.env(\.(?!example).*)?|.*\.p8|.*\.p12|.*\.mobileprovision|AuthKey.*)$/i;
 function gaIgenom(dir) {
@@ -89,7 +128,8 @@ function gaIgenom(dir) {
     if (FILNAMN.test(rel)) fel.push(`nyckelfil: ${rel}`);
     if (statSync(fil).size > 2_000_000) continue;
     const text = readFileSync(fil, "latin1");
-    if (/@gmail\.com/i.test(text)) fel.push(`gmail-adress i ${rel}`);
+    if (/@gmail\.com/i.test(text) && !(app.tredjepart ?? []).includes(rel)) fel.push(`gmail-adress i ${rel}`);
+    if (text.includes(os.homedir() + "/")) obs.push(rel);
     if (NYCKEL.test(text)) fel.push(`möjlig nyckel i ${rel}`);
   }
 }
@@ -98,6 +138,7 @@ if (fel.length) {
   console.error("Stopp, det här får inte bli publikt:\n  " + fel.join("\n  "));
   process.exit(1);
 }
+if (obs.length) console.log(`Obs: hemmappens sökväg (${os.homedir()}) står i ${obs.length} fil(er): ${obs.slice(0, 8).join(", ")}${obs.length > 8 ? " …" : ""}`);
 const antal = sh(`find "${ut}" -type f | wc -l`);
 const storlek = sh(`du -sh "${ut}" | cut -f1`);
 console.log(`Kopian av ${json.namn} (${app.repo}@${head}) ligger i ${path.relative(ROT, ut)}: ${antal} filer, ${storlek}. Kontrollen hittade inget.`);
@@ -139,8 +180,7 @@ if (synlighet !== "public") {
   console.error(`${ORG}/${oppetNamn} är ${synlighet}, sajten ändras inte.`);
   process.exit(1);
 }
-const jsonFil = path.join(ROT, "appar", `${slug}.json`);
 const data = JSON.parse(readFileSync(jsonFil, "utf8"));
-data.kallkod = { ...data.kallkod, repo: `${ORG}/${oppetNamn}`, publik: true, licens: "MIT" };
+data.kallkod = { ...data.kallkod, repo: `${ORG}/${oppetNamn}`, publik: true, licens: LICENS === "CC-BY-4.0" ? "CC BY 4.0" : LICENS };
 writeFileSync(jsonFil, JSON.stringify(data, null, 2) + "\n");
-console.log(`Klart: https://github.com/${ORG}/${oppetNamn} är publikt, och appar/${slug}.json pekar dit.`);
+console.log(`Klart: https://github.com/${ORG}/${oppetNamn} är publikt, och ${path.relative(ROT, jsonFil)} pekar dit.`);
