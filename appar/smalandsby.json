@@ -98,9 +98,9 @@
   "krav": "iPhone med iOS 16 eller senare, spelas stående",
   "pris": "Gratis",
   "kallkod": {
-    "repo": "Criterio-inc/smalandsby",
-    "publik": false,
-    "licens": null,
+    "repo": "Criterio-inc/smalandsby-open",
+    "publik": true,
+    "licens": "MIT",
     "byggdMed": [
       "TypeScript",
       "Vite",
