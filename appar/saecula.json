@@ -61,7 +61,9 @@
     "lista": []
   },
   "lankar": {
-    "support": "https://github.com/Criterio-inc/saecula-open/issues"
+    "support": "https://github.com/Criterio-inc/saecula-open/issues",
+    "nedladdning": "https://github.com/Criterio-inc/saecula-open/releases/download/v0.4.2/Saecula-0.4.2.dmg",
+    "nedladdningText": "Ladda ned för Mac"
   },
   "release": {
     "repo": "Criterio-inc/saecula-open",
@@ -116,5 +118,6 @@
       "svar": "Ja, på din Mac. Spelet sparar automatiskt vid varje nytt år, och du kan spara med eget namn eller exportera kampanjen till en fil."
     }
   ],
-  "heroAntal": 1
+  "heroAntal": 1,
+  "version": "0.4.2"
 }
