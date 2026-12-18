@@ -1,0 +1,99 @@
+{
+  "slug": "affarskoll",
+  "namn": "Affärskoll",
+  "ordning": 7,
+  "rad": "Koll på uppdrag, timmar och ekonomi för dig som är enmanskonsult i eget aktiebolag.",
+  "kort": "Uppdrag, tidrapporter, körjournal och fakturor för dig som driver eget konsultbolag. Räknar moms och 3:12 åt dig.",
+  "plattformar": [
+    "Webb"
+  ],
+  "kategorier": [
+    "webb"
+  ],
+  "status": "webb",
+  "ikon": "ikon.png",
+  "accent": "#3D6E50",
+  "ingress": [
+    "Affärskoll samlar det en fristående konsult behöver ha koll på: uppdragen, timmarna, fakturorna, momsen och prognosen. Den är byggd för vardagen i ett eget aktiebolag.",
+    "Allt räknas efter svenska regler, med kommunalskatt, arbetsgivaravgifter, 3:12, milersättning och kvartals- eller årsmoms. Du kan också fakturera via en förmedlingspartner som tar provision.",
+    "Koden är öppen under MIT-licens, och det är fritt att forka och driftsätta Affärskoll för eget bruk. Appen ger underlag, inte skatterådgivning, så stäm av med din redovisningsbyrå."
+  ],
+  "funktioner": {
+    "rubrik": "Det en enmanskonsult behöver ha koll på",
+    "lista": [
+      {
+        "titel": "Översikt",
+        "text": "Intäkter, kostnader, nettoresultat, runway och faktureringskö på ett ställe.",
+        "ikon": "layout-dashboard"
+      },
+      {
+        "titel": "Uppdrag och kunder",
+        "text": "Status, arbetspaket, budgetvarningar och lönsamhet per uppdrag, plus ett kundregister med fakturauppgifter och kommunikationslogg.",
+        "ikon": "briefcase"
+      },
+      {
+        "titel": "Tidsrapportering",
+        "text": "Veckovy, snabbloggning och kopiera förra veckan, med export till CSV och PDF. Aktivitetsvyn visar en heatmap över loggade timmar och dina vardagssviter.",
+        "ikon": "clock"
+      },
+      {
+        "titel": "Körjournal",
+        "text": "Logga resorna med kvittofoton och få reseräkningen som PDF.",
+        "ikon": "car"
+      },
+      {
+        "titel": "Fakturor och moms",
+        "text": "Fakturagenerator med PDF, löpnummerserie, betal-QR, tidrapportbilaga och skydd mot dubbelfakturering, och en momslogg med deklarationstillfällena.",
+        "ikon": "receipt"
+      },
+      {
+        "titel": "Timpris, lön och 3:12",
+        "text": "Räkna fram timpris, nettolön och utdelning enligt 3:12, och slå upp vanliga bokföringsscenarier på BAS-kontoplanen.",
+        "ikon": "calculator"
+      }
+    ]
+  },
+  "bilder": [
+    {
+      "fil": "01-webb.webp",
+      "enhet": "webb",
+      "text": "Översikten i ljust läge"
+    },
+    {
+      "fil": "02-webb.webp",
+      "enhet": "webb",
+      "text": "Översikten i mörkt läge"
+    },
+    {
+      "fil": "03-webb.webp",
+      "enhet": "webb",
+      "text": "Aktivitetsvyn med heatmap och sviter"
+    }
+  ],
+  "integritet": {
+    "rubrik": "Din egen databas",
+    "text": "Affärskoll är en webbapp med inloggning via Clerk, och uppdrag, tider, fakturor, resor och kvittofoton sparas i en PostgreSQL-databas hos Neon. Den som driver en egen kopia äger själv sin databas. AI-assistenten är ett tillval: utan API-nyckel är den avstängd och inget skickas till Anthropic.",
+    "lista": []
+  },
+  "krav": [
+    "En webbläsare. Appen är mobilanpassad",
+    "För egen drift: konton hos Clerk (inloggning) och Neon (databas), och gärna Vercel. Alla har fria nivåer som räcker för en person"
+  ],
+  "pris": "Gratis",
+  "kallkod": {
+    "repo": "Criterio-inc/affarskoll",
+    "publik": true,
+    "licens": "MIT",
+    "byggdMed": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "Clerk",
+      "Neon",
+      "Drizzle ORM"
+    ]
+  },
+  "statusEtikett": "Kör din egen",
+  "beskrivning": "Affärskoll håller koll på uppdrag, timmar, fakturor, moms och 3:12 för dig som driver eget konsultbolag. Öppen källkod under MIT som du driftsätter själv.",
+  "heroAntal": 1
+}

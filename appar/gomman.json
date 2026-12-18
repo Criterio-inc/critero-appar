@@ -1,0 +1,180 @@
+{
+  "slug": "gomman",
+  "namn": "Gömman",
+  "ordning": 1,
+  "rad": "Ett ställe för allt du vill spara.",
+  "kort": "Länkar, bilder och tankar på ett ställe. Spara från Dela-menyn och hitta igen med sök.",
+  "plattformar": [
+    "iPhone",
+    "iPad",
+    "Mac"
+  ],
+  "kategorier": [
+    "iphone",
+    "mac"
+  ],
+  "status": "appstore",
+  "ikon": "ikon.png",
+  "accent": "#A9523A",
+  "ingress": [
+    "Receptet du hittade, länken någon skickade, kvittot du fotade, tanken du hann säga högt innan den försvann. Allt hamnar i samma flöde, i den ordning det kom, och du hittar det igen när du behöver det.",
+    "Du sparar med dela-knappen i vilken app som helst, genom att klistra in, ta ett kort eller bara prata. Gömman gör text av det du säger, hämtar rubrik och bild till länkar och låter dig söka i allt."
+  ],
+  "funktioner": {
+    "rubrik": "Spara på ditt sätt, hitta på ett ord",
+    "lista": [
+      {
+        "titel": "Spara som det passar dig",
+        "text": "Dela till Gömman från Safari, Bilder och de flesta andra appar. Du kan också klistra in, ta ett kort med kameran eller trycka på mikrofonen och prata. Det du säger blir text.",
+        "ikon": "share-2"
+      },
+      {
+        "titel": "Sammanfattning på enheten",
+        "text": "På enheter med Apple Intelligence får längre dikteringar en rubrik och en kort sammanfattning, gjord direkt på enheten.",
+        "ikon": "sparkles"
+      },
+      {
+        "titel": "Hitta det igen",
+        "text": "Sök i rubriker, anteckningar, länkar och det du har dikterat. Gömman läser också texten i dina bilder, så ett fotat recept eller en skärmbild går att hitta på ett ord som står i den.",
+        "ikon": "search"
+      },
+      {
+        "titel": "Länkar och bilder",
+        "text": "Länkar blir kort med rubrik och bild, så du ser vad det var du sparade. Tryck på en bild för att se den i helskärm och zooma in.",
+        "ikon": "link"
+      },
+      {
+        "titel": "Snabbfångst på Mac",
+        "text": "Tryck Ctrl-Alt-G i vilken app som helst och spara en tanke, en skärmbild eller det du har i urklippet, utan att lämna det du håller på med. Gömman finns också i menyraden.",
+        "ikon": "command"
+      },
+      {
+        "titel": "Med dig på alla enheter",
+        "text": "På iPad och Mac läggs sakerna ut i flera spalter, sorterade per månad. Allt följer med mellan dina enheter via ditt eget iCloud.",
+        "ikon": "monitor-smartphone"
+      }
+    ]
+  },
+  "bilder": [
+    {
+      "fil": "08-mac.webp",
+      "enhet": "mac",
+      "text": "Flödet på Mac, sorterat per månad"
+    },
+    {
+      "fil": "01-iphone.webp",
+      "enhet": "iphone",
+      "text": "Flödet med det senast sparade överst"
+    },
+    {
+      "fil": "02-iphone.webp",
+      "enhet": "iphone",
+      "text": "Sökningen hittar både anteckningar och länkar"
+    },
+    {
+      "fil": "03-iphone.webp",
+      "enhet": "iphone",
+      "text": "En dikterad anteckning med rubrik och hela utskriften"
+    },
+    {
+      "fil": "04-iphone.webp",
+      "enhet": "iphone",
+      "text": "En sparad bild i helskärm"
+    },
+    {
+      "fil": "05-ipad.webp",
+      "enhet": "ipad",
+      "text": "Flödet i flera spalter på iPad"
+    },
+    {
+      "fil": "06-ipad.webp",
+      "enhet": "ipad",
+      "text": "Sök i allt du sparat"
+    },
+    {
+      "fil": "07-ipad.webp",
+      "enhet": "ipad",
+      "text": "En sparad bild i helskärm på iPad"
+    },
+    {
+      "fil": "09-mac.webp",
+      "enhet": "mac",
+      "text": "Sökfältet överst i fönstret på Mac"
+    },
+    {
+      "fil": "10-mac.webp",
+      "enhet": "mac",
+      "text": "En dikterad anteckning på Mac"
+    },
+    {
+      "fil": "11-mac.webp",
+      "enhet": "mac",
+      "text": "En sparad bild med sin anteckning på Mac"
+    }
+  ],
+  "integritet": {
+    "rubrik": "Dina saker är dina",
+    "text": "Gömman har ingen egen server. Det du sparar ligger på din enhet och i den privata delen av ditt iCloud, och vi som gör appen ser aldrig vad du har sparat. När du sparar en länk hämtar din enhet sidans rubrik och bild direkt från webbplatsen.",
+    "lista": [
+      {
+        "titel": "Ditt eget iCloud",
+        "text": "Synk mellan dina enheter, utan någon server emellan.",
+        "ikon": "cloud"
+      },
+      {
+        "titel": "Inget konto",
+        "text": "Ladda ned och börja spara. Inga lösenord att komma ihåg.",
+        "ikon": "user-x"
+      },
+      {
+        "titel": "Ingen spårning",
+        "text": "Ingen reklam och ingen statistik över hur du använder appen.",
+        "ikon": "eye-off"
+      }
+    ]
+  },
+  "lankar": {
+    "appStore": "https://apps.apple.com/se/app/g%C3%B6mman/id6835180364",
+    "integritet": "https://gomman.critero.se/integritet/",
+    "support": "https://gomman.critero.se/support/",
+    "macAppStore": "https://apps.apple.com/se/app/g%C3%B6mman/id6835180364?platform=mac"
+  },
+  "krav": "iOS 26, iPadOS 26 eller macOS 26. Sammanfattningar kräver en enhet med Apple Intelligence.",
+  "pris": "Gratis",
+  "kallkod": {
+    "repo": "Criterio-inc/gomman",
+    "publik": false,
+    "licens": null,
+    "byggdMed": [
+      "SwiftUI",
+      "SwiftData",
+      "CloudKit",
+      "Speech",
+      "Vision",
+      "Foundation Models"
+    ]
+  },
+  "utvald": true,
+  "utvaldEtikett": "Nytt i App Store",
+  "version": "1.0",
+  "beskrivning": "Gömman sparar länkar, bilder, kvitton och inpratade tankar i ett enda flöde på iPhone, iPad och Mac, och hittar dem igen när du söker. Gratis, utan konto och utan spårning.",
+  "heroAntal": 2,
+  "fragor": [
+    {
+      "fraga": "Hur sparar jag något?",
+      "svar": "Tryck på dela-knappen i Safari, Bilder eller någon annan app och välj Gömman. Inne i appen kan du också klistra in, ta ett kort med kameran eller trycka på mikrofonen och prata."
+    },
+    {
+      "fraga": "Mina saker syns inte på min andra enhet",
+      "svar": "Båda enheterna behöver vara inloggade med samma Apple-konto och ha iCloud påslaget för Gömman. Ibland tar det en liten stund innan nya saker dyker upp, särskilt bilder på ett långsamt nät."
+    },
+    {
+      "fraga": "Hur hittar jag något jag sparat för länge sedan?",
+      "svar": "Skriv i sökfältet. Gömman söker i rubriker, texter, länkar, det du har dikterat och texten i dina bilder."
+    },
+    {
+      "fraga": "Kostar Gömman något?",
+      "svar": "Nej. Gömman är gratis och har varken reklam eller köp i appen."
+    }
+  ]
+}

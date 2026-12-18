@@ -1,0 +1,118 @@
+{
+  "slug": "slidestage",
+  "namn": "SlideStage",
+  "ordning": 5,
+  "rad": "Gör en vanlig PowerPoint till scener som byggs upp, rör sig i vila och väntar på ditt klick.",
+  "kort": "Gör en vanlig PowerPoint till levande scener som du regisserar med vanliga ord.",
+  "plattformar": [
+    "Mac"
+  ],
+  "kategorier": [
+    "mac"
+  ],
+  "status": "mac",
+  "ikon": "ikon.png",
+  "accent": "#A9523A",
+  "ingress": [
+    "Din presentation kan leva. Du säger till Claude Code med vanliga ord hur en scen ska bete sig, och innehållet står kvar precis som du skrev det. Föreläs live, eller gör en mp4 om projektorn krånglar.",
+    "SlideStage är byggt av Pär Levander, grundare av Critero Consulting och inte utvecklare, tillsammans med Claude Code. Pär bestämde vad verktyget skulle göra, provade det på ett riktigt föredrag och sa till när något inte höll. Claude skrev koden och provade den i webbläsaren.",
+    "Koden är öppen under MIT-licens och går att forka och göra till din egen. Gränssnittet är bara på svenska, verktyget är byggt för Mac och har använts av en person, så räkna med skavanker."
+  ],
+  "funktioner": {
+    "rubrik": "Regi med vanliga ord",
+    "lista": [
+      {
+        "titel": "Iscensätter utan att ändra fakta",
+        "text": "Rubriker kommer ord för ord, siffror räknas upp och foton sveps in. En automatik väljer efter vad elementet är och var det står, och du ändrar det du vill.",
+        "ikon": "wand-sparkles"
+      },
+      {
+        "titel": "Regi i chatt",
+        "text": "Skriv ”låt ikonerna komma en och en” så syns ändringen direkt, och den går att ångra.",
+        "ikon": "message-square"
+      },
+      {
+        "titel": "Effekter att bygga vidare på",
+        "text": "Dosprompt på tjock-tv, avgångstavla, filmförtext, världskarta, radar, kalkylark som kraschar, nyhetssändning och gruppchatt, alla ritade i kod med syntetiskt ljud.",
+        "ikon": "layers"
+      },
+      {
+        "titel": "Dokument till plan",
+        "text": "Ur Word, PDF eller text föreslår Claude en berättelse, och koden kontrollerar att källutdrag och siffror finns i dokumentet innan bilderna ritas.",
+        "ikon": "file-text"
+      },
+      {
+        "titel": "Tal och musik",
+        "text": "Röst per presentation och delar av bilden som kommer när rösten säger ordet.",
+        "ikon": "audio-lines"
+      },
+      {
+        "titel": "Film som reserv",
+        "text": "Samma scener blir en mp4 i 1920 × 1080 och 60 bilder per sekund, med kapitel.",
+        "ikon": "film"
+      }
+    ]
+  },
+  "bilder": [
+    {
+      "fil": "01-mac.webp",
+      "enhet": "mac",
+      "text": "Regisidan med scenlista, spelare och chatt med Claude"
+    },
+    {
+      "fil": "02-mac.webp",
+      "enhet": "mac",
+      "text": "Effektgalleriet"
+    },
+    {
+      "fil": "03-annat.webp",
+      "enhet": "annat",
+      "text": "Effekten Terminal, en dosprompt på tjock-tv"
+    },
+    {
+      "fil": "04-annat.webp",
+      "enhet": "annat",
+      "text": "Effekten Avgångstavla"
+    },
+    {
+      "fil": "05-annat.webp",
+      "enhet": "annat",
+      "text": "Effekten Världskarta"
+    }
+  ],
+  "integritet": {
+    "rubrik": "Vart texten tar vägen",
+    "text": "Presentationerna ligger på din dator. När du trycker Skicka i chatten eller skapar en plan går bildernas text, delar av manuset eller dokumentet till Anthropic via din egen Claude Code-inloggning, och tal skickas till ElevenLabs först när du godkänt det. Skicka inte känsliga uppgifter.",
+    "lista": []
+  },
+  "lankar": {
+    "support": "https://github.com/Criterio-inc/slidestage-open/issues"
+  },
+  "krav": "Mac med Node 22 eller senare och Claude Code. Inläst tal kräver ett eget ElevenLabs-konto.",
+  "pris": "Gratis",
+  "kallkod": {
+    "repo": "Criterio-inc/slidestage-open",
+    "publik": true,
+    "licens": "MIT",
+    "byggdMed": [
+      "Remotion",
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tauri",
+      "Claude Code"
+    ]
+  },
+  "beskrivning": "SlideStage gör en vanlig PowerPoint till levande scener som du regisserar med vanliga ord i Claude Code. Öppen källkod under MIT-licens.",
+  "heroAntal": 1,
+  "fragor": [
+    {
+      "fraga": "Kostar SlideStage något?",
+      "svar": "Nej, SlideStage är gratis och MIT-licensierat. Spelaren bygger på Remotion, som har egna villkor: det är gratis för privatpersoner, ideella organisationer och företag med upp till tre anställda, medan större företag behöver köpa en företagslicens av Remotion."
+    },
+    {
+      "fraga": "Finns det en färdig app att ladda ned?",
+      "svar": "Inte än. Du bygger Mac-appen själv ur repot, och README på GitHub visar hur."
+    }
+  ]
+}

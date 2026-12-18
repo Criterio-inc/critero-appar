@@ -1,0 +1,14 @@
+{
+  "name": "critero-appar",
+  "private": true,
+  "type": "module",
+  "description": "appar.critero.se: Pär Levanders fria appar och spel, med öppen källkod.",
+  "scripts": {
+    "bygg": "node verktyg/bygg.mjs",
+    "dev": "node verktyg/dev.mjs"
+  },
+  "devDependencies": {
+    "lucide-static": "^1.55.0",
+    "sharp": "^0.35.5"
+  }
+}

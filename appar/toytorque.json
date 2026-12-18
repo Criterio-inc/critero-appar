@@ -1,0 +1,130 @@
+{
+  "slug": "toytorque",
+  "namn": "ToyTorque",
+  "ordning": 6,
+  "rad": "Radiostyrd racing med leksaksbilar i köket, trädgården, museet, leksaksaffären och på däcket av en kryssare.",
+  "kort": "Radiostyrda leksaksbilar som tävlar i köket, i trädgården och på ett museum.",
+  "plattformar": [
+    "Mac",
+    "Webb"
+  ],
+  "kategorier": [
+    "mac",
+    "spel",
+    "webb"
+  ],
+  "status": "mac",
+  "ikon": "ikon.png",
+  "accent": "#E2402F",
+  "ingress": [
+    "ToyTorque är ett racingspel med radiostyrda leksaksbilar som tävlar i köket, i trädgården, på ett museum, i en leksaksaffär och på däcket på en kryssare. Spelet körs direkt i webbläsaren och finns även som Mac-app.",
+    "Spelet har 21 bilar i fem klasser och tio banor med hopp, broar och genvägar. Du kan köra enkla lopp, mästerskap i fyra cuper, tidskörning mot din egen spökbil och stuntarenan med 20 stjärnor att jaga. Två spelare kan köra på delad skärm, och med banbyggaren gör du egna banor.",
+    "Allt är byggt i kod: bilarna, banorna, musiken och ljudeffekterna. Koden är öppen på GitHub under MIT-licensen."
+  ],
+  "funktioner": {
+    "rubrik": "Leksaksbilar på full gas",
+    "lista": [
+      {
+        "titel": "21 bilar i fem klasser",
+        "text": "Bilarna samlas i bilhyllan, där du ser fart, acceleration, grepp och vikt för var och en.",
+        "ikon": "car"
+      },
+      {
+        "titel": "Tio banor",
+        "text": "Lagret, köket, trädgården, museet, leksaksaffären, kryssaren och fler, med hopp, broar och genvägar.",
+        "ikon": "flag"
+      },
+      {
+        "titel": "Mästerskap, tidskörning och stuntarena",
+        "text": "Mästerskap i fyra cuper, tidskörning mot din egen spökbil och en stuntarena med 20 stjärnor att jaga.",
+        "ikon": "trophy"
+      },
+      {
+        "titel": "Två spelare på delad skärm",
+        "text": "Spelare 2 kör med piltangenterna eller med en andra handkontroll.",
+        "ikon": "users"
+      },
+      {
+        "titel": "Egen banbyggare",
+        "text": "Med banbyggaren gör du egna banor.",
+        "ikon": "hammer"
+      },
+      {
+        "titel": "Tio vapen",
+        "text": "Bland annat fyrverkerier, elchock, olja och bomb. Vapnen går att stänga av.",
+        "ikon": "bomb"
+      }
+    ]
+  },
+  "bilder": [
+    {
+      "fil": "03-webb.webp",
+      "enhet": "webb",
+      "text": "Mitt i loppet i trädgården"
+    },
+    {
+      "fil": "01-webb.webp",
+      "enhet": "webb",
+      "text": "Startmenyn"
+    },
+    {
+      "fil": "02-webb.webp",
+      "enhet": "webb",
+      "text": "Välj bana: köket"
+    },
+    {
+      "fil": "04-webb.webp",
+      "enhet": "webb",
+      "text": "Bilhyllan med alla 21 bilar"
+    },
+    {
+      "fil": "05-webb.webp",
+      "enhet": "webb",
+      "text": "Två spelare på delad skärm"
+    },
+    {
+      "fil": "06-webb.webp",
+      "enhet": "webb",
+      "text": "Resultatet efter loppet"
+    }
+  ],
+  "integritet": {
+    "rubrik": "Inget konto, inget skickas",
+    "text": "Framstegen sparas i din egen webbläsare eller i Mac-appen. Spelet har inga konton och skickar ingenting någonstans.",
+    "lista": []
+  },
+  "lankar": {
+    "appStore": null,
+    "macAppStore": null,
+    "nedladdning": "https://github.com/Criterio-inc/toytorque/releases/download/v1.0.0/ToyTorque-1.0.0.dmg",
+    "webb": "https://www.criteroconsulting.se/spel/toytorque/",
+    "integritet": null,
+    "support": null,
+    "nedladdningText": "Ladda ned för Mac"
+  },
+  "krav": [
+    "Mac: macOS 13.3 eller senare, Intel eller Apple Silicon. Appen är signerad och notariserad av Apple.",
+    "Webb: dator med tangentbord. Handkontroll fungerar också, i menyerna och i loppet."
+  ],
+  "pris": "Gratis",
+  "kallkod": {
+    "repo": "Criterio-inc/toytorque",
+    "publik": true,
+    "licens": "MIT",
+    "byggdMed": [
+      "three.js",
+      "Rapier",
+      "Vite",
+      "Tauri",
+      "Typsnitten Lilita One och Fredoka"
+    ]
+  },
+  "beskrivning": "ToyTorque är ett racingspel med radiostyrda leksaksbilar i köket, trädgården och på museet. Spela i webbläsaren eller ladda ned till Mac. Öppen källkod under MIT.",
+  "heroAntal": 1,
+  "fragor": [
+    {
+      "fraga": "Är Mac-appen samma som webbversionen?",
+      "svar": "Nästan. Mac-appen att ladda ned är version 1.0 från oktober, med nio banor och det äldre gränssnittet. Webbversionen är nyare och har tio banor."
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "slug": "snosvangen",
+  "namn": "Snösvängen",
+  "ordning": 3,
+  "rad": "Ploga en snöig svensk småort från mörkret klockan fem tills orten vaknar.",
+  "kort": "Ploga en snöig småort från klockan fem tills orten har vaknat.",
+  "plattformar": [
+    "iPhone",
+    "iPad",
+    "Webb"
+  ],
+  "kategorier": [
+    "iphone",
+    "spel",
+    "webb"
+  ],
+  "status": "appstore",
+  "ikon": "ikon.png",
+  "accent": "#D27B2E",
+  "ingress": [
+    "Klockan är fem och det har snöat hela natten. I Snöby kommun sover alla utom du. Kör ut plogbilen och gör gatorna fria innan orten vaknar.",
+    "Ploga gatorna och lägg snövallen där den ska ligga. Hamnar den framför grannens uppfart kommer grannen inte iväg till jobbet. Morgonbussen går fem över sex, och barnen vid busskuren vinkar när du kommer förbi. Medan du plogar går solen upp och fönstren tänds hus för hus.",
+    "Ett lugnt plogspel för hela familjen. Det finns i App Store för iPhone och iPad och går också att spela direkt i webbläsaren."
+  ],
+  "funktioner": {
+    "rubrik": "En arbetsvecka i plogbilen",
+    "lista": [
+      {
+        "titel": "En ny ort varje dag",
+        "text": "Måndag i Snöby, tisdag i Sjöviken vid sjön, onsdag i Centrum med torget, torsdag på Sjukhusbacken där akuten måste hållas öppen och fredag på Bruket med lastgården i veckans snöstorm.",
+        "ikon": "calendar-days"
+      },
+      {
+        "titel": "Vallen ska hamna rätt",
+        "text": "Vinkla bladet så att snön hamnar åt rätt håll. Lägger du vallen framför en uppfart kommer grannen inte iväg till jobbet.",
+        "ikon": "shovel"
+      },
+      {
+        "titel": "Betyg, lön och verkstad",
+        "text": "Efter varje morgon får du betyg och lön, och i verkstaden kan du bygga ut plogbilen med starkare motor, hårdmetallskär och sidovinge.",
+        "ikon": "wrench"
+      },
+      {
+        "titel": "Tre kameror",
+        "text": "Kör bakifrån, inifrån hytten eller med fågelvy över hela orten.",
+        "ikon": "video"
+      },
+      {
+        "titel": "För hela familjen",
+        "text": "Ingen reklam, inga köp i appen, ingen inloggning och inga insamlade uppgifter. Spelet fungerar utan internet.",
+        "ikon": "heart"
+      }
+    ]
+  },
+  "bilder": [
+    {
+      "fil": "04-ipad.webp",
+      "enhet": "ipad",
+      "text": "Dagens plan och minikartan på iPad"
+    },
+    {
+      "fil": "01-iphone.webp",
+      "enhet": "liggande",
+      "text": "Plogbilen ute i mörkret före sex"
+    },
+    {
+      "fil": "02-iphone.webp",
+      "enhet": "liggande",
+      "text": "Fågelvyn med gatunamnen"
+    },
+    {
+      "fil": "03-iphone.webp",
+      "enhet": "liggande",
+      "text": "Bussen tutar bakom plogbilen när det ljusnar"
+    },
+    {
+      "fil": "05-ipad.webp",
+      "enhet": "ipad",
+      "text": "Fågelvy över Snöby"
+    },
+    {
+      "fil": "06-ipad.webp",
+      "enhet": "ipad",
+      "text": "Betyget när orten vaknar 07:30"
+    }
+  ],
+  "integritet": {
+    "rubrik": "Inget samlas in",
+    "text": "Snösvängen samlar inga uppgifter om dig eller ditt barn. Spelet har ingen inloggning, ingen reklam, inga köp i appen och ingen spårning, och det skickar ingenting över internet. Det enda som sparas är veckans resultat, och det ligger bara kvar i din egen telefon, surfplatta eller webbläsare.",
+    "lista": []
+  },
+  "lankar": {
+    "appStore": "https://apps.apple.com/se/app/sn%C3%B6sv%C3%A4ngen-ploga-sn%C3%B6by/id6826277865",
+    "macAppStore": null,
+    "nedladdning": null,
+    "webb": "https://www.criteroconsulting.se/spel/snosvangen/",
+    "integritet": "https://www.criteroconsulting.se/spel/snosvangen/om.html#integritet",
+    "support": "https://www.criteroconsulting.se/spel/snosvangen/om.html#support"
+  },
+  "krav": [
+    "iPhone och iPad med iOS 16 eller senare, spelas liggande",
+    "Webben: tangentbord på datorn eller pekkontroller på mobil och surfplatta"
+  ],
+  "pris": "Gratis",
+  "kallkod": {
+    "repo": "Criterio-inc/snosvangen",
+    "publik": false,
+    "licens": null,
+    "byggdMed": [
+      "three.js",
+      "Vite",
+      "Tauri",
+      "Figurer från Kenney och Quaternius (CC0)",
+      "Ikoner från Lucide"
+    ]
+  },
+  "version": "1.1",
+  "beskrivning": "Snösvängen är ett lugnt plogspel för hela familjen. Ploga en snöig småort före gryningen, på iPhone, iPad eller i webbläsaren. Gratis och utan reklam.",
+  "heroAntal": 1
+}

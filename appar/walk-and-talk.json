@@ -1,0 +1,133 @@
+{
+  "slug": "walk-and-talk",
+  "namn": "Walk and Talk",
+  "ordning": 2,
+  "rad": "Medarbetarsamtal på en promenad, och allt stannar på telefonen.",
+  "kort": "Medarbetarsamtal under en promenad. Manus, inspelning och utskrift stannar i telefonen.",
+  "plattformar": [
+    "iPhone"
+  ],
+  "kategorier": [
+    "iphone"
+  ],
+  "status": "appstore",
+  "ikon": "ikon.png",
+  "accent": "#3D6E50",
+  "ingress": [
+    "Walk and Talk är appen för chefer som hellre håller medarbetar- eller lönesamtalet på en promenad än vid ett bord. Frågorna finns i telefonen, samtalet kan spelas in, skrivas ut och sammanfattas, och ingenting lämnar telefonen. Inget konto, ingen molntjänst, ingen synk.",
+    "Medarbetaren ska kunna säga nej till inspelning utan att samtalet ställs in. Det är därför tyst läge finns: medarbetaren svarar högt och du registrerar svaret i appen.",
+    "Walk and Talk är utvecklad av Critero Consulting AB, som hjälper kommuner, regioner och företag med informationssäkerhet, dataskydd och AI som stannar hos verksamheten."
+  ],
+  "funktioner": {
+    "rubrik": "Hela samtalet i fickan",
+    "lista": [
+      {
+        "titel": "Manuset i telefonen",
+        "text": "Klistra in text eller öppna Word, PDF eller textfil. Rubriker blir avsnitt. Under promenaden visas frågan stort, och varje byte tidsstämplas så att utskriften kan klippas per fråga.",
+        "ikon": "file-text"
+      },
+      {
+        "titel": "Inspelat eller tyst läge",
+        "text": "I inspelat läge spelar telefonen in med sin egen mikrofon. I tyst läge registrerar du svaret med Ja, Nej, Kanske, Delvis eller på en skala 1 till 5. Öppna frågor skrivs om till slutna av telefonens språkmodell.",
+        "ikon": "mic"
+      },
+      {
+        "titel": "Headset och röststyrning",
+        "text": "Headsetets knappar bläddrar mellan frågorna och läser upp frågan i örat. Röststyrningen förstår ”nästa fråga”.",
+        "ikon": "headphones"
+      },
+      {
+        "titel": "Utskrift på svenska",
+        "text": "Utskrift med KB-Whisper, Kungliga bibliotekets talmodell, helt på telefonen. Utskriften delas upp på chef och medarbetare, så att du ser vem som sa vad.",
+        "ikon": "captions"
+      },
+      {
+        "titel": "Sammanfattning och PDF",
+        "text": "Sammanfattning fråga för fråga och en helhetsbild, gjord av Apples språkmodell på telefonen och avidentifierad. Dela som PDF eller text. Ljud följer aldrig med.",
+        "ikon": "file-check"
+      },
+      {
+        "titel": "Medarbetarens telefon, om ni vill",
+        "text": "Har medarbetaren också appen kopplas telefonerna ihop med en fyrsiffrig kod, direkt via Bluetooth eller wifi utan internet. Då ser hen frågan på sin egen skärm och får din sammanställning efteråt.",
+        "ikon": "bluetooth"
+      }
+    ]
+  },
+  "bilder": [
+    {
+      "fil": "02-iphone.webp",
+      "enhet": "iphone",
+      "text": "Startsidan med manus och tidigare samtal"
+    },
+    {
+      "fil": "03-iphone.webp",
+      "enhet": "iphone",
+      "text": "Promenaden i tyst läge med svar på en skala 1 till 5"
+    },
+    {
+      "fil": "01-iphone.webp",
+      "enhet": "iphone",
+      "text": "Introduktionen: samtal på en promenad"
+    },
+    {
+      "fil": "04-iphone.webp",
+      "enhet": "iphone",
+      "text": "Ett samtal i efterhand med utskrift fråga för fråga"
+    },
+    {
+      "fil": "05-iphone.webp",
+      "enhet": "iphone",
+      "text": "Inställningar för Face ID, radering och talmodell"
+    },
+    {
+      "fil": "06-iphone.webp",
+      "enhet": "iphone",
+      "text": "Medarbetaren kopplar sin telefon med en fyrsiffrig kod"
+    },
+    {
+      "fil": "07-iphone.webp",
+      "enhet": "iphone",
+      "text": "Om Walk and Talk och Critero Consulting AB"
+    }
+  ],
+  "integritet": {
+    "rubrik": "Samtalet stannar mellan er",
+    "text": "Ett medarbetarsamtal är känsligt, så Walk and Talk samlar inte in någon data och har inget konto, ingen molntjänst och ingen spårning. Det enda appen hämtar från internet är talmodellerna, en gång.",
+    "lista": [
+      {
+        "titel": "Krypterat och bakom Face ID",
+        "text": "Manus, svar, ljud och utskrifter ligger krypterade på telefonen och följer inte med i iCloud-säkerhetskopian.",
+        "ikon": "lock"
+      },
+      {
+        "titel": "Rensar sig själv",
+        "text": "Ljudet raderas efter sju dagar och hela samtalet efter nittio, om du inte väljer annat.",
+        "ikon": "timer"
+      },
+      {
+        "titel": "Utskrift på telefonen",
+        "text": "Talet blir text med Kungliga bibliotekets talmodell, utan att ljudet lämnar telefonen.",
+        "ikon": "smartphone"
+      }
+    ]
+  },
+  "lankar": {
+    "appStore": "https://apps.apple.com/se/app/id6809015192",
+    "macAppStore": null,
+    "nedladdning": null,
+    "webb": null,
+    "integritet": "https://dokument.criteroconsulting.se/annat/walk-and-talk-integritet",
+    "support": "https://www.criteroconsulting.se"
+  },
+  "krav": "iOS 26 eller senare. Omskrivning av frågor och sammanfattning kräver Apple Intelligence, alltså iPhone 15 Pro eller nyare.",
+  "pris": "Gratis",
+  "kallkod": {
+    "repo": "Criterio-inc/walk-and-talk",
+    "publik": false,
+    "licens": null,
+    "byggdMed": []
+  },
+  "version": "1.0",
+  "beskrivning": "Walk and Talk hjälper chefer att hålla medarbetar- och lönesamtal på en promenad. Manus, inspelning, utskrift och sammanfattning stannar i telefonen.",
+  "heroAntal": 2
+}

@@ -1,0 +1,9 @@
+/docs/
+/dist/
+/.dist-*
+node_modules/
+.env*
+.DS_Store
+.vercel
+.bildcache/
+/utkast/

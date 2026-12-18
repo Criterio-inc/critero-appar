@@ -1,0 +1,114 @@
+{
+  "slug": "smalandsby",
+  "namn": "Smålandsby",
+  "ordning": 4,
+  "rad": "En mysdeckare med logikpussel där allt går att lista ut och ingenting behöver gissas.",
+  "kort": "En mysdeckare med logikpussel i en småländsk by.",
+  "plattformar": [
+    "iPhone"
+  ],
+  "kategorier": [
+    "iphone",
+    "spel"
+  ],
+  "status": "appstore",
+  "ikon": "ikon.png",
+  "accent": "#B85A45",
+  "ingress": [
+    "Du flyttade till Smålandsby för lugnets skull. Men någon kilar fast kvarnhjulet om nätterna, morgonbaket försvinner från bageriet och kyrkklockan slår vid midnatt fast ingen ska ha varit i tornet.",
+    "Varje fall är ett logikpussel. Du läser vad byborna säger, kryssar och bockar i dina anteckningar och drar slutsatser tills bara en förklaring återstår. Sedan pekar du ut vem som gjorde det, var och med vad.",
+    "Det känns som ett sudoku med en berättelse. Varje fall går att lösa utan att gissa, och kör du fast förklarar Tips nästa steg i ord, så att du lär dig tänka som en detektiv."
+  ],
+  "funktioner": {
+    "rubrik": "Ett sudoku med en berättelse",
+    "lista": [
+      {
+        "titel": "20 fall som blir svårare",
+        "text": "Fallen blir svårare efter hand, och i några av dem spelar även klockslaget roll.",
+        "ikon": "puzzle"
+      },
+      {
+        "titel": "Vittnen som ljuger",
+        "text": "I svårare fall ljuger någon, och då gäller det att hitta vem.",
+        "ikon": "message-circle-warning"
+      },
+      {
+        "titel": "Anslagstavlan",
+        "text": "För varje löst fall kommer en ny lapp upp på tavlan, och byns stora gåta växer fram lapp för lapp.",
+        "ikon": "pin"
+      },
+      {
+        "titel": "Tips som förklarar",
+        "text": "Tips förklarar nästa slutsats i ord, och Fyll i åt mig visar lösningen steg för steg.",
+        "ikon": "lightbulb"
+      },
+      {
+        "titel": "Julkalendern Spår i snön",
+        "text": "Natten efter julmarknaden ligger byns tomte orörlig i snön vid kvarndammen. Från 1 december öppnas en lucka om dagen: 24 nya fall med vintermålningar, och svaret på julafton.",
+        "ikon": "gift"
+      },
+      {
+        "titel": "Målade bilder",
+        "text": "Varje fall har en målad scen från byn, och byborna har egna porträtt.",
+        "ikon": "palette"
+      }
+    ]
+  },
+  "bilder": [
+    {
+      "fil": "02-iphone.webp",
+      "enhet": "iphone",
+      "text": "Fall 1: Kvarnhjulet står still"
+    },
+    {
+      "fil": "04-iphone.webp",
+      "enhet": "iphone",
+      "text": "Någon ljuger"
+    },
+    {
+      "fil": "01-iphone.webp",
+      "enhet": "iphone",
+      "text": "Startskärmen och reglerna"
+    },
+    {
+      "fil": "03-iphone.webp",
+      "enhet": "iphone",
+      "text": "Tips förklarar nästa steg"
+    },
+    {
+      "fil": "05-iphone.webp",
+      "enhet": "iphone",
+      "text": "Upplösningen"
+    },
+    {
+      "fil": "06-iphone.webp",
+      "enhet": "iphone",
+      "text": "Anslagstavlan"
+    }
+  ],
+  "integritet": {
+    "rubrik": "Dina anteckningar stannar hos dig",
+    "text": "Smålandsby samlar inte in några uppgifter om dig. Dina anteckningar och vilka fall du har löst sparas bara på din egen enhet, och ingenting skickas till någon. Spelet har inga konton, ingen reklam, ingen statistik och ingen spårning.",
+    "lista": []
+  },
+  "lankar": {
+    "appStore": "https://apps.apple.com/se/app/sm%C3%A5landsby/id6827885084",
+    "integritet": "https://www.criteroconsulting.se/spel/smalandsby/integritet.html"
+  },
+  "krav": "iPhone med iOS 16 eller senare, spelas stående",
+  "pris": "Gratis",
+  "kallkod": {
+    "repo": "Criterio-inc/smalandsby",
+    "publik": false,
+    "licens": null,
+    "byggdMed": [
+      "TypeScript",
+      "Vite",
+      "Tauri",
+      "Typsnitten Fraunces och Nunito"
+    ]
+  },
+  "version": "1.1",
+  "beskrivning": "Smålandsby är en mysdeckare för iPhone med 20 logikpussel där allt går att lista ut. Gratis, utan reklam och utan köp i appen.",
+  "heroAntal": 2
+}

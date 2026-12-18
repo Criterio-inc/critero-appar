@@ -1,0 +1,97 @@
+{
+  "slug": "vida",
+  "namn": "Vida",
+  "ordning": 8,
+  "rad": "Ett lugnt och utmanande flygspel i en oändlig värld av raviner, dyner, skogar, berg och hav.",
+  "kort": "Ett flygspel över raviner och berg. Ingen väg, bara luft.",
+  "plattformar": [
+    "Webb"
+  ],
+  "kategorier": [
+    "spel",
+    "webb"
+  ],
+  "status": "webb",
+  "ikon": "ikon.png",
+  "accent": "#E9A96E",
+  "ingress": [
+    "Ett lugnt men utmanande flygspel i en värld som aldrig tar slut. Du flyger ett litet plan över raviner, dyner, skogar, snöberg, städer och hav, i vind, termik och fallvindar.",
+    "Leta valv att flyga igenom, följ spökplanen, landa vid vimplarna och ta bilder i fotoläget.",
+    "Det finns inga uppdrag. Världen är lugn att vara i men svår att bemästra."
+  ],
+  "funktioner": {
+    "rubrik": "Bara luft och landskap",
+    "lista": [
+      {
+        "titel": "En värld utan slut",
+        "text": "Röda raviner med en turkos flod, öken, dynhav, stäpp, barrskog med sjöar, snöberg, städer och hamnar som byggs medan du flyger.",
+        "ikon": "infinity"
+      },
+      {
+        "titel": "Vind och termik",
+        "text": "Vind, termik, turbulens i ravinerna och fallvindar gör flygningen levande.",
+        "ikon": "wind"
+      },
+      {
+        "titel": "Upptäck världen",
+        "text": "Valv att flyga igenom, rutter med spökplan, landningsplatser med vimplar och en karta över det du har sett.",
+        "ikon": "compass"
+      },
+      {
+        "titel": "Ringbanor och konster",
+        "text": "Glödande ringbanor på tid och poäng för konster som roll, loop, ryggflygning och lågflyg.",
+        "ikon": "rotate-ccw"
+      },
+      {
+        "titel": "Fotoläge",
+        "text": "Spelet står still medan kameran kretsar fritt runt planet. Välj bland fyra filter och spara bilden.",
+        "ikon": "camera"
+      },
+      {
+        "titel": "Dygn, väder och musik",
+        "text": "Ett dygn tar 24 minuter, vädret skiftar med moln och molnhav, och musiken skapas medan du flyger.",
+        "ikon": "sun-moon"
+      }
+    ]
+  },
+  "bilder": [
+    {
+      "fil": "01-webb.webp",
+      "enhet": "webb",
+      "text": "Lågt genom ravinen"
+    },
+    {
+      "fil": "02-webb.webp",
+      "enhet": "webb",
+      "text": "Floden slingrar sig mellan klipporna"
+    }
+  ],
+  "integritet": {
+    "rubrik": "Inget konto, inget skickas",
+    "text": "Det du upptäcker, som valv, vimplar, orter och spåret du har flugit, sparas bara i din egen webbläsare. Spelet har inga konton och skickar ingenting någonstans.",
+    "lista": []
+  },
+  "lankar": {
+    "appStore": null,
+    "macAppStore": null,
+    "nedladdning": null,
+    "webb": "https://www.criteroconsulting.se/spel/vida/",
+    "integritet": null,
+    "support": null
+  },
+  "krav": "En dator med tangentbord",
+  "pris": "Gratis",
+  "kallkod": {
+    "repo": "Criterio-inc/vida",
+    "publik": false,
+    "licens": null,
+    "byggdMed": [
+      "three.js",
+      "simplex-noise",
+      "Vite"
+    ]
+  },
+  "statusEtikett": "I webbläsaren",
+  "beskrivning": "Vida är ett lugnt och utmanande flygspel i en värld som aldrig tar slut, med raviner, dyner, skogar, berg och hav. Spela gratis i webbläsaren.",
+  "heroAntal": 1
+}
