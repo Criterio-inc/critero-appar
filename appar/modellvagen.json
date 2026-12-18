@@ -17,7 +17,7 @@
   "ingress": [
     "Vilken AI-modell klarar just ditt uppdrag bäst? Modellvågen låter flera modeller göra samma analys av dina egna dokument, sida vid sida. Appen mäter tiden, tokens, minnet och kostnaden, och svaren bedömer du själv, gärna utan att veta vilken modell som skrev vad.",
     "Till sist väger du ihop allt efter det som betyder mest för ditt uppdrag och kan fråga vågen varför den landade som den gjorde. Modellerna kan ligga i molnet eller köras på din egen dator, och ett dokument som du märker som känsligt skickas aldrig till molnet.",
-    "Modellvågen är under uppbyggnad. Koden är öppen under MIT-licens redan nu, men det finns ingen färdig app att hämta än. Gränssnittet är på svenska."
+    "Modellvågen är under uppbyggnad, men Mac-appen går att ladda ned och koden är öppen under MIT-licens. Gränssnittet är på svenska."
   ],
   "funktioner": {
     "rubrik": "Samma uppdrag, flera modeller",
