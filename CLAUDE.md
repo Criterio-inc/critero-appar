@@ -6,7 +6,7 @@ Statisk sajt som presenterar Pär Levanders fria appar och spel. Byggs med `node
 
 - **En källa per app.** All text och alla länkar för en app ligger i `appar/<slug>.json`. Skriv aldrig appspecifik text i bygg.mjs eller mallarna.
 - **Hitta inte på.** Texter, funktioner, krav och integritetsuppgifter hämtas ur appens eget repo (App Store-texter, README, integritetspolicy). Saknas något: lämna fältet tomt hellre än att gissa. Inga påhittade omdömen eller användarsiffror.
-- **Källkod.** `kallkod.publik: true` bara när repot är publikt på GitHub (`gh api repos/Criterio-inc/<repo> --jq .visibility`). Innan dess visar sidan "Källkoden kommer". Gör aldrig ett repo publikt utan Pärs ja.
+- **Källkod.** `kallkod.publik: true` bara när repot är publikt på GitHub (`gh api repos/Criterio-inc/<repo> --jq .visibility`). Innan dess visar sidan "Källkoden kommer". Gör aldrig ett repo publikt utan Pärs ja. Appar med privat arbetsrepo får en öppen kopia, `Criterio-inc/<repo>-open`, med bara senaste commit och Critero Consulting AB som författare: `node verktyg/oppen-kallkod.mjs <slug>` bygger kopian för granskning och `--publicera` skapar eller uppdaterar repot. Licens och README-tillägg ligger i `oppen-kallkod/`.
 - **Utkast.** Appar som inte är godkända för publik visning ligger i `utkast/` (gitignorerad) och byggs bara med `UTKAST=1` (dev-servern). Flytta en app till `appar/` och `bilder/` först när Pär har sagt ja.
 - **Interna anteckningar** om apparna ligger i `docs/underlag/` (gitignorerad) och får aldrig kopieras in i `appar/*.json`.
 - **Betalapparna hör inte hit.** Everfolio, Växtbörsen, Sparkboard och Romanförfattaren har egna säljsidor på `[app].critero.se` och ska inte finnas i översikten.

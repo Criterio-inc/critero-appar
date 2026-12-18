@@ -142,9 +142,9 @@
   "krav": "iOS 26, iPadOS 26 eller macOS 26. Sammanfattningar kräver en enhet med Apple Intelligence.",
   "pris": "Gratis",
   "kallkod": {
-    "repo": "Criterio-inc/gomman",
-    "publik": false,
-    "licens": null,
+    "repo": "Criterio-inc/gomman-open",
+    "publik": true,
+    "licens": "MIT",
     "byggdMed": [
       "SwiftUI",
       "SwiftData",

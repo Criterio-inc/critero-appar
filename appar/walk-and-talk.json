@@ -122,10 +122,17 @@
   "krav": "iOS 26 eller senare. Omskrivning av frågor och sammanfattning kräver Apple Intelligence, alltså iPhone 15 Pro eller nyare.",
   "pris": "Gratis",
   "kallkod": {
-    "repo": "Criterio-inc/walk-and-talk",
-    "publik": false,
-    "licens": null,
-    "byggdMed": []
+    "repo": "Criterio-inc/walk-and-talk-open",
+    "publik": true,
+    "licens": "MIT",
+    "byggdMed": [
+      "SwiftUI",
+      "WhisperKit (MIT)",
+      "Speech",
+      "Foundation Models",
+      "PDFKit",
+      "Typsnitten Space Grotesk och JetBrains Mono"
+    ]
   },
   "version": "1.0",
   "beskrivning": "Walk and Talk hjälper chefer att hålla medarbetar- och lönesamtal på en promenad. Manus, inspelning, utskrift och sammanfattning stannar i telefonen.",

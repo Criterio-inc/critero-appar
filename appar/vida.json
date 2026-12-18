@@ -82,9 +82,9 @@
   "krav": "En dator med tangentbord",
   "pris": "Gratis",
   "kallkod": {
-    "repo": "Criterio-inc/vida",
-    "publik": false,
-    "licens": null,
+    "repo": "Criterio-inc/vida-open",
+    "publik": true,
+    "licens": "MIT",
     "byggdMed": [
       "three.js",
       "simplex-noise",

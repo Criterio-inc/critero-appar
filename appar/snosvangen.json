@@ -103,9 +103,9 @@
   ],
   "pris": "Gratis",
   "kallkod": {
-    "repo": "Criterio-inc/snosvangen",
-    "publik": false,
-    "licens": null,
+    "repo": "Criterio-inc/snosvangen-open",
+    "publik": true,
+    "licens": "MIT",
     "byggdMed": [
       "three.js",
       "Vite",
