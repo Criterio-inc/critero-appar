@@ -6,9 +6,49 @@
   "cleanUrls": false,
   "trailingSlash": true,
   "rewrites": [
-    { "source": "/", "has": [{ "type": "host", "value": "everfolio.critero.se" }], "destination": "/everfolio/" },
-    { "source": "/", "has": [{ "type": "host", "value": "vaxtborsen.critero.se" }], "destination": "/vaxtborsen/" },
-    { "source": "/", "has": [{ "type": "host", "value": "sparkboard.critero.se" }], "destination": "/sparkboard/" },
-    { "source": "/", "has": [{ "type": "host", "value": "romanforfattaren.critero.se" }], "destination": "/romanforfattaren/" }
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "everfolio.critero.se"
+        }
+      ],
+      "destination": "/everfolio/"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "vaxtborsen.critero.se"
+        }
+      ],
+      "destination": "/vaxtborsen/"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "sparkboard.critero.se"
+        }
+      ],
+      "destination": "/sparkboard/"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "romanforfattaren.critero.se"
+        }
+      ],
+      "destination": "/romanforfattaren/"
+    },
+    {
+      "source": "/",
+      "destination": "/startsida/"
+    }
   ]
 }

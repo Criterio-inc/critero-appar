@@ -618,7 +618,9 @@ async function bygg() {
     await writeFile(fil, html.replaceAll("__CSS__", cssv));
   };
 
-  await skriv("index.html", await startsida(appar, ikoner, bilder));
+  // Startsidan ligger inte i roten: Vercel serverar en fil före en omskrivning, och då skulle
+  // betalapparnas adresser (<app>.critero.se/) få startsidan. vercel.json skickar / hit.
+  await skriv("startsida/index.html", await startsida(appar, ikoner, bilder));
   for (const app of appar) await skriv(`${app.slug}/index.html`, await appsida(app, appar, ikoner, bilder));
   for (const app of salj) await skriv(`${app.slug}/index.html`, await appsida(app, appar, ikoner, bilder));
   await skriv("404.html", await sida404());

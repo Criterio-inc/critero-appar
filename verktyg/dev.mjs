@@ -26,12 +26,12 @@ const byggOm = () => {
   clearTimeout(timer);
   timer = setTimeout(() => { bygger = bygger.then(bygg); }, 120);
 };
-for (const d of ["appar", "bilder", "src", "verktyg"]) watch(path.join(ROT, d), { recursive: true }, byggOm);
+for (const d of ["appar", "saljappar", "bilder", "src", "verktyg"]) watch(path.join(ROT, d), { recursive: true }, byggOm);
 
 http.createServer(async (req, res) => {
   await bygger;
   const url = new URL(req.url, "http://localhost");
-  let fil = path.join(DIST, decodeURIComponent(url.pathname));
+  let fil = path.join(DIST, url.pathname === "/" ? "/startsida/" : decodeURIComponent(url.pathname));
   if (!fil.startsWith(DIST)) { res.writeHead(400); return res.end(); }
   try {
     if ((await stat(fil)).isDirectory()) fil = path.join(fil, "index.html");
