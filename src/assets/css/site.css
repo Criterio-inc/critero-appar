@@ -39,6 +39,8 @@
   --gron-ljus: #8FC4A0;
   --orange: #F49140;
   --gul: #F5D9A8;
+  --bubbla-ink: #1A1A12;
+  --skugga-mork: rgba(0, 0, 0, .45);
   --accent: #2E5A45;
   --accent-ink: #FFFFFF;
 }
@@ -193,6 +195,25 @@ ul[role="list"], ol[role="list"] { list-style: none; margin: 0; padding: 0; }
 .bygg__topp > div { display: flex; flex-direction: column; gap: 16px; max-width: 640px; }
 .bygg h2 { font-size: clamp(34px, 4.4vw, 52px); color: #FAF6ED; }
 .bygg p { color: #C9C3AE; }
+.bygg__topp > .bygg__text { flex: 1 1 420px; }
+.bygg__topp > .bygg__hoger { flex: 0 1 auto; max-width: none; align-items: flex-end; gap: 24px; }
+
+/* Pär och spöket i Bygg vidare: spöket pekar på pratbubblan. */
+.par { margin: 0; display: flex; align-items: center; gap: 18px; }
+.par__bild { flex: none; width: 150px; height: 150px; transform: rotate(-4deg); filter: drop-shadow(0 12px 22px var(--skugga-mork)); transition: transform .3s ease; }
+.par:hover .par__bild { transform: rotate(3deg) scale(1.04); }
+.par__bubbla { position: relative; max-width: 220px; padding: 14px 18px; background: var(--gul); color: var(--bubbla-ink); border-radius: 18px; font-size: 16px; line-height: 1.4; font-weight: 500; }
+.par__bubbla::before { content: ""; position: absolute; left: -7px; top: calc(50% - 8px); width: 16px; height: 16px; background: inherit; border-radius: 3px; transform: rotate(45deg); }
+.par__namn { display: block; margin-top: 6px; font: 12px/1.4 var(--mono); letter-spacing: .04em; opacity: .7; }
+@media (max-width: 700px) {
+  .bygg__topp > .bygg__hoger { align-items: flex-start; }
+}
+@media (max-width: 600px) {
+  .par { gap: 14px; }
+  .par__bild { width: 112px; height: 112px; }
+  .par__bubbla { flex: 1; min-width: 0; font-size: 15px; padding: 12px 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .par__bild { transition: none; } .par:hover .par__bild { transform: rotate(-4deg); } }
 .steg { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
 .steg li { padding: 28px; background: var(--mork-yta); border-radius: 20px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .steg__nr { font-size: 56px; line-height: 1; font-weight: 700; color: var(--gron-ljus); }

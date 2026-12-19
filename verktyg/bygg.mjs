@@ -337,12 +337,18 @@ ${utvaldHtml}
   <section class="bygg" id="bygg-vidare" aria-labelledby="bygg-rubrik">
     <div class="bygg__inre">
       <div class="bygg__topp">
-        <div>
+        <div class="bygg__text">
           <p class="ogon ogon--ljus">Bygg vidare</p>
           <h2 id="bygg-rubrik">Ta en app och gör den till din</h2>
           <p>Varje app får ett publikt repo med licens, byggsteg och en CLAUDE.md som berättar för Claude Code hur projektet hänger ihop. Du behöver inte vara utvecklare för att börja. Några repon är redan ute, och resten följer när de är genomsökta och städade.</p>
         </div>
-        ${await extern("https://github.com/Criterio-inc", `<span>Alla repon på GitHub</span>${await ikon("arrow-up-right")}`, "knapp knapp--kontur")}
+        <div class="bygg__hoger">
+          <figure class="par">
+            <img class="par__bild" src="/assets/par-levander-320.webp" srcset="/assets/par-levander-320.webp 320w, /assets/par-levander-480.webp 480w" sizes="(max-width: 600px) 112px, 150px" width="150" height="150" alt="Tecknad bild av Pär Levander med Criteros lilla spöke på axeln" loading="lazy">
+            <figcaption class="par__bubbla">Det är inte jag heller. Allt här har jag byggt tillsammans med Claude.<span class="par__namn">Pär Levander</span></figcaption>
+          </figure>
+          ${await extern("https://github.com/Criterio-inc", `<span>Alla repon på GitHub</span>${await ikon("arrow-up-right")}`, "knapp knapp--kontur")}
+        </div>
       </div>
       <ol class="steg" role="list">
         <li><span class="steg__nr">1</span><h3>Hämta koden</h3><pre><code><span class="prompt">$</span> git clone https://github.com/Criterio-inc/toytorque</code></pre></li>
