@@ -2,7 +2,7 @@
 
 Ett flygspel över raviner och berg, i en värld som aldrig tar slut. Spela i webbläsaren på [criteroconsulting.se/spel/vida](https://www.criteroconsulting.se/spel/vida/) och läs mer på [appar.critero.se/vida](https://appar.critero.se/vida/).
 
-Du flyger ett litet plan över raviner, dyner, skogar, snöberg, städer och hav, i vind, termik och fallvindar. Det finns inga uppdrag. Spelet styrs med tangentbordet.
+Du flyger ett litet plan över raviner, dyner, skogar, snöberg, städer och hav, i vind, termik och fallvindar.
 
 ## Kom igång
 
