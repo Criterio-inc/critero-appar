@@ -1,8 +1,8 @@
-# Vida
+# Vidvinge
 
-Ett flygspel över raviner och berg, i en värld som aldrig tar slut. Spela i webbläsaren på [criteroconsulting.se/spel/vida](https://www.criteroconsulting.se/spel/vida/) och läs mer på [appar.critero.se/vida](https://appar.critero.se/vida/).
+Ett flygspel över raviner och berg, i en värld som aldrig tar slut. Spela i webbläsaren på [criteroconsulting.se/spel/vidvinge](https://www.criteroconsulting.se/spel/vidvinge/) och läs mer på [appar.critero.se/vidvinge](https://appar.critero.se/vidvinge/).
 
-Du flyger ett litet plan över raviner, dyner, skogar, snöberg, städer och hav, i vind, termik och fallvindar.
+Du flyger ett litet plan över raviner, dyner, skogar, snöberg, städer och hav, i vind, termik och fallvindar. Spelet hette Vida till och med version 1.2.
 
 ## Kom igång
 

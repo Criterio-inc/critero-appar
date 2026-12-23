@@ -33,7 +33,7 @@ const APPAR = {
   "walk-and-talk": { repo: "walk-and-talk", utan: ["DerivedData-arkiv"] },
   snosvangen: { repo: "snosvangen" },
   smalandsby: { repo: "smalandsby" },
-  vida: { repo: "vida" },
+  vidvinge: { repo: "vida" }, // hette Vida till 2026-12-23, repona behåller namnet
   slidestage: { repo: "slidestage" },
   glimt: { repo: "glimt" },
   // Bygger på Anders Bjarbys musikquiz under CC BY 4.0: hans licens och namn följer med, ingen MIT.

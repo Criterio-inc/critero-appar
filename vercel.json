@@ -5,6 +5,13 @@
   "outputDirectory": "dist",
   "cleanUrls": false,
   "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/vida/:path*",
+      "destination": "/vidvinge/",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/",

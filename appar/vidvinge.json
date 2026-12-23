@@ -1,6 +1,6 @@
 {
-  "slug": "vida",
-  "namn": "Vida",
+  "slug": "vidvinge",
+  "namn": "Vidvinge",
   "ordning": 8,
   "rad": "Ett lugnt och utmanande flygspel i en oändlig värld av raviner, dyner, skogar, berg och hav.",
   "kort": "Ett flygspel över raviner och berg. Ingen väg, bara luft.",
@@ -77,14 +77,14 @@
     "appStore": null,
     "macAppStore": null,
     "nedladdning": "https://github.com/Criterio-inc/vida-open/releases/download/v1.2.0/Vida-1.2.0.dmg",
-    "webb": "https://www.criteroconsulting.se/spel/vida/",
+    "webb": "https://www.criteroconsulting.se/spel/vidvinge/",
     "integritet": null,
     "support": null,
     "nedladdningText": "Ladda ned för Mac"
   },
   "release": {
     "repo": "Criterio-inc/vida-open",
-    "fil": "Vida"
+    "fil": "Vidvinge"
   },
   "krav": [
     "En dator med tangentbord",
@@ -102,7 +102,7 @@
     ]
   },
   "statusEtikett": "I webbläsaren",
-  "beskrivning": "Vida är ett lugnt och utmanande flygspel i en värld som aldrig tar slut, med raviner, dyner, skogar, berg och hav. Spela gratis i webbläsaren.",
+  "beskrivning": "Vidvinge är ett lugnt och utmanande flygspel i en värld som aldrig tar slut, med raviner, dyner, skogar, berg och hav. Spela gratis i webbläsaren.",
   "heroAntal": 1,
   "version": "1.2.0"
 }
