@@ -7,7 +7,12 @@
   "trailingSlash": true,
   "redirects": [
     {
-      "source": "/vida/:path*",
+      "source": "/vida",
+      "destination": "/vidvinge/",
+      "permanent": true
+    },
+    {
+      "source": "/vida/",
       "destination": "/vidvinge/",
       "permanent": true
     }
