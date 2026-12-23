@@ -76,7 +76,7 @@
   "lankar": {
     "appStore": null,
     "macAppStore": null,
-    "nedladdning": "https://github.com/Criterio-inc/vida-open/releases/download/v1.2.0/Vida-1.2.0.dmg",
+    "nedladdning": "https://github.com/Criterio-inc/vida-open/releases/download/v1.3.0/Vidvinge-1.3.0.dmg",
     "webb": "https://www.criteroconsulting.se/spel/vidvinge/",
     "integritet": null,
     "support": null,
@@ -104,5 +104,5 @@
   "statusEtikett": "I webbläsaren",
   "beskrivning": "Vidvinge är ett lugnt och utmanande flygspel i en värld som aldrig tar slut, med raviner, dyner, skogar, berg och hav. Spela gratis i webbläsaren.",
   "heroAntal": 1,
-  "version": "1.2.0"
+  "version": "1.3.0"
 }
