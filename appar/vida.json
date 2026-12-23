@@ -17,9 +17,9 @@
   "ikon": "ikon.png",
   "accent": "#E9A96E",
   "ingress": [
-    "Ett lugnt men utmanande flygspel i en värld som aldrig tar slut. Du flyger ett litet plan över raviner, dyner, skogar, snöberg, städer och hav, i vind, termik och fallvindar.",
-    "Leta valv att flyga igenom, följ spökplanen, landa vid vimplarna och ta bilder i fotoläget.",
-    "Det finns inga uppdrag. Världen är lugn att vara i men svår att bemästra."
+    "Ett lugnt men utmanande flygspel i en värld som aldrig tar slut. Du flyger en röd dubbeldäckare över raviner, dyner, skogar, snöberg, städer och hav, i vind, termik och fallvindar.",
+    "Du startar från hemmabasen vid floden och flyger vart du vill. Leta valv att flyga igenom, följ spökplanen, landa vid vimplarna och ta bilder i fotoläget.",
+    "Har du lust finns fem korta flygningar med medaljer, och i tre av dem tävlar du mot Signe i det blå planet. Vill du bara flyga stänger du av allt sådant i inställningarna."
   ],
   "funktioner": {
     "rubrik": "Bara luft och landskap",
@@ -40,8 +40,8 @@
         "ikon": "compass"
       },
       {
-        "titel": "Ringbanor och konster",
-        "text": "Glödande ringbanor på tid och poäng för konster som roll, loop, ryggflygning och lågflyg.",
+        "titel": "Flygningar och medaljer",
+        "text": "Fem korta turer med brons, silver och guld, ringbanor på tid och poäng för konster som roll, loop och lågflyg.",
         "ikon": "arrow-counter-clockwise"
       },
       {
@@ -60,17 +60,17 @@
     {
       "fil": "01-webb.webp",
       "enhet": "webb",
-      "text": "Lågt genom ravinen"
+      "text": "Kapplöpning mot Signe längs floden"
     },
     {
       "fil": "02-webb.webp",
       "enhet": "webb",
-      "text": "Floden slingrar sig mellan klipporna"
+      "text": "Hemmabasen, där varje flygning börjar"
     }
   ],
   "integritet": {
     "rubrik": "Inget konto, inget skickas",
-    "text": "Det du upptäcker, som valv, vimplar, orter och spåret du har flugit, sparas bara i din egen webbläsare. Spelet har inga konton och skickar ingenting någonstans.",
+    "text": "Det du upptäcker, dina medaljer och spåret du har flugit sparas bara på din egen dator. Spelet har inga konton och skickar ingenting någonstans.",
     "lista": []
   },
   "lankar": {
