@@ -2,8 +2,8 @@
   "slug": "toytorque",
   "namn": "ToyTorque",
   "ordning": 6,
-  "rad": "Radiostyrd racing med leksaksbilar i köket, trädgården, museet, leksaksaffären och på däcket av en kryssare.",
-  "kort": "Radiostyrda leksaksbilar som tävlar i köket, i trädgården och på ett museum.",
+  "rad": "Radiostyrd racing med leksaksbilar genom en stor våning, en saluhall, en bilverkstad, trädgården och däcket på en kryssare.",
+  "kort": "Radiostyrda leksaksbilar som tävlar i en saluhall, i trädgården och på ett museum.",
   "plattformar": [
     "Mac",
     "Webb"
@@ -17,8 +17,8 @@
   "ikon": "ikon.png",
   "accent": "#E2402F",
   "ingress": [
-    "ToyTorque är ett racingspel med radiostyrda leksaksbilar som tävlar i köket, i trädgården, på ett museum, i en leksaksaffär och på däcket på en kryssare. Spelet körs direkt i webbläsaren och finns även som Mac-app.",
-    "Spelet har 21 bilar i fem klasser och tio banor med hopp, broar och genvägar. Du kan köra enkla lopp, mästerskap i fyra cuper, tidskörning mot din egen spökbil och stuntarenan med 20 stjärnor att jaga. Två spelare kan köra på delad skärm, och med banbyggaren gör du egna banor.",
+    "ToyTorque är ett racingspel med radiostyrda leksaksbilar som tävlar genom en stor våning, i en saluhall, i en gammal bilverkstad, på ett båtvarv och i trädgården. Spelet körs direkt i webbläsaren och finns även som Mac-app.",
+    "Spelet har 21 bilar i fem klasser och 13 banor med hopp, broar och genvägar. Du kan köra enkla lopp, mästerskap i fyra cuper, tidskörning mot din egen spökbil och stuntarenan med 20 stjärnor att jaga. Två spelare kan köra på delad skärm, och med banbyggaren gör du egna banor.",
     "Allt är byggt i kod: bilarna, banorna, musiken och ljudeffekterna. Koden är öppen på GitHub under MIT-licensen."
   ],
   "funktioner": {
@@ -30,8 +30,8 @@
         "ikon": "car"
       },
       {
-        "titel": "Tio banor",
-        "text": "Lagret, köket, trädgården, museet, leksaksaffären, kryssaren och fler, med hopp, broar och genvägar.",
+        "titel": "13 banor",
+        "text": "Varje bana går genom en rad rum eller gränder med egen färg och eget ljus. Det finns hopp på alla banor och genvägar på de flesta, och många går att köra både dag och kväll.",
         "ikon": "flag"
       },
       {
@@ -58,34 +58,39 @@
   },
   "bilder": [
     {
-      "fil": "03-webb.webp",
+      "fil": "11-webb.webp",
       "enhet": "webb",
-      "text": "Mitt i loppet i trädgården"
+      "text": "Loppet genom saluhallen"
     },
     {
-      "fil": "01-webb.webp",
+      "fil": "12-webb.webp",
+      "enhet": "webb",
+      "text": "Rosengången i trädgården"
+    },
+    {
+      "fil": "13-webb.webp",
+      "enhet": "webb",
+      "text": "Välj bland 13 banor"
+    },
+    {
+      "fil": "14-webb.webp",
+      "enhet": "webb",
+      "text": "Över mattan i Våningen"
+    },
+    {
+      "fil": "15-webb.webp",
       "enhet": "webb",
       "text": "Startmenyn"
     },
     {
-      "fil": "02-webb.webp",
+      "fil": "16-webb.webp",
       "enhet": "webb",
-      "text": "Välj bana: köket"
+      "text": "Välj bil bland 21 bilar"
     },
     {
-      "fil": "04-webb.webp",
-      "enhet": "webb",
-      "text": "Bilhyllan med alla 21 bilar"
-    },
-    {
-      "fil": "05-webb.webp",
+      "fil": "17-webb.webp",
       "enhet": "webb",
       "text": "Två spelare på delad skärm"
-    },
-    {
-      "fil": "06-webb.webp",
-      "enhet": "webb",
-      "text": "Resultatet efter loppet"
     }
   ],
   "integritet": {
@@ -123,12 +128,12 @@
       "Typsnitten Lilita One och Fredoka"
     ]
   },
-  "beskrivning": "ToyTorque är ett racingspel med radiostyrda leksaksbilar i köket, trädgården och på museet. Spela i webbläsaren eller ladda ned till Mac. Öppen källkod under MIT.",
+  "beskrivning": "ToyTorque är ett racingspel med radiostyrda leksaksbilar i en saluhall, i trädgården och på museet. Spela i webbläsaren eller ladda ned till Mac. Öppen källkod under MIT.",
   "heroAntal": 1,
   "fragor": [
     {
       "fraga": "Är Mac-appen samma som webbversionen?",
-      "svar": "Nästan. Mac-appen att ladda ned är version 1.0 från oktober, med nio banor och det äldre gränssnittet. Webbversionen är nyare och har tio banor."
+      "svar": "Ja, banorna, bilarna och spellägena är desamma. Framstegen sparas däremot var för sig, så det du låser upp i webbläsaren följer inte med till Mac-appen."
     }
   ],
   "version": "1.1.0"
