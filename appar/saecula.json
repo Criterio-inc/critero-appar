@@ -5,19 +5,21 @@
   "rad": "Historiskt strategispel från 1444: led ett av 235 riken genom århundradena.",
   "kort": "Led ett rike genom århundradena från 1444. Strategispel i realtid med paus.",
   "plattformar": [
-    "Mac"
+    "Mac",
+    "Webb"
   ],
   "kategorier": [
     "spel",
-    "mac"
+    "mac",
+    "webb"
   ],
   "status": "mac",
   "ikon": "ikon.png",
   "accent": "#D4AF6A",
   "ingress": [
     "Saecula är ett historiskt strategispel där du leder ett rike genom århundradena från den 1 januari 1444. Kartan rymmer 235 riken i Europa, Nordafrika och Främre Orienten, och tiden går i realtid tills du pausar.",
-    "Ekonomi, diplomati, krig, religion och inrikespolitik hänger ihop, och de andra rikena driver sina egna intressen även när du väntar. Historien ger förutsättningarna men bestämmer inte hur det slutar.",
-    "Nedladdningen är hela spelet, med alla 235 riken och utan tidsgräns. Gränssnittet är på svenska med engelska som alternativ. Spelet utvecklas vidare, och dina synpunkter formar nästa version."
+    "På tronen sitter en människa som åldras, får barn och dör. Efter kungen kan det komma en vuxen arvinge, ett barn med förmyndare eller ingen alls, och Sverige måste välja om unionen med Danmark och Norge ska bestå. Arméerna marscherar över kartan, slagen syns där de utkämpas, och de andra rikena driver sina egna intressen även när du väntar.",
+    "Nedladdningen är hela spelet, med alla 235 riken och utan tidsgräns. Vill du titta först går det att spela direkt i webbläsaren. Gränssnittet finns på svenska och engelska. Spelet utvecklas vidare, och dina synpunkter formar nästa version."
   ],
   "funktioner": {
     "rubrik": null,
@@ -28,9 +30,24 @@
         "ikon": "crown"
       },
       {
-        "titel": "Realtid med paus",
-        "text": "Tiden går dag för dag i fem hastigheter. Pausa när du vill och ge order medan tiden står still.",
-        "ikon": "hourglass-medium"
+        "titel": "Kungar och arvsföljd",
+        "text": "Varje rike har en härskare med porträtt, ålder och förmågor. När någon dör avgör arvingen, rådet eller du själv vad som händer sedan.",
+        "ikon": "users-three"
+      },
+      {
+        "titel": "Kriget syns på kartan",
+        "text": "Arméerna står som pjäser med rikets fana. Du klickar dit de ska gå, ser vägen och restiden, och ockuperade landskap randas i segrarens färg.",
+        "ikon": "sword"
+      },
+      {
+        "titel": "Fred som går att förhandla",
+        "text": "Spelet visar vad motparten går med på just nu. Den som ligger under i ett krig mot dig kommer själv med ett förslag.",
+        "ikon": "handshake"
+      },
+      {
+        "titel": "Årsbok vid nyår",
+        "text": "Varje år sammanfattas på ett uppslag med rikets siffror, slagen, frederna och de beslut man minns. Äldre årgångar går att bläddra i.",
+        "ikon": "book-open"
       },
       {
         "titel": "Varje tal förklaras",
@@ -38,29 +55,25 @@
         "ikon": "calculator"
       },
       {
-        "titel": "Krig, allianser och fred",
-        "text": "Rekrytera arméer och flottor, belägra fästningar och förhandla fred. Växer du för fort sluter grannarna upp mot dig.",
-        "ikon": "sword"
-      },
-      {
         "titel": "Åtta kartlägen",
         "text": "Politik, terräng, diplomati, ekonomi, religion, kultur, handel och militär, var och en med sin egen bild av läget.",
         "ikon": "map-trifold"
       },
       {
-        "titel": "Källgranskade riken",
-        "text": "Härskare och startläge bygger på redovisade källor. Det som är okänt står som okänt i stället för att fyllas i.",
+        "titel": "Känt och påhittat hålls isär",
+        "text": "Kända härskare från 1444 finns med där underlaget räcker. Är personen påhittad av spelet står det utskrivet.",
         "ikon": "scroll"
       }
     ]
   },
   "integritet": {
     "rubrik": "Dina uppgifter",
-    "text": "Saecula har ingen server, inget konto och ingen telemetri. Kampanjerna sparas på din Mac, och knappen för synpunkter öppnar ett mejl som du själv skickar.",
+    "text": "Saecula har inget konto och ingen telemetri. Kampanjerna sparas på din Mac, eller i din webbläsare om du spelar där, och knappen för synpunkter öppnar ett mejl som du själv skickar.",
     "lista": []
   },
   "lankar": {
     "support": "https://github.com/Criterio-inc/saecula-open/issues",
+    "webb": "https://www.criteroconsulting.se/spel/saecula/",
     "nedladdning": "https://github.com/Criterio-inc/saecula-open/releases/download/v0.4.4/Saecula-0.4.4.dmg",
     "nedladdningText": "Ladda ned för Mac"
   },
@@ -70,7 +83,8 @@
   },
   "krav": [
     "Mac-appen: macOS 26 (Tahoe) eller senare, på Intel eller Apple-chip",
-    "Köra spelet ur källkoden: Node.js 24 och en webbläsare med WebGL"
+    "I webbläsaren: en dator med mus eller styrplatta och en webbläsare med WebGL",
+    "Köra spelet ur källkoden: Node.js 24"
   ],
   "pris": "Gratis",
   "kallkod": {
@@ -90,15 +104,25 @@
     {
       "fil": "01-mac.png",
       "enhet": "mac",
-      "text": "Kartbordet i januari 1444, med Sveriges panel till vänster och vägledningen för de första stegen till höger"
+      "text": "Kristofer av Bayern, kung över Sverige, Danmark och Norge i januari 1444, bredvid kartan över Norden"
     },
     {
       "fil": "02-mac.png",
       "enhet": "mac",
-      "text": "Spelet föreslår tre riken att börja med: Sverige, Frankrike och Venedig"
+      "text": "Krig mellan Sverige och Novgorod: arméer med fanor, randiga ockuperade landskap och ett fredsbud som väntar på svar"
     },
     {
       "fil": "03-mac.png",
+      "enhet": "mac",
+      "text": "Kung Kristofer är död och rådet frågar vem som ska ha Sveriges krona"
+    },
+    {
+      "fil": "04-mac.png",
+      "enhet": "mac",
+      "text": "Årsboken för 1444 med rikets siffror till vänster och årets händelser till höger"
+    },
+    {
+      "fil": "05-mac.png",
       "enhet": "mac",
       "text": "Huvudmenyn, med en hamnstad i gryningsljus"
     }
@@ -106,15 +130,15 @@
   "fragor": [
     {
       "fraga": "Är spelet färdigt?",
-      "svar": "Du kan spela hela kampanjer med alla 235 riken, utan tidsgräns. Balansen och de historiska kartgränserna finslipas fortfarande. Knappen Lämna synpunkter i huvudmenyn öppnar ett mejl till oss, och det du skriver formar nästa version."
+      "svar": "Du kan spela hela kampanjer med alla 235 riken, utan tidsgräns. Balansen finslipas fortfarande. Knappen Lämna synpunkter i huvudmenyn öppnar ett mejl till oss, och det du skriver formar nästa version."
     },
     {
       "fraga": "Hur historiskt korrekt är det?",
-      "svar": "Startläget bygger på redovisade källor, och varje rike har ett historiskt underlag som går att fälla ut. Det som är okänt står som okänt. Efter första dagen är det ditt spel som avgör, inte historien."
+      "svar": "Kartan och härskarna 1444 är tänkta att vara trovärdiga, men allt är inte kontrollerat mot källor och gränserna är ungefärliga. Många mindre riken har härskare som spelet har hittat på, och då står det. Efter första dagen är det ditt spel som avgör, inte historien."
     },
     {
       "fraga": "Sparas mina kampanjer?",
-      "svar": "Ja, på din Mac. Spelet sparar automatiskt vid varje nytt år, och du kan spara med eget namn eller exportera kampanjen till en fil."
+      "svar": "Ja, på din Mac. Spelet sparar automatiskt vid varje nytt år, och du kan spara med eget namn eller exportera kampanjen till en fil. Med en sådan fil flyttar du en kampanj mellan webbläsaren och Mac-appen. Kampanjer från 0.4 går att spela vidare."
     }
   ],
   "heroAntal": 1,

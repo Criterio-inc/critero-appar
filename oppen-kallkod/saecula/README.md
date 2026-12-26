@@ -1,10 +1,10 @@
 # Saecula
 
-Saecula är ett historiskt strategispel för Mac och webbläsare. Du leder ett av 235 riken i Europa, Nordafrika och Främre Orienten från den 1 januari 1444 och framåt, i realtid med paus. Ekonomi, diplomati, krig, religion och inrikespolitik hänger ihop, och de andra rikena driver sina egna intressen även när du väntar. Varje tal i spelet kan förklaras i en ruta som visar hur det har räknats fram.
+Saecula är ett historiskt strategispel för Mac och webbläsare. Du leder ett av 235 riken i Europa, Nordafrika och Främre Orienten från den 1 januari 1444 och framåt, i realtid med paus. Ekonomi, diplomati, krig, religion och inrikespolitik hänger ihop, och de andra rikena driver sina egna intressen även när du väntar. Kungar åldras, får barn och dör, unioner spricker, och vid varje nyår skrivs en årsbok om hur det gick.
 
-Spelet är en testdemo under arbete. Svenska är förstaspråk och engelska finns som alternativ. Det har ingen server, inget konto och ingen telemetri, och kampanjerna sparas lokalt i webbläsaren eller appen.
+Spelet utvecklas fortfarande. Svenska är förstaspråk och engelska finns som alternativ. Det har ingen server, inget konto och ingen telemetri, och kampanjerna sparas lokalt i webbläsaren eller appen.
 
-Den färdiga Mac-appen finns på [appar.critero.se/saecula](https://appar.critero.se/saecula/).
+Den färdiga Mac-appen finns på [appar.critero.se/saecula](https://appar.critero.se/saecula/), och spelet går att prova direkt i webbläsaren på [criteroconsulting.se/spel/saecula](https://www.criteroconsulting.se/spel/saecula/).
 
 ## Köra spelet ur källkoden
 
@@ -15,7 +15,7 @@ npm ci
 npm run dev
 ```
 
-Öppna adressen som Vite skriver ut, normalt `http://127.0.0.1:5173`, och välj **Prova demot** eller **Ny kampanj**.
+Öppna adressen som Vite skriver ut, normalt `http://127.0.0.1:5173`, och välj **Guidad start** eller **Ny kampanj**.
 
 ```sh
 npm run check          # typkontroll
@@ -35,6 +35,7 @@ Spelreglerna är ren TypeScript och körs i en Web Worker. Gränssnittet är Rea
 Spelets egen kod, text och data delas under MIT-licensen i `LICENSE`. Det som kommer från andra har sina egna villkor, och `CREDITS.md` listar dem:
 
 - Kartunderlaget kommer från Natural Earth, som är fritt (public domain).
+- Porträtten och de flesta ljudeffekterna är uträknade i spelets egen kod.
 - Riksvapnen i `public/art/heraldry/` kommer från Wikimedia Commons och har var sin licens, en del med krav på erkännande och lika delning.
 - Programbiblioteken har sina licenstexter i `public/THIRD_PARTY_NOTICES.txt`.
 
