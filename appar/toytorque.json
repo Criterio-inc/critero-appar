@@ -101,7 +101,7 @@
   "lankar": {
     "appStore": null,
     "macAppStore": null,
-    "nedladdning": "https://github.com/Criterio-inc/toytorque/releases/download/v1.1.0/ToyTorque-1.1.0.dmg",
+    "nedladdning": "https://github.com/Criterio-inc/toytorque/releases/download/v1.2.0/ToyTorque-1.2.0.dmg",
     "webb": "https://www.criteroconsulting.se/spel/toytorque/",
     "integritet": null,
     "support": null,
@@ -136,5 +136,5 @@
       "svar": "Ja, banorna, bilarna och spellägena är desamma. Framstegen sparas däremot var för sig, så det du låser upp i webbläsaren följer inte med till Mac-appen."
     }
   ],
-  "version": "1.1.0"
+  "version": "1.2.0"
 }
