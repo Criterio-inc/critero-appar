@@ -1,0 +1,144 @@
+{
+  "slug": "solstice-airlines",
+  "namn": "Solstice Airlines",
+  "ordning": 4.5,
+  "rad": "Flygsimulator med verkliga flygplatser, från gate till gate i verklig tid. Och ett tycoon-spel där du bygger ut Landvetter.",
+  "kort": "Flygsimulator från gate till gate i verklig tid, med ett flygplatsspel på köpet.",
+  "plattformar": [
+    "Mac"
+  ],
+  "kategorier": [
+    "mac",
+    "spel"
+  ],
+  "status": "mac",
+  "ikon": "ikon.png",
+  "accent": "#E8883A",
+  "ingress": [
+    "Du sitter i cockpit på ett trafikflygplan i 737-klass och flyger mellan verkliga flygplatser. Resan börjar vid gaten och slutar vid gaten, och den tar lika lång tid som på riktigt. London till New York är drygt sju timmar.",
+    "Det finns inget arkadläge. Planet uppför sig likadant på alla fyra svårighetsgrader, det som skiljer är hur mycket hjälp du får. Som flygelev visar en grön ring vilket reglage som står på tur, som kapten klarar du dig själv.",
+    "Med finns också Solstice Airport Tycoon. Där bygger du ut Göteborg Landvetter, köper plan, öppnar linjer och försöker få både kassan och resenärerna att må bra. Och vill du flyga en av linjerna själv går det."
+  ],
+  "funktioner": {
+    "rubrik": "Allt en kapten behöver hålla reda på",
+    "lista": [
+      {
+        "titel": "2 343 verkliga flygplatser",
+        "text": "78 av dem har riktiga gater, taxibanor och hus. Du ritar rutten på en karta med vind, åska och riktiga fyrar.",
+        "ikon": "map-trifold"
+      },
+      {
+        "titel": "En cockpit som går att använda",
+        "text": "Över 700 reglage, lampor och instrument. Klaff, landställ, autopilot, radio och bränsle sköter du med mus, tangentbord, handkontroll eller flygratt.",
+        "ikon": "gauge"
+      },
+      {
+        "titel": "Flygledning med röster",
+        "text": "Tornet säger när du får taxa, starta och landa. Är det kö till banan väntar du på din tur, och är banan upptagen får du göra ett varv till.",
+        "ikon": "headset"
+      },
+      {
+        "titel": "Riktigt väder",
+        "text": "Välj vädret som är just nu, eller moln, regn, dimma och åska. Stänger flygplatsen du ska till får du vänta i en slinga eller landa någon annanstans.",
+        "ikon": "cloud-lightning"
+      },
+      {
+        "titel": "Passagerare med åsikter",
+        "text": "Upp till 198 personer åker med. Efter landningen berättar de vad de tyckte om resan, och varför.",
+        "ikon": "users-three"
+      },
+      {
+        "titel": "Ett eget flygbolag",
+        "text": "I tycoon-delen bygger du gater, hangarer och hotell, vinner avtal och öppnar linjer från Landvetter.",
+        "ikon": "buildings"
+      }
+    ]
+  },
+  "bilder": [
+    {
+      "fil": "01-mac.webp",
+      "enhet": "mac",
+      "text": "Planet på marschhöjd i skymningen"
+    },
+    {
+      "fil": "02-mac.webp",
+      "enhet": "mac",
+      "text": "Cockpit på inflygning, med GPS och skärmar"
+    },
+    {
+      "fil": "03-mac.webp",
+      "enhet": "mac",
+      "text": "Vid gaten på Heathrow i gryningen"
+    },
+    {
+      "fil": "04-mac.webp",
+      "enhet": "mac",
+      "text": "Startsidan där du väljer plan, rutt, last och väder"
+    },
+    {
+      "fil": "05-mac.webp",
+      "enhet": "mac",
+      "text": "Kabinen under en flygning"
+    },
+    {
+      "fil": "06-mac.webp",
+      "enhet": "mac",
+      "text": "Solstice Airport Tycoon på Landvetter"
+    }
+  ],
+  "integritet": {
+    "rubrik": "Inget konto, inget sparas om dig",
+    "text": "Flygningar och flygplatser sparas på din egen dator. Medan du spelar hämtar spelet satellitbilder, höjder, stadsljus och väder från fria karttjänster på nätet. De ser vilka platser som hämtas och din ip-adress, men inget annat.",
+    "lista": []
+  },
+  "lankar": {
+    "appStore": null,
+    "macAppStore": null,
+    "nedladdning": null,
+    "webb": null,
+    "integritet": null,
+    "support": "https://github.com/Criterio-inc/solstice-airlines/issues",
+    "nedladdningText": "Ladda ned för Mac"
+  },
+  "release": {
+    "repo": "Criterio-inc/solstice-airlines",
+    "fil": "SolsticeAirlines"
+  },
+  "krav": [
+    "Mac med macOS 13.3 eller senare. Appen är signerad och godkänd av Apple.",
+    "Byggd för både Apple Silicon och Intel, men bara provad på Apple Silicon.",
+    "Internet medan du spelar, för satellitbilder och väder.",
+    "Handkontroll eller flygratt fungerar men behövs inte."
+  ],
+  "pris": "Gratis",
+  "kallkod": {
+    "repo": "Criterio-inc/solstice-airlines",
+    "publik": true,
+    "licens": "MIT",
+    "byggdMed": [
+      "three.js",
+      "Vite",
+      "Tauri",
+      "Rust",
+      "OpenStreetMap",
+      "MakeHuman",
+      "Claude Code"
+    ]
+  },
+  "beskrivning": "Solstice Airlines är en gratis flygsimulator för Mac med verkliga flygplatser, från gate till gate i verklig tid, och ett flygplatsspel på Landvetter. Öppen källkod under MIT.",
+  "heroAntal": 1,
+  "fragor": [
+    {
+      "fraga": "Är det svårt?",
+      "svar": "Ja, men du väljer själv hur mycket hjälp du vill ha. Som flygelev visar spelet nästa steg och styrmannen sköter en del åt dig. Du kan också hoppa över taxningen och börja på banan, på marschhöjd eller på inflygning."
+    },
+    {
+      "fraga": "Måste jag sitta sju timmar för att flyga till New York?",
+      "svar": "Nej. Välj en kortare flygning, börja nära målet eller spara och fortsätt en annan dag."
+    },
+    {
+      "fraga": "Finns flygbolaget på riktigt?",
+      "svar": "Nej. Solstice Airlines och alla andra flygbolag i spelet är påhittade. Flygplatserna är verkliga, men spelet får inte användas för riktig navigering eller utbildning."
+    }
+  ]
+}
