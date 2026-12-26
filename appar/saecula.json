@@ -74,7 +74,7 @@
   "lankar": {
     "support": "https://github.com/Criterio-inc/saecula-open/issues",
     "webb": "https://www.criteroconsulting.se/spel/saecula/",
-    "nedladdning": "https://github.com/Criterio-inc/saecula-open/releases/download/v0.4.4/Saecula-0.4.4.dmg",
+    "nedladdning": "https://github.com/Criterio-inc/saecula-open/releases/download/v0.5.0/Saecula-0.5.0.dmg",
     "nedladdningText": "Ladda ned för Mac"
   },
   "release": {
@@ -142,5 +142,5 @@
     }
   ],
   "heroAntal": 1,
-  "version": "0.4.4"
+  "version": "0.5.0"
 }
