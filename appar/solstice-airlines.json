@@ -94,7 +94,7 @@
   "lankar": {
     "appStore": null,
     "macAppStore": null,
-    "nedladdning": null,
+    "nedladdning": "https://github.com/Criterio-inc/solstice-airlines/releases/download/v0.7.0/SolsticeAirlines-0.7.0.dmg",
     "webb": null,
     "integritet": null,
     "support": "https://github.com/Criterio-inc/solstice-airlines/issues",
@@ -140,5 +140,6 @@
       "fraga": "Finns flygbolaget på riktigt?",
       "svar": "Nej. Solstice Airlines och alla andra flygbolag i spelet är påhittade. Flygplatserna är verkliga, men spelet får inte användas för riktig navigering eller utbildning."
     }
-  ]
+  ],
+  "version": "0.7.0"
 }
