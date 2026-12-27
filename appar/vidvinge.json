@@ -61,9 +61,29 @@
   },
   "bilder": [
     {
-      "fil": "01-webb.webp",
-      "enhet": "webb",
+      "fil": "03-ipad.webp",
+      "enhet": "ipad",
       "text": "Kapplöpning mot Signe längs floden"
+    },
+    {
+      "fil": "04-iphone.webp",
+      "enhet": "liggande",
+      "text": "Ett valv i öknen att flyga igenom"
+    },
+    {
+      "fil": "05-iphone.webp",
+      "enhet": "liggande",
+      "text": "Lågt över floden i ravinen"
+    },
+    {
+      "fil": "06-ipad.webp",
+      "enhet": "ipad",
+      "text": "Snöbergen på iPad"
+    },
+    {
+      "fil": "07-iphone.webp",
+      "enhet": "liggande",
+      "text": "De fem korta flygningarna med medaljer"
     },
     {
       "fil": "02-webb.webp",

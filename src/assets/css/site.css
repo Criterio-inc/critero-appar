@@ -268,7 +268,7 @@ pre { margin: 0; padding: 14px 16px; background: #0E0E0A; color: #EDE7D4; border
 .galleri .galleri__rad { display: flex; gap: 24px; overflow-x: auto; padding: 4px var(--marg) 20px 4px; margin-right: min(calc(var(--marg) * -1), calc(50% - 50vw)); scroll-snap-type: x mandatory; scroll-padding-inline: 4px; align-items: flex-start; }
 .galleri__post { flex: 0 0 auto; scroll-snap-align: start; }
 .galleri__post--iphone { width: 260px; }
-.galleri__post--ipad { width: 460px; }
+.galleri__post--ipad { width: min(460px, 86vw); }
 .galleri__post--liggande { width: min(560px, 86vw); }
 .galleri .galleri__post--liggande img { border-radius: 26px; border: 7px solid var(--ram); }
 .galleri__post--mac, .galleri__post--webb, .galleri__post--annat { width: min(640px, 86vw); }
