@@ -5,15 +5,18 @@
   "rad": "Ett lugnt och utmanande flygspel i en oändlig värld av raviner, dyner, skogar, berg och hav.",
   "kort": "Ett flygspel över raviner och berg. Ingen väg, bara luft.",
   "plattformar": [
+    "iPhone",
+    "iPad",
     "Webb",
     "Mac"
   ],
   "kategorier": [
+    "iphone",
     "spel",
     "webb",
     "mac"
   ],
-  "status": "webb",
+  "status": "appstore",
   "ikon": "ikon.png",
   "accent": "#E9A96E",
   "ingress": [
@@ -70,16 +73,16 @@
   ],
   "integritet": {
     "rubrik": "Inget konto, inget skickas",
-    "text": "Det du upptäcker, dina medaljer och spåret du har flugit sparas bara på din egen dator. Spelet har inga konton och skickar ingenting någonstans.",
+    "text": "Det du upptäcker, dina medaljer och spåret du har flugit sparas bara på din egen telefon, surfplatta eller dator. Spelet har inga konton och skickar ingenting någonstans.",
     "lista": []
   },
   "lankar": {
-    "appStore": null,
+    "appStore": "https://apps.apple.com/se/app/vidvinge/id6851236651",
     "macAppStore": null,
     "nedladdning": "https://github.com/Criterio-inc/vida-open/releases/download/v1.3.0/Vidvinge-1.3.0.dmg",
     "webb": "https://www.criteroconsulting.se/spel/vidvinge/",
-    "integritet": null,
-    "support": null,
+    "integritet": "https://www.criteroconsulting.se/spel/vidvinge/om.html#integritet",
+    "support": "https://www.criteroconsulting.se/spel/vidvinge/om.html#support",
     "nedladdningText": "Ladda ned för Mac"
   },
   "release": {
@@ -87,8 +90,9 @@
     "fil": "Vidvinge"
   },
   "krav": [
-    "En dator med tangentbord",
-    "Mac-appen: macOS 13.3 eller senare, på Intel eller Apple-chip"
+    "iPhone och iPad med iOS 16 eller senare, spelas liggande",
+    "Webben: tangentbord på datorn eller pekkontroller på mobil och surfplatta",
+    "Mac: macOS 13.3 eller senare, på Intel eller Apple-chip"
   ],
   "pris": "Gratis",
   "kallkod": {
@@ -101,8 +105,8 @@
       "Vite"
     ]
   },
-  "statusEtikett": "I webbläsaren",
-  "beskrivning": "Vidvinge är ett lugnt och utmanande flygspel i en värld som aldrig tar slut, med raviner, dyner, skogar, berg och hav. Spela gratis i webbläsaren.",
+  "statusEtikett": null,
+  "beskrivning": "Vidvinge är ett lugnt och utmanande flygspel i en värld som aldrig tar slut, med raviner, dyner, skogar, berg och hav. Spela gratis på iPhone, iPad, Mac eller i webbläsaren.",
   "heroAntal": 1,
   "version": "1.3.0"
 }
