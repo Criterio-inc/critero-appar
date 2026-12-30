@@ -14,12 +14,15 @@
 // efter släppet med criteroconsulting-webb/verktyg/spel.mjs, från spelets main som den ligger på GitHub.
 // Pärs ja till versionen gäller då både releasen och webbversionen. Går webbsteget fel är releasen ändå klar.
 //
+// Verktyget vägrar en dmg där datorns användarnamn står i någon fil. Det följer lätt med i programfilen
+// som sökvägar från bygget (/Users/<namn>/...). Packade arkiv inuti appen packas inte upp.
+//
 // Appen måste ha "release": { "repo": "Criterio-inc/<repo>", "fil": "<Filnamn>" } i appar/<slug>.json
 // (eller saljappar/). Repot måste vara publikt, annars kan ingen ladda ned filen.
 // Sajten får versionen och nedladdningslänken genom att json-filen ändras, committas och pushas;
 // pushen får Vercel att bygga om. Inga hemligheter behövs utöver din vanliga gh-inloggning.
 import { execFileSync } from "node:child_process";
-import { readFileSync, writeFileSync, existsSync, statSync, mkdtempSync, copyFileSync, rmSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, statSync, mkdtempSync, copyFileSync, rmSync, readdirSync, openSync, readSync, closeSync } from "node:fs";
 import { createInterface } from "node:readline/promises";
 import os from "node:os";
 import path from "node:path";
@@ -43,6 +46,54 @@ const WEBBREPO = path.join(os.homedir(), "Projects", "criteroconsulting-webb");
 function fel(t) { console.error(`FEL: ${t}`); process.exit(1); }
 function kor(cmd, argv, opt = {}) { return execFileSync(cmd, argv, { encoding: "utf8", cwd: ROT, ...opt }).trim(); }
 function gh(...argv) { return kor("gh", argv); }
+
+// Filerna i skivavbilden där användarnamnet står, som vanlig text eller UTF-16.
+function filerMedAnvandarnamn(dmgFil) {
+  const namn = os.userInfo().username;
+  const sokta = [Buffer.from(namn, "utf8"), Buffer.from(namn, "utf16le")];
+  const mont = mkdtempSync(path.join(os.tmpdir(), "slapp-dmg-"));
+  // "Y" godkänner ett licensavtal, om avbilden visar ett när den öppnas.
+  try { kor("hdiutil", ["attach", "-nobrowse", "-readonly", "-noautoopen", "-mountpoint", mont, dmgFil], { input: "Y\n", stdio: ["pipe", "pipe", "pipe"] }); }
+  catch (e) { rmSync(mont, { recursive: true, force: true }); fel(`${path.basename(dmgFil)} gick inte att öppna för kontroll: ${String(e.stderr || e.message).trim()}`); }
+  const traffar = [];
+  let antal = 0;
+  const harNamnet = (fil) => {
+    const fd = openSync(fil, "r");
+    try {
+      // Läs i bitar som överlappar lite, så att ett namn på gränsen också hittas.
+      const overlapp = sokta[1].length, buf = Buffer.alloc(8 * 1024 * 1024 + overlapp);
+      let kvar = 0;
+      for (;;) {
+        const n = readSync(fd, buf, kvar, buf.length - kvar, null);
+        if (n === 0) return false;
+        const slut = kvar + n;
+        if (sokta.some((t) => buf.subarray(0, slut).includes(t))) return true;
+        kvar = Math.min(overlapp, slut);
+        buf.copy(buf, 0, slut - kvar, slut);
+      }
+    } finally { closeSync(fd); }
+  };
+  const gaIgenom = (mapp) => {
+    for (const d of readdirSync(mapp, { withFileTypes: true })) {
+      const fil = path.join(mapp, d.name);
+      if (d.isDirectory()) {
+        // Systemmappar överst i avbilden (.Trashes m.fl.) går inte alltid att läsa och hör inte till appen.
+        if (mapp === mont && [".Trashes", ".fseventsd", ".Spotlight-V100"].includes(d.name)) continue;
+        gaIgenom(fil);
+      } else if (d.isFile()) { // Länken till Program följs inte.
+        antal++;
+        if (d.name.includes(namn) || harNamnet(fil)) traffar.push(path.relative(mont, fil));
+      }
+    }
+  };
+  try { gaIgenom(mont); }
+  finally {
+    try { kor("hdiutil", ["detach", mont, "-force"], { stdio: "pipe" }); rmSync(mont, { recursive: true, force: true }); }
+    catch { console.error(`Obs: ${mont} gick inte att koppla från.`); }
+  }
+  if (!antal) fel(`${path.basename(dmgFil)} innehåller inga filer att kontrollera.`);
+  return { namn, antal, traffar };
+}
 
 if (!slug) fel("Ange appens slug, t.ex. node verktyg/slapp.mjs toytorque ~/Desktop/ToyTorque-1.1.0.dmg 1.1.0");
 const jsonFil = ["appar", "saljappar"].map((m) => path.join(ROT, m, `${slug}.json`)).find(existsSync);
@@ -95,6 +146,13 @@ if (dmg) {
   if (!existsSync(kalla) || !kalla.endsWith(".dmg")) fel(`Hittar ingen dmg på ${kalla}`);
   try { kor("xcrun", ["stapler", "validate", kalla], { stdio: "pipe" }); }
   catch { fel(`${path.basename(kalla)} är inte notariserad (stapler validate). Kör appens release-skript först.`); }
+  const { namn, antal, traffar } = filerMedAnvandarnamn(kalla);
+  if (traffar.length) {
+    fel(`Användarnamnet "${namn}" står i ${traffar.length} av ${antal} filer i ${path.basename(kalla)}, så den släpps inte:\n  `
+      + traffar.slice(0, 10).join("\n  ") + (traffar.length > 10 ? "\n  …" : "")
+      + `\nOftast är det sökvägar från bygget. För en Xcode-app: kör strip -S -x på programfilen före signeringen, som i hyllan/scripts/bygg.sh, och bygg om.`);
+  }
+  console.log(`Kontrollerat: användarnamnet står inte i någon av de ${antal} filerna.`);
   const tagg = `v${version}`;
   let finns = true;
   try { kor("gh", ["api", `repos/${rel.repo}/releases/tags/${tagg}`, "--jq", ".id"], { stdio: "pipe" }); } catch { finns = false; }
