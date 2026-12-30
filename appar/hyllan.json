@@ -59,7 +59,9 @@
     "lista": []
   },
   "lankar": {
-    "support": "https://github.com/Criterio-inc/hyllan-open/issues"
+    "support": "https://github.com/Criterio-inc/hyllan-open/issues",
+    "nedladdning": "https://github.com/Criterio-inc/hyllan-open/releases/download/v0.7.0/Hyllan-0.7.0.dmg",
+    "nedladdningText": "Ladda ned för Mac"
   },
   "release": {
     "repo": "Criterio-inc/hyllan-open",
@@ -113,5 +115,6 @@
       "svar": "Från CodexIsland, en fristående app som sparar dem på din Mac. Hyllan läser det som redan finns där och loggar inte in någonstans. Har du inte CodexIsland visas inga ringar för Claude och Codex."
     }
   ],
-  "heroAntal": 1
+  "heroAntal": 1,
+  "version": "0.7.0"
 }
