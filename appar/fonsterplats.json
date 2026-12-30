@@ -1,0 +1,107 @@
+{
+  "slug": "fonsterplats",
+  "namn": "Fönsterplats",
+  "ordning": 9.5,
+  "rad": "Lägg fönstren på Macen i delar som passar ihop, på varje skärm för sig.",
+  "kort": "Lägg fönstren på plats med ett kortkommando. Varje skärm har sin egen layout.",
+  "plattformar": [
+    "Mac"
+  ],
+  "kategorier": [
+    "mac"
+  ],
+  "status": "ny",
+  "ikon": "ikon.png",
+  "accent": "#A9523A",
+  "ingress": [
+    "På en bred skärm får man plats med mycket, men det tar tid att dra fönstren på plats. Med Fönsterplats trycker du ⌃⌥ och en siffra, så lägger sig fönstret i sin del av skärmen.",
+    "Har du en laptop bredvid den stora skärmen delas de in var för sig. Den breda kan ha en stor mittdel med två smalare sidor, medan laptopen har två delar.",
+    "Fönsterplats ligger i menyraden och syns inte i Dock."
+  ],
+  "funktioner": {
+    "rubrik": null,
+    "lista": [
+      {
+        "titel": "En siffra per del",
+        "text": "⌃⌥1, 2 och 3 lägger det aktiva fönstret i den delen. Med ⌃⌥4 och ⌃⌥5 tar det två delar.",
+        "ikon": "keyboard"
+      },
+      {
+        "titel": "Ordna allt på en gång",
+        "text": "⌃⌥A lägger de främsta fönstren på plats på alla skärmar. Det du arbetar i får den största delen.",
+        "ikon": "magic-wand"
+      },
+      {
+        "titel": "Sex layouter",
+        "text": "Bred mitt, tre lika, stor vänster, stor höger, tre rader och två delar. ⌃⌥L går till nästa, och skärmen visar hur den är delad.",
+        "ikon": "columns"
+      },
+      {
+        "titel": "Varje skärm för sig",
+        "text": "Appen kommer ihåg layouten för varje skärm. ⌃⌥ och vänster- eller högerpil flyttar fönstret till skärmen bredvid.",
+        "ikon": "devices"
+      },
+      {
+        "titel": "Bredden bestämmer du",
+        "text": "⌃⌥ och uppåt- eller nedåtpil gör den stora delen större eller mindre. Fönstren som redan ligger på plats följer med.",
+        "ikon": "arrows-out-line-horizontal"
+      },
+      {
+        "titel": "Bor i menyraden",
+        "text": "I menyn väljer du layout, slår av och på mellanrummet mellan fönstren och bestämmer om appen ska starta vid inloggning.",
+        "ikon": "list"
+      }
+    ]
+  },
+  "integritet": {
+    "rubrik": "Dina uppgifter",
+    "text": "Fönsterplats har ingen server och gör inga nätanrop. Behörigheten används till att läsa var fönstren ligger och flytta dem. Det enda som sparas är dina inställningar, och de stannar på din Mac.",
+    "lista": []
+  },
+  "lankar": {
+    "support": "https://github.com/Criterio-inc/fonsterplats/issues"
+  },
+  "release": {
+    "repo": "Criterio-inc/fonsterplats",
+    "fil": "Fonsterplats"
+  },
+  "krav": [
+    "macOS 14 eller senare, på Intel eller Apple-chip",
+    "Lov att styra de appar vars fönster du flyttar, som macOS frågar efter"
+  ],
+  "pris": "Gratis",
+  "kallkod": {
+    "repo": "Criterio-inc/fonsterplats",
+    "publik": true,
+    "licens": "MIT",
+    "byggdMed": [
+      "Swift",
+      "AppKit",
+      "XcodeGen"
+    ]
+  },
+  "beskrivning": "Fönsterplats lägger fönstren på Macen i delar som passar ihop, med kortkommandon och en egen layout för varje skärm. Gratis och öppen källkod under MIT-licens.",
+  "bilder": [
+    {
+      "fil": "01-mac.png",
+      "enhet": "mac",
+      "text": "Illustration: en bred skärm med tre delar bredvid en laptop med två"
+    },
+    {
+      "fil": "02-mac.png",
+      "enhet": "mac",
+      "text": "De sex layouterna så som appen visar dem när man byter"
+    }
+  ],
+  "fragor": [
+    {
+      "fraga": "Varför behöver appen styra andra appar?",
+      "svar": "macOS låter ingen app flytta andra appars fönster utan lov. Från macOS 27.3 frågar Fönsterplats om en app i taget, första gången du flyttar dess fönster, och den ber aldrig om alla appar. Äldre macOS har bara en behörighet som gäller allt."
+    },
+    {
+      "fraga": "Varför blir vissa fönster bredare än sin del?",
+      "svar": "En del appar har en minsta storlek på sina fönster. Då behåller fönstret den, men det sticker aldrig ut utanför skärmen."
+    }
+  ],
+  "heroAntal": 1
+}
