@@ -1,0 +1,117 @@
+{
+  "slug": "hyllan",
+  "namn": "Hyllan",
+  "ordning": 9.2,
+  "rad": "Dina appar som ett mönster på skrivbordet, och framme med ett kortkommando.",
+  "kort": "Apparna du använder mest ligger som ett mönster på skrivbordet. Ett kortkommando tar fram dem ovanpå allt annat.",
+  "plattformar": [
+    "Mac"
+  ],
+  "kategorier": [
+    "mac"
+  ],
+  "status": "ny",
+  "ikon": "ikon.png",
+  "accent": "#A9523A",
+  "ingress": [
+    "Hyllan gör skrivbordet till ett lugnt mönster av cirklar. I tio av dem ligger apparna du använder mest, och resten sorterar du i mappar.",
+    "När fönstren täcker skrivbordet trycker du ⌃Mellanslag. Då kommer samma vy fram ovanpå dem, och du kan skriva några bokstäver och trycka Retur för att öppna en app.",
+    "Överst ser du dagen, nästa möte och hur mycket batteri som är kvar. Använder du Claude eller Codex kan du se hur mycket som är kvar där också."
+  ],
+  "funktioner": {
+    "rubrik": null,
+    "lista": [
+      {
+        "titel": "Tio appar nära till hands",
+        "text": "Från början är det de första i din Dock. Högerklicka på en cirkel för att byta app, flytta den eller ta bort den.",
+        "ikon": "circles-three"
+      },
+      {
+        "titel": "Mappar för resten",
+        "text": "Klicka på en mapp så visas apparna i den. Mapparna är vanliga mappar i Finder med alias till apparna.",
+        "ikon": "folders"
+      },
+      {
+        "titel": "Framme med ett kortkommando",
+        "text": "⌃Mellanslag visar Hyllan ovanpå fönstren. Sök, gå med piltangenterna eller byt mapp med Tabb. Du kan välja ett annat kortkommando.",
+        "ikon": "keyboard"
+      },
+      {
+        "titel": "Nästa möte",
+        "text": "Om du ger Hyllan lov att läsa kalendern står dagens nästa möte under datumet.",
+        "ikon": "calendar-blank"
+      },
+      {
+        "titel": "Batteri, Claude och Codex",
+        "text": "Ringarna visar hur mycket som är kvar, och blir orange när det börjar ta slut. Siffrorna för Claude och Codex kommer från appen CodexIsland, som du installerar separat.",
+        "ikon": "gauge"
+      },
+      {
+        "titel": "Ihop med Gömman",
+        "text": "Har du Gömman på datorn får den en egen cirkel. Släpp en fil, en bild eller en länk där för att spara den.",
+        "ikon": "tray-arrow-down"
+      }
+    ]
+  },
+  "integritet": {
+    "rubrik": "Dina uppgifter",
+    "text": "Hyllan har ingen server och gör inga nätanrop. Kalendern läses bara om du ger lov, och mötena sparas inte. Det enda som sparas är dina inställningar och mapparna med alias, och de stannar på din Mac.",
+    "lista": []
+  },
+  "lankar": {
+    "support": "https://github.com/Criterio-inc/hyllan-open/issues"
+  },
+  "release": {
+    "repo": "Criterio-inc/hyllan-open",
+    "fil": "Hyllan"
+  },
+  "krav": [
+    "macOS 14 eller senare, på Intel eller Apple-chip",
+    "CodexIsland, om du vill se vad som är kvar av Claude och Codex"
+  ],
+  "pris": "Gratis",
+  "kallkod": {
+    "repo": "Criterio-inc/hyllan-open",
+    "publik": true,
+    "licens": "MIT",
+    "byggdMed": [
+      "Swift",
+      "AppKit",
+      "EventKit",
+      "XcodeGen"
+    ]
+  },
+  "beskrivning": "Hyllan lägger apparna du använder mest som ett mönster på skrivbordet på Macen och tar fram dem med ett kortkommando. Gratis och öppen källkod under MIT-licens.",
+  "bilder": [
+    {
+      "fil": "01-mac.png",
+      "enhet": "mac",
+      "text": "Hyllan på skrivbordet: tio appar, fyra mappar och ringar för Claude, Codex och batteri. Siffrorna är exempel"
+    },
+    {
+      "fil": "02-mac.png",
+      "enhet": "mac",
+      "text": "Mappen Bild och ljud är öppen och visar sina åtta appar"
+    },
+    {
+      "fil": "03-mac.png",
+      "enhet": "mac",
+      "text": "Sökning på ka, där Retur öppnar Kartor"
+    }
+  ],
+  "fragor": [
+    {
+      "fraga": "Vad händer med ikonerna på mitt skrivbord?",
+      "svar": "De ligger kvar, men Hyllan täcker dem och bakgrundsbilden. Cirkeln Skrivbordet öppnar mappen i Finder. Hyllan frågar första gången om den ska ligga på skrivbordet, och du kan slå av det i menyraden när du vill."
+    },
+    {
+      "fraga": "Måste Hyllan ligga på skrivbordet?",
+      "svar": "Nej. Välj Bara med kortkommando första gången, så syns apparna bara när du trycker ⌃Mellanslag."
+    },
+    {
+      "fraga": "Var kommer siffrorna för Claude och Codex ifrån?",
+      "svar": "Från CodexIsland, en fristående app som sparar dem på din Mac. Hyllan läser det som redan finns där och loggar inte in någonstans. Har du inte CodexIsland visas inga ringar för Claude och Codex."
+    }
+  ],
+  "heroAntal": 1
+}

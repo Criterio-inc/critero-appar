@@ -30,6 +30,7 @@ const FORFATTARE = { namn: "Critero Consulting AB", epost: "219291668+Criterio-i
 // Arbetsrepot i ~/Projects och det som aldrig ska med i den öppna kopian.
 const APPAR = {
   gomman: { repo: "gomman" },
+  hyllan: { repo: "hyllan" },
   "walk-and-talk": { repo: "walk-and-talk", utan: ["DerivedData-arkiv"] },
   snosvangen: { repo: "snosvangen" },
   smalandsby: { repo: "smalandsby" },
@@ -151,7 +152,7 @@ const miljo = {
   GIT_COMMITTER_NAME: FORFATTARE.namn, GIT_COMMITTER_EMAIL: FORFATTARE.epost,
 };
 const finns = (() => { try { sh(`gh api repos/${ORG}/${oppetNamn} --jq .name`); return true; } catch { return false; } })();
-const meddelande = (rubrik) => `${rubrik}\n\nFrån arbetsrepot ${app.repo} (${head}).\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n`;
+const meddelande = (rubrik) => `${rubrik}\n\nFrån arbetsrepot ${app.repo} (${head}).\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\n`;
 const commit = (dir, rubrik) => execFileSync("git", ["-C", dir, "-c", "commit.gpgsign=false", "commit", "-q", "-F", "-"], { input: meddelande(rubrik), env: miljo });
 
 if (!finns) {
