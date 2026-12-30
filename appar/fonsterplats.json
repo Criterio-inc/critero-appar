@@ -67,7 +67,7 @@
   },
   "krav": [
     "macOS 14 eller senare, på Intel eller Apple-chip",
-    "Lov att styra de appar vars fönster du flyttar, som macOS frågar efter"
+    "Lov att styra de appar vars fönster du vill flytta, i Systeminställningar"
   ],
   "pris": "Gratis",
   "kallkod": {
@@ -96,7 +96,7 @@
   "fragor": [
     {
       "fraga": "Varför behöver appen styra andra appar?",
-      "svar": "macOS låter ingen app flytta andra appars fönster utan lov. Från macOS 27.3 frågar Fönsterplats om en app i taget, första gången du flyttar dess fönster, och den ber aldrig om alla appar. Äldre macOS har bara en behörighet som gäller allt."
+      "svar": "macOS låter ingen app flytta andra appars fönster utan lov. Från macOS 27.3 väljer du själv vilka appar det gäller, och Fönsterplats visar var du lägger till dem. Appen ber aldrig om att få styra alla appar. Äldre macOS har bara en behörighet som gäller allt."
     },
     {
       "fraga": "Varför blir vissa fönster bredare än sin del?",
