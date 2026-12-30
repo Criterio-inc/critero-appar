@@ -60,7 +60,7 @@
   },
   "lankar": {
     "support": "https://github.com/Criterio-inc/fonsterplats/issues",
-    "nedladdning": "https://github.com/Criterio-inc/fonsterplats/releases/download/v0.1.4/Fonsterplats-0.1.4.dmg",
+    "nedladdning": "https://github.com/Criterio-inc/fonsterplats/releases/download/v0.1.5/Fonsterplats-0.1.5.dmg",
     "nedladdningText": "Ladda ned för Mac"
   },
   "release": {
@@ -106,5 +106,5 @@
     }
   ],
   "heroAntal": 1,
-  "version": "0.1.4"
+  "version": "0.1.5"
 }
