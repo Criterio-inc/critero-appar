@@ -4,7 +4,7 @@
   "adress": "https://everfolio.critero.se",
   "rad": "Albumen på vinden förtjänar bättre än att glömmas.",
   "kort": "Fota gamla fotoalbum sida för sida och sök i bildtexterna, även de handskrivna.",
-  "beskrivning": "Everfolio gör gamla fotoalbum sökbara i telefonen. Fota albumsidan som den ligger, så läser appen av bildtexterna, även de handskrivna.",
+  "beskrivning": "Everfolio gör gamla fotoalbum sökbara i telefonen. Fota albumsidan som den ligger och låt en AI läsa av bildtexterna, även de handskrivna.",
   "plattformar": [
     "iPhone"
   ],
@@ -15,11 +15,6 @@
   "ikon": "ikon.png",
   "temafarg": "#ECE5D3",
   "bilder": [
-    {
-      "fil": "01-iphone.webp",
-      "enhet": "iphone",
-      "text": "Fota sidan som den ligger, så hittar appen fotot"
-    },
     {
       "fil": "02-iphone.webp",
       "enhet": "iphone",

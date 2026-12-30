@@ -75,7 +75,7 @@ mark { background: var(--guld); color: inherit; padding: 0 3px; border-radius: 4
 .berattelse__bilder > div:first-child { margin-top: 48px; }
 
 /* Så går det till */
-.sa { padding-block: clamp(72px, 9vw, 104px) clamp(64px, 8vw, 96px); }
+.sa { overflow-x: clip; padding-block: clamp(72px, 9vw, 104px) clamp(64px, 8vw, 96px); }
 .sa__topp { max-width: 720px; margin-bottom: 44px; display: flex; flex-direction: column; gap: 14px; }
 .sa__rad { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
 .sa ol { flex: 1 1 460px; min-width: 0; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
@@ -90,15 +90,32 @@ mark { background: var(--guld); color: inherit; padding: 0 3px; border-radius: 4
 .sa__bild { flex: 1 1 400px; min-width: 0; display: flex; justify-content: center; }
 .sa__bild > div { position: relative; width: min(300px, 80%); padding-block: 36px; }
 .sa__bild > div::before { content: ""; position: absolute; left: -60px; right: -60px; top: 0; bottom: 0; border-radius: 50%; background: radial-gradient(circle, #D9CFB6 0%, rgba(217, 207, 182, 0) 70%); }
-.sa__bild img { position: relative; }
+.sa__bild .telefon { position: relative; display: block; }
 
 /* Funktionsbandet */
 .band { background: var(--gron); color: var(--gron-text); }
-.band ul { list-style: none; margin: 0 auto; padding-block: 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 36px; }
+.band ul { list-style: none; margin: 0 auto; padding-block: 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 48px 36px; }
 .band li { display: flex; flex-direction: column; gap: 10px; }
 .band svg { width: 34px; height: 34px; }
 .band h3 { font-size: 23px; color: var(--papper); }
 .band p { font-size: 16px; line-height: 1.55; color: var(--gron-tyst); }
+
+/* AI-läsningen */
+.lasning { display: flex; flex-wrap: wrap; gap: 48px 72px; align-items: center; padding-top: clamp(72px, 9vw, 104px); }
+.lasning__text { flex: 1 1 500px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+.lasning__text > p:not(.ogon) { font-size: 19px; line-height: 1.65; color: var(--text); }
+.lasning dl { margin: 8px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 24px 36px; }
+.lasning dl > div { padding-top: 18px; border-top: 2px solid var(--gron); }
+.lasning dt { font: 600 22px var(--serif); }
+.lasning dd { margin: 8px 0 0; font-size: 16px; line-height: 1.6; color: var(--tyst); }
+.lasning__bild { flex: 1 1 360px; min-width: 0; margin: 0; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.lasning__bild figcaption { font: 13px var(--mono); color: var(--tyst); }
+.fraga { width: min(100%, 390px); padding: 26px; display: flex; flex-direction: column; gap: 14px; background: var(--papper); border-radius: 24px; box-shadow: 0 24px 50px rgba(31, 29, 23, .18); font-size: 15px; line-height: 1.55; color: var(--text); }
+.fraga__rubrik { font: 600 24px/1.2 var(--serif); color: var(--ink); }
+.fraga__lank { color: var(--gron); }
+.fraga__ja, .fraga__nej { padding: 14px 18px; border-radius: 12px; font-weight: 600; }
+.fraga__ja { background: var(--gron); color: var(--yta); text-align: center; }
+.fraga__nej { margin-top: -4px; border: 1px solid rgba(31, 29, 23, .14); color: var(--ink); }
 
 /* Priset */
 .pris { padding-block: clamp(72px, 9vw, 104px) clamp(64px, 8vw, 96px); }
@@ -192,7 +209,7 @@ mark { background: var(--guld); color: inherit; padding: 0 3px; border-radius: 4
     <div class="hero__text">
       <p class="ogon">För iPhone · Görs i Sverige</p>
       <h1 id="hero-rubrik">Albumen på vinden förtjänar bättre än att <em>glömmas</em>.</h1>
-      <p class="hero__ingress">Fota albumsidan som den ligger. Everfolio rätar upp bilden, lägger sidan i rätt bok och läser av bildtexterna. Om tjugo år hittar du fortfarande ”mormor vid bryggan” på några sekunder.</p>
+      <p class="hero__ingress">Fota albumsidan som den ligger. Everfolio rätar upp bilden, lägger sidan i rätt bok och kan läsa av bildtexterna, även de handskrivna. Om tjugo år hittar du fortfarande ”mormor vid bryggan” på några sekunder.</p>
       <div class="knapprad">
         <a class="knapp knapp--mork" href="{{lankar.appStore}}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.7.9-.8 0-2-.9-3.3-.8-1.7 0-3.2 1-4.1 2.5-1.8 3-.5 7.5 1.2 10 .8 1.2 1.8 2.6 3.1 2.5 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.4-1-2.4-4.2zM14 5.2c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Ladda ned i App Store</a>
         <a class="knapp knapp--ljus" href="#sa">Se hur det går till</a>
@@ -220,7 +237,7 @@ mark { background: var(--guld); color: inherit; padding: 0 3px; border-radius: 4
         <p class="ogon">Mer än en mapp i kamerarullen</p>
         <h2 class="ev-h2" id="berattelse-rubrik">Det viktigaste står under fotot.</h2>
         <p>Någon skrev en gång med blyerts under bilden vem som var med och vilket år det var. Den raden är det som gör ett foto till ett minne, och den försvinner när albumet bara fotas av.</p>
-        <p>Everfolio läser av bildtexterna ordagrant, även handskrivna, och ger varje sida en egen beskrivning. Sök på det som står skrivet, eller beskriv minnet med dina egna ord.</p>
+        <p>Everfolio låter en AI skriva av bildtexterna ord för ord och ge varje sida en egen beskrivning. Sök på det som står skrivet, eller beskriv minnet med dina egna ord. Tolkar den en bokstav fel rättar du det själv.</p>
         <p class="sokord" aria-label="Exempel på sökningar"><span>mormor vid bryggan</span><span>sommaren i Bohuslän 1987</span><span class="vald">badar</span></p>
       </div>
       <div class="berattelse__bilder">
@@ -238,13 +255,32 @@ mark { background: var(--guld); color: inherit; padding: 0 3px; border-radius: 4
     <div class="sa__rad">
       <ol>
         <li><button type="button" class="steg" aria-pressed="true" data-steg="0"><span class="steg__nr">1</span><span class="steg__text"><strong>Fota sidan</strong><span>Lägg albumet på bordet och fota hela sidan. Fotona får sitta kvar, och det går lika bra att hämta en bild ur biblioteket.</span></span></button></li>
-        <li><button type="button" class="steg" aria-pressed="false" data-steg="1"><span class="steg__nr">2</span><span class="steg__text"><strong>Sidan hamnar i boken</strong><span>Everfolio rätar upp bilden och lägger sidan på sin plats, uppslag för uppslag, med bildtexten avläst.</span></span></button></li>
+        <li><button type="button" class="steg" aria-pressed="false" data-steg="1"><span class="steg__nr">2</span><span class="steg__text"><strong>Sidan hamnar i boken</strong><span>Dra i hörnen om sidan ligger snett, så rätar Everfolio upp bilden. Sidan får sin plats i boken, uppslag för uppslag.</span></span></button></li>
         <li><button type="button" class="steg" aria-pressed="false" data-steg="2"><span class="steg__nr">3</span><span class="steg__text"><strong>Boken ställs på hyllan</strong><span>Varje album blir en bok med egen akvarellpärm. Hyllan växer i takt med att du skannar.</span></span></button></li>
-        <li><button type="button" class="steg" aria-pressed="false" data-steg="3"><span class="steg__nr">4</span><span class="steg__text"><strong>Bläddra och sök</strong><span>Bläddra som i originalet, eller sök på ett namn, ett år eller ett minne du bara minns ungefär.</span></span></button></li>
+        <li><button type="button" class="steg" aria-pressed="false" data-steg="3"><span class="steg__nr">4</span><span class="steg__text"><strong>Bläddra och sök</strong><span>Bläddra som i originalet och tryck på en sida för att se den i helskärm. Eller sök på ett namn, ett år eller ett minne du bara minns ungefär.</span></span></button></li>
       </ol>
       <div class="sa__bild">
         <div>
-          <img class="telefon" data-stegbild="0" src="bild:01-iphone.webp" sizes="300px" alt="Kameran i Everfolio med en ram runt albumsidan" loading="lazy">
+          <svg class="telefon" data-stegbild="0" viewBox="0 0 600 1299" preserveAspectRatio="xMidYMid slice" role="img" aria-label="En albumsida på ett bord, sedd genom telefonens kamera">
+            <rect width="600" height="1299" fill="#8C6A48"/>
+            <path d="M0 210h600M0 520h600M0 840h600M0 1130h600" stroke="#775839" stroke-width="5"/>
+            <path d="M0 90c180 26 380-22 600 8M0 372c220-30 360 26 600-6M0 690c170 22 420-26 600 4M0 990c240-24 330 22 600-4" stroke="#7F5F3F" stroke-width="3" fill="none"/>
+            <g transform="rotate(-3 300 600)">
+              <rect x="62" y="282" width="484" height="650" rx="6" fill="#1F1D17" opacity=".28"/>
+              <rect x="54" y="268" width="484" height="650" rx="6" fill="#D3C7A3"/>
+              <path d="M84 268v650" stroke="#B9AC86" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round"/>
+              <g transform="rotate(7 310 480)">
+                <rect x="138" y="334" width="344" height="270" fill="#FBF8F0"/>
+                <rect x="156" y="352" width="308" height="216" fill="#8FAFC4"/>
+                <circle cx="226" cy="416" r="28" fill="#F2D27A"/>
+                <path d="M156 520l92-74 70 54 62-40 84 62v46H156z" fill="#5F7C52"/>
+              </g>
+              <text x="136" y="722" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="32" fill="#3A3427">Sommaren vid sjön 1998</text>
+              <text x="136" y="766" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="26" fill="#3A3427">Karin och Erik badar</text>
+            </g>
+            <g transform="rotate(-24 430 1010)"><path d="M300 1000h250v22H300z" fill="#B04A3E"/><path d="M300 1000l-42 11 42 11z" fill="#EAD9B4"/><path d="M272 1007l-14 4 14 4z" fill="#1F1D17"/></g>
+            <circle cx="300" cy="1186" r="54" fill="none" stroke="#FBF8F0" stroke-width="8"/><circle cx="300" cy="1186" r="40" fill="#FBF8F0"/>
+          </svg>
           <img class="telefon" data-stegbild="1" src="bild:03-iphone.webp" sizes="300px" alt="Albumet Semestern 1998 med skannade sidor" loading="lazy" hidden>
           <img class="telefon" data-stegbild="2" src="bild:02-iphone.webp" sizes="300px" alt="Hyllan med albumet 1998" loading="lazy" hidden>
           <img class="telefon" data-stegbild="3" src="bild:04-iphone.webp" sizes="300px" alt="Ett uppslag i boken med sidnummer" loading="lazy" hidden>
@@ -256,10 +292,36 @@ mark { background: var(--guld); color: inherit; padding: 0 3px; border-radius: 4
   <section class="band" aria-label="Det här gör Everfolio">
     <ul class="inre">
       <li><svg viewBox="0 0 24 24" fill="none" stroke="#F1D3A6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg><h3>Rätar upp sneda sidor</h3><p>Justera hörnen med fingret om något hamnat snett. Resten sköter appen.</p></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="#F1D3A6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><h3>Läser handskrift</h3><p>Bildtexter och handskrivna rader blir text du kan söka i.</p></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="#F1D3A6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><h3>Läser handskrift</h3><p>Säger du ja till avläsningen blir bildtexter och handskrivna rader text du kan söka i.</p></li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="#F1D3A6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg><h3>Bläddra som förr</h3><p>Uppslag och sidnummer i samma ordning som i originalet.</p></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="#F1D3A6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.4 2.6a2 2 0 0 1 3 3L12 15l-4 1 1-4zM9.1 17.4C7.6 20 4 21 2 21c0-2 1-5.6 3.6-7.1"/></svg><h3>Egna akvarellpärmar</h3><p>Varje album blir en bok på hyllan, med en pärm som är målad just för den.</p></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="#F1D3A6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.4 2.6a2 2 0 0 1 3 3L12 15l-4 1 1-4zM9.1 17.4C7.6 20 4 21 2 21c0-2 1-5.6 3.6-7.1"/></svg><h3>Egna akvarellpärmar</h3><p>Varje album blir en bok på hyllan. Du väljer pärm bland 121 motiv.</p></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="#F1D3A6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg><h3>Zooma in på fotona</h3><p>Tryck på en sida så fyller den skärmen. Dra isär fingrarna och se vem det är som kisar mot solen.</p></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="#F1D3A6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4z"/></svg><h3>Rätta det som blev fel</h3><p>Ändra rubrik, datum och avläst text, flytta sidan till ett annat album eller radera den.</p></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="#F1D3A6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg><h3>Spara albumet som PDF</h3><p>Hela albumet i en fil, med bilder och texter. Skicka den till syskonen eller behåll den som egen kopia.</p></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="#F1D3A6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13"/></svg><h3>Dela en sida</h3><p>Skicka en enstaka sida till den som också var med den sommaren.</p></li>
     </ul>
+  </section>
+
+  <section class="lasning inre" id="lasning" aria-labelledby="lasning-rubrik">
+    <div class="lasning__text">
+      <p class="ogon">Handskriften läses av en AI</p>
+      <h2 class="ev-h2" id="lasning-rubrik">Du bestämmer om den får läsa.</h2>
+      <p>För att tyda farmors handstil måste AI:n få se sidan. Därför frågar Everfolio innan den första sidan läses av, och talar om vilka företag som får bilden. Du kan ändra dig när du vill, under Hushåll i appen.</p>
+      <dl>
+        <div><dt>Säger du ja</dt><dd>Bilden av sidan skickas till Anthropic, som skriver av texten och beskriver fotona, och till Voyage AI, som gör sidan sökbar. Voyage AI får också det du skriver i sökrutan. Båda företagen finns i USA.</dd></div>
+        <div><dt>Säger du nej</dt><dd>Sidorna sparas ändå, utan att någon AI ser dem. Du bläddrar, zoomar och delar som vanligt, och hittar sidorna på rubriken och på text du skriver själv.</dd></div>
+      </dl>
+    </div>
+    <figure class="lasning__bild">
+      <div class="fraga">
+        <p class="fraga__rubrik">Ska en AI läsa av sidorna?</p>
+        <p>Då går handskriften och det som syns på fotona att söka på. Bilden av sidan skickas till två företag: Anthropic, som läser av den, och Voyage AI, som gör den sökbar. Säger du nej sparas sidorna ändå, och du kan ändra dig i Hushåll.</p>
+        <p class="fraga__lank">Läs mer i integritetspolicyn</p>
+        <p class="fraga__ja">Ja, läs av sidorna</p>
+        <p class="fraga__nej">Nej, spara utan avläsning</p>
+      </div>
+      <figcaption>Så ställer appen frågan</figcaption>
+    </figure>
   </section>
 
   <section class="pris inre" id="pris" aria-labelledby="pris-rubrik">
@@ -308,12 +370,12 @@ mark { background: var(--guld); color: inherit; padding: 0 3px; border-radius: 4
       <div class="tryggt__text">
         <p class="ogon">Tryggt att lämna över</p>
         <h2 id="tryggt-rubrik">Görs i Sverige. Albumen lagras i Stockholm.</h2>
-        <p>Du lämnar över något som inte går att ersätta, så det ska vara enkelt att veta var det tar vägen. Villkoren och integritetspolicyn finns på svenska.</p>
+        <p>Du lämnar över något som inte går att ersätta, så det ska vara enkelt att veta var det tar vägen. Bara om du har sagt ja till avläsningen skickas sidorna också till de två AI-företagen i USA. Villkoren och integritetspolicyn finns på svenska.</p>
         <p class="tryggt__lankar"><a href="{{lankar.integritet}}">Integritetspolicy</a><a href="{{lankar.villkor}}">Användarvillkor</a></p>
       </div>
       <ul>
         <li><span><svg viewBox="0 0 24 24" fill="none" stroke="#F7F3E8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg></span><div><h3>Inget försvinner om du slutar betala</h3><p>Arkivet blir ett bibliotek att bläddra och söka i tills du öppnar hyllan igen.</p></div></li>
-        <li><span><svg viewBox="0 0 24 24" fill="none" stroke="#F7F3E8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></span><div><h3>Du bestämmer över kontot</h3><p>Raderar du kontot i appen försvinner albumen och alla skannade sidor för gott.</p></div></li>
+        <li><span><svg viewBox="0 0 24 24" fill="none" stroke="#F7F3E8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></span><div><h3>Du kan radera allt själv</h3><p>En sida, ett album eller hela kontot, direkt i appen. Raderar du kontot försvinner alla album och sidor för gott.</p></div></li>
         <li><span><svg viewBox="0 0 24 24" fill="none" stroke="#F7F3E8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><div><h3>Originalen stannar hemma</h3><p>Du fotar sidan som den ligger. Inga foton behöver lossas eller skickas iväg.</p></div></li>
       </ul>
     </div>
@@ -323,10 +385,12 @@ mark { background: var(--guld); color: inherit; padding: 0 3px; border-radius: 4
     <h2 id="fragor-rubrik">Vanliga frågor</h2>
     <div class="fragor__lista">
       <details open><summary>Måste jag ta ut fotona ur albumet?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Nej. Du fotar sidan som den ligger, och Everfolio rätar upp bilden. Det går också bra att hämta en bild du redan har i biblioteket.</p></details>
-      <details><summary>Klarar den handskrivna bildtexter?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Ja. Bildtexterna läses av ordagrant, även de som är skrivna för hand, och varje sida får en beskrivning. Det är därför du kan söka i albumen.</p></details>
+      <details><summary>Klarar den handskrivna bildtexter?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Ja, om du låter AI:n läsa av sidorna. Den skriver av texten ord för ord och ger varje sida en beskrivning. Svårläst handstil kan bli fel, och då rättar du texten själv.</p></details>
+      <details><summary>Kan jag ändra eller ta bort en sida?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Ja. Öppna sidan och tryck på pennan. Där rättar du rubriken, datumet och texten, flyttar sidan till ett annat album eller raderar den.</p></details>
+      <details><summary>Kan jag få ut mina album igen?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Ja. Varje album går att spara som PDF, med både bilderna och texterna.</p></details>
       <details><summary>Vad händer om jag slutar prenumerera?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Ingenting raderas. Arkivet blir ett bibliotek som du kan bläddra och söka i, och du kan öppna hyllan igen när du vill skanna mer.</p></details>
       <details><summary>Hur många sidor får plats?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Sextio sidor är gratis. Med arkivet ingår första albumet, och varje albumplats du köper till rymmer 80 sidor.</p></details>
-      <details><summary>Var lagras bilderna?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>I Stockholm. Everfolio görs i Sverige av Critero Consulting AB.</p></details>
+      <details><summary>Var lagras bilderna?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>I Stockholm. Har du sagt ja till avläsningen skickas bilden av sidan också till Anthropic och Voyage AI i USA. Everfolio görs i Sverige av Critero Consulting AB.</p></details>
       <details><summary>Vilka telefoner fungerar?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>iPhone med iOS 15.1 eller senare.</p></details>
     </div>
   </section>
