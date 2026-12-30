@@ -48,7 +48,7 @@
       },
       {
         "titel": "Batteri, Claude och Codex",
-        "text": "Ringarna visar hur mycket som är kvar, och blir orange när det börjar ta slut. Siffrorna för Claude och Codex kommer från appen CodexIsland, som du installerar separat.",
+        "text": "Ringarna visar hur mycket som är kvar och hur länge det dröjer till nästa period. De blir orange när det börjar ta slut.",
         "ikon": "gauge"
       },
       {
@@ -60,7 +60,7 @@
   },
   "integritet": {
     "rubrik": "Dina uppgifter",
-    "text": "Hyllan har ingen server och gör inga nätanrop. Kalendern läses bara om du ger lov, och mötena sparas inte. Det enda som sparas är dina inställningar och mapparna med alias, och de stannar på din Mac.",
+    "text": "Hyllan har ingen server och gör inga egna nätanrop. Har du Claude Code eller Codex på datorn frågar Hyllan dem hur mycket som är kvar, och de hämtar siffran över nätet med din vanliga inloggning. Hyllan ser aldrig inloggningen. Kalendern läses bara om du ger lov, och mötena sparas inte. Det som sparas är dina inställningar, de senaste siffrorna och mapparna med alias, och allt stannar på din Mac.",
     "lista": []
   },
   "lankar": {
@@ -74,7 +74,7 @@
   },
   "krav": [
     "macOS 14 eller senare, på Intel eller Apple-chip",
-    "CodexIsland, om du vill se vad som är kvar av Claude och Codex"
+    "Claude Code eller Codex, om du vill se vad som är kvar där. Codex följer med ChatGPT-appen för Mac"
   ],
   "pris": "Gratis",
   "kallkod": {
@@ -117,7 +117,7 @@
     },
     {
       "fraga": "Var kommer siffrorna för Claude och Codex ifrån?",
-      "svar": "Från CodexIsland, en fristående app som sparar dem på din Mac. Hyllan läser det som redan finns där och loggar inte in någonstans. Har du inte CodexIsland visas inga ringar för Claude och Codex."
+      "svar": "Från tjänsternas egna program på din Mac, Claude Code och Codex. Hyllan frågar dem en gång i kvarten, och det drar inget från ditt abonnemang. Saknas ett av programmen, eller är du inte inloggad i det, visas ingen ring för den tjänsten."
     }
   ],
   "heroAntal": 1,
