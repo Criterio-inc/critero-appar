@@ -65,7 +65,7 @@
   },
   "lankar": {
     "support": "https://github.com/Criterio-inc/hyllan-open/issues",
-    "nedladdning": "https://github.com/Criterio-inc/hyllan-open/releases/download/v0.8.0/Hyllan-0.8.0.dmg",
+    "nedladdning": "https://github.com/Criterio-inc/hyllan-open/releases/download/v0.8.1/Hyllan-0.8.1.dmg",
     "nedladdningText": "Ladda ned för Mac"
   },
   "release": {
@@ -121,5 +121,5 @@
     }
   ],
   "heroAntal": 1,
-  "version": "0.8.0"
+  "version": "0.8.1"
 }
