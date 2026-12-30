@@ -59,7 +59,9 @@
     "lista": []
   },
   "lankar": {
-    "support": "https://github.com/Criterio-inc/fonsterplats/issues"
+    "support": "https://github.com/Criterio-inc/fonsterplats/issues",
+    "nedladdning": "https://github.com/Criterio-inc/fonsterplats/releases/download/v0.1.4/Fonsterplats-0.1.4.dmg",
+    "nedladdningText": "Ladda ned för Mac"
   },
   "release": {
     "repo": "Criterio-inc/fonsterplats",
@@ -103,5 +105,6 @@
       "svar": "En del appar har en minsta storlek på sina fönster. Då behåller fönstret den, men det sticker aldrig ut utanför skärmen."
     }
   ],
-  "heroAntal": 1
+  "heroAntal": 1,
+  "version": "0.1.4"
 }
