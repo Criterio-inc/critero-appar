@@ -37,6 +37,11 @@
         "ikon": "keyboard"
       },
       {
+        "titel": "Skrivbordet med ett klick",
+        "text": "Klicka på det gröna mellan cirklarna. Fönstren åker åt sidan och mönstret tonar bort, så att du når det som ligger på skrivbordet. Klicka på bakgrundsbilden för att få tillbaka allt.",
+        "ikon": "cursor-click"
+      },
+      {
         "titel": "Nästa möte",
         "text": "Om du ger Hyllan lov att läsa kalendern står dagens nästa möte under datumet.",
         "ikon": "calendar-blank"
@@ -104,7 +109,7 @@
   "fragor": [
     {
       "fraga": "Vad händer med ikonerna på mitt skrivbord?",
-      "svar": "De ligger kvar, men Hyllan täcker dem och bakgrundsbilden. Cirkeln Skrivbordet öppnar mappen i Finder. Hyllan frågar första gången om den ska ligga på skrivbordet, och du kan slå av det i menyraden när du vill."
+      "svar": "De ligger kvar, men Hyllan täcker dem och bakgrundsbilden. Klicka på det gröna mellan cirklarna så kommer de fram, eller öppna mappen i Finder med cirkeln Skrivbordet. Hyllan frågar första gången om den ska ligga på skrivbordet, och du kan slå av det i menyraden när du vill."
     },
     {
       "fraga": "Måste Hyllan ligga på skrivbordet?",
