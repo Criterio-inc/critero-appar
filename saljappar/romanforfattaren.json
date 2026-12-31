@@ -2,9 +2,9 @@
   "slug": "romanforfattaren",
   "namn": "Romanförfattaren",
   "adress": "https://romanforfattaren.critero.se",
-  "rad": "Skrivstöd på svenska för dig som skriver roman.",
-  "kort": "Ett eget hem för din roman, med kapitel, karaktärer och miljöer, och en AI som bollplank.",
-  "beskrivning": "Romanförfattaren är skrivstöd på svenska för dig som skriver roman: ordning på kapitel, karaktärer och miljöer, och en AI som bollplank när du behöver det.",
+  "rad": "Få ordning på romanen du redan har börjat på.",
+  "kort": "Kapitel, karaktärer och research samlade bredvid texten, och en AI som är med när du ber om det.",
+  "beskrivning": "Romanförfattaren är ett skrivverktyg på svenska. Ta med manuset du redan har börjat på och samla kapitel, karaktärer, miljöer och research bredvid texten. AI:n är med när du ber om det.",
   "plattformar": [
     "Webb"
   ],
@@ -18,7 +18,32 @@
     {
       "fil": "01-webb.webp",
       "enhet": "webb",
-      "text": "Skrivvyn med demoboken Skuggor över Västerhavet"
+      "text": "Skrivvyn med demoboken Skuggor över Västerhavet och listan med karaktärer"
+    },
+    {
+      "fil": "02-karaktarer.webp",
+      "enhet": "annat",
+      "text": "Karaktärerna i demoboken"
+    },
+    {
+      "fil": "03-miljoer.webp",
+      "enhet": "annat",
+      "text": "Miljöerna i demoboken"
+    },
+    {
+      "fil": "04-tradar.webp",
+      "enhet": "annat",
+      "text": "Handlingstrådarna i demoboken"
+    },
+    {
+      "fil": "05-research.webp",
+      "enhet": "annat",
+      "text": "Research i demoboken"
+    },
+    {
+      "fil": "06-rost.webp",
+      "enhet": "annat",
+      "text": "Berättarrösten i demoboken"
     }
   ],
   "lankar": {
