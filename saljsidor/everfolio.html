@@ -62,8 +62,39 @@ h1 em { font-style: italic; color: var(--rod); }
 .sokkort p { font-size: clamp(11.5px, 2.7cqi, 14px); line-height: 1.4; color: var(--text); }
 mark { background: var(--guld); color: inherit; padding: 0 3px; border-radius: 4px; }
 
-/* Berättelsen */
+/* Filmen */
 .yta { background: var(--yta); }
+.film { display: flex; flex-wrap: wrap; gap: 40px 72px; align-items: center; padding-block: clamp(56px, 7vw, 88px); }
+.film__text { flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+.film__text > p:not(.ogon) { font-size: 19px; line-height: 1.65; color: var(--text); }
+.film__ruta { flex: 1 1 440px; min-width: 0; max-width: 600px; margin-inline: auto; position: relative; aspect-ratio: 1; border-radius: 28px; overflow: hidden; background: var(--papper); box-shadow: 0 24px 50px rgba(31, 29, 23, .20); }
+.film__ruta video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.film__spela { position: absolute; inset: 0; width: 100%; border: none; padding: 0; background: transparent; cursor: pointer; border-radius: 28px; }
+.film__spela span { position: absolute; left: 24px; bottom: 24px; display: inline-flex; gap: 12px; align-items: center; min-height: 56px; padding: 0 24px 0 18px; border-radius: 999px; background: var(--yta); color: var(--ink); font: 600 17px var(--sans); box-shadow: 0 12px 28px rgba(31, 29, 23, .30); }
+.film__spela svg { width: 26px; height: 26px; color: var(--gron); }
+.film__spela:focus-visible { outline: 4px solid var(--gron); outline-offset: -8px; }
+
+/* Familjen */
+.familj { display: flex; flex-wrap: wrap; gap: 48px 72px; align-items: center; padding-block: clamp(64px, 8vw, 96px); }
+.familj__text { flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+.familj__text > p:not(.ogon) { font-size: 19px; line-height: 1.65; color: var(--text); }
+.familj__bild { flex: 1 1 380px; min-width: 0; margin: 0; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.familj__bild figcaption { font: 13px var(--mono); color: var(--tyst); }
+.chatt { width: min(100%, 430px); padding: 0 20px 26px; display: flex; flex-direction: column; gap: 12px; background: var(--papper); border-radius: 28px; box-shadow: 0 24px 50px rgba(31, 29, 23, .18); overflow: hidden; }
+.chatt__topp { display: flex; gap: 12px; align-items: center; justify-content: center; margin: 0 -20px 6px; padding: 16px 20px; background: #FFFFFF; border-bottom: 1px solid rgba(31, 29, 23, .10); font-weight: 600; font-size: 18px; }
+.chatt__vem { flex-shrink: 0; display: inline-flex; width: 36px; height: 36px; border-radius: 50%; align-items: center; justify-content: center; color: #FFFFFF; font: 600 16px var(--sans); }
+.chatt__vem--k { background: #A9523A; } .chatt__vem--e { background: #4C6E8A; }
+.chatt__topp .chatt__vem { width: 32px; height: 32px; font-size: 14px; border: 2px solid #FFFFFF; } .chatt__topp .chatt__vem + .chatt__vem { margin-left: -20px; }
+.chatt__pdf { align-self: flex-end; width: min(100%, 330px); display: flex; gap: 20px; align-items: center; padding: 16px 18px; border-radius: 22px; background: var(--gron); color: var(--papper); }
+.chatt__sida { flex-shrink: 0; width: 104px; padding: 7px 7px 9px; background: #F3ECD9; border-radius: 3px; box-shadow: 5px 3px 0 -1px #DED4BA, 0 4px 12px rgba(0, 0, 0, .25); transform: rotate(-2deg); }
+.chatt__sida img { width: 100%; border: 3px solid #FFFDF7; }
+.chatt__sida small { display: block; margin-top: 6px; font: italic 10px/1.3 var(--serif); color: #3A3427; }
+.chatt__pdf strong { display: block; font: 600 23px/1.15 var(--serif); }
+.chatt__pdf > div:last-child span { display: block; margin-top: 6px; font-size: 15px; color: var(--gron-text); }
+.chatt__svar { display: flex; gap: 10px; align-items: center; }
+.chatt__svar p { padding: 11px 18px; border-radius: 20px; background: #E9E4D6; font-size: 17px; font-weight: 500; }
+
+/* Berättelsen */
 .berattelse { display: flex; flex-wrap: wrap; gap: 56px 72px; align-items: center; padding-block: clamp(64px, 8vw, 96px); }
 .berattelse__text { flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
 .berattelse__text > p:not(.ogon) { font-size: 19px; line-height: 1.65; color: var(--text); }
@@ -197,6 +228,7 @@ mark { background: var(--guld); color: inherit; padding: 0 3px; border-radius: 4
 <header class="sh inre">
   <a class="sh__logga" href="#innehall"><img src="ikon" sizes="44px" width="44" height="44" alt=""><span>Everfolio</span></a>
   <nav aria-label="Sidans delar">
+    <a href="#familj">Dela med familjen</a>
     <a href="#sa">Så går det till</a>
     <a href="#pris">Priset</a>
     <a href="#fragor">Frågor</a>
@@ -209,10 +241,10 @@ mark { background: var(--guld); color: inherit; padding: 0 3px; border-radius: 4
     <div class="hero__text">
       <p class="ogon">För iPhone · Görs i Sverige</p>
       <h1 id="hero-rubrik">Albumen på vinden förtjänar bättre än att <em>glömmas</em>.</h1>
-      <p class="hero__ingress">Fota albumsidan som den ligger. Everfolio rätar upp bilden, lägger sidan i rätt bok och kan läsa av bildtexterna, även de handskrivna. Om tjugo år hittar du fortfarande ”mormor vid bryggan” på några sekunder.</p>
+      <p class="hero__ingress">Fota albumsidan som den ligger, så lägger Everfolio den i rätt bok. Sedan kan du skicka hela albumet till familjen och söka på det som står under fotona, även när det är skrivet för hand.</p>
       <div class="knapprad">
         <a class="knapp knapp--mork" href="{{lankar.appStore}}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.7.9-.8 0-2-.9-3.3-.8-1.7 0-3.2 1-4.1 2.5-1.8 3-.5 7.5 1.2 10 .8 1.2 1.8 2.6 3.1 2.5 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.4-1-2.4-4.2zM14 5.2c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Ladda ned i App Store</a>
-        <a class="knapp knapp--ljus" href="#sa">Se hur det går till</a>
+        <a class="knapp knapp--ljus" href="#film">Se filmen</a>
       </div>
       <p class="hero__fakta">60 sidor gratis · Sedan 199 kr om året · Lagras i Stockholm</p>
     </div>
@@ -228,6 +260,43 @@ mark { background: var(--guld); color: inherit; padding: 0 3px; border-radius: 4
         <span class="sokkort__falt"><svg viewBox="0 0 24 24" fill="none" stroke="#615C4D" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>badar<small>1 träff</small></span>
         <p>”Sommaren vid sjön 1998, Karin och Erik <mark>badar</mark>”</p>
       </div>
+    </div>
+  </section>
+
+  <section class="yta" id="film" aria-labelledby="film-rubrik">
+    <div class="film inre">
+      <div class="film__text">
+        <p class="ogon">Filmen</p>
+        <h2 class="ev-h2" id="film-rubrik">Vem minns nu var det var?</h2>
+        <p>Någon skrev några ord under ett foto. Sedan hamnade albumet på vinden, bland alla de andra. Se hur det kommer fram igen och når hela familjen.</p>
+      </div>
+      <div class="film__ruta">
+        <video controls playsinline preload="none" width="960" height="960" poster="/assets/everfolio/film.webp" src="/assets/everfolio/film.mp4" aria-label="Film om Everfolio, 42 sekunder. Det berättaren säger står också som text i bilden." data-film></video>
+        <button type="button" class="film__spela" data-spela hidden><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.9l12-7.4a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.6z"/></svg>Spela filmen, 42 sekunder</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="familj" aria-labelledby="familj-rubrik">
+    <div class="familj inre">
+      <div class="familj__text">
+        <p class="ogon">Dela med familjen</p>
+        <h2 class="ev-h2" id="familj-rubrik">Albumet stannar hemma, men alla får se det.</h2>
+        <p>Många fotoalbum finns bara i ett enda exemplar, hemma hos en i släkten. De andra får se det när de är på besök, om någon kommer ihåg att ta fram det.</p>
+        <p>Med Everfolio skickar du hela albumet som en PDF, med bilderna och texterna, så får syskon, barn och barnbarn varsitt exemplar. Eller skicka en enda sida till den som också var med den sommaren. Den som får albumet behöver inte ha appen.</p>
+      </div>
+      <figure class="familj__bild">
+        <div class="chatt">
+          <p class="chatt__topp"><span class="chatt__vem chatt__vem--k" aria-hidden="true">K</span><span class="chatt__vem chatt__vem--e" aria-hidden="true">E</span>Familjen</p>
+          <div class="chatt__pdf">
+            <div class="chatt__sida" aria-hidden="true"><img src="/assets/everfolio/foto.webp" width="360" height="255" alt="" loading="lazy"><small>Sommaren vid sjön 1998, Karin och Erik badar</small></div>
+            <div><strong>Semestern 1998</strong><span>Album som PDF</span></div>
+          </div>
+          <div class="chatt__svar"><span class="chatt__vem chatt__vem--k" aria-hidden="true">K</span><p><span class="dold">Karin: </span>Där är ju jag och Erik!</p></div>
+          <div class="chatt__svar"><span class="chatt__vem chatt__vem--e" aria-hidden="true">E</span><p><span class="dold">Erik: </span>Den bryggan minns jag!</p></div>
+        </div>
+        <figcaption>Så kan det se ut i familjens chatt</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -385,6 +454,7 @@ mark { background: var(--guld); color: inherit; padding: 0 3px; border-radius: 4
     <h2 id="fragor-rubrik">Vanliga frågor</h2>
     <div class="fragor__lista">
       <details open><summary>Måste jag ta ut fotona ur albumet?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Nej. Du fotar sidan som den ligger, och Everfolio rätar upp bilden. Det går också bra att hämta en bild du redan har i biblioteket.</p></details>
+      <details><summary>Kan hela familjen se albumen?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Ja. Du skickar albumet som PDF eller en sida som bild, precis som du skickar andra filer från telefonen, och de andra behöver inte ha appen. Den som själv har Everfolio har en egen hylla, så flera kan inte öppna samma album i appen.</p></details>
       <details><summary>Klarar den handskrivna bildtexter?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Ja, om du låter AI:n läsa av sidorna. Den skriver av texten ord för ord och ger varje sida en beskrivning. Svårläst handstil kan bli fel, och då rättar du texten själv.</p></details>
       <details><summary>Kan jag ändra eller ta bort en sida?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Ja. Öppna sidan och tryck på pennan. Där rättar du rubriken, datumet och texten, flyttar sidan till ett annat album eller raderar den.</p></details>
       <details><summary>Kan jag få ut mina album igen?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Ja. Varje album går att spara som PDF, med både bilderna och texterna.</p></details>
@@ -427,6 +497,15 @@ mark { background: var(--guld); color: inherit; padding: 0 3px; border-radius: 4
     for (const k of steg) k.setAttribute("aria-pressed", String(k === knapp));
     for (const b of bilder) b.hidden = b.dataset.stegbild !== knapp.dataset.steg;
   });
+  // Filmen: en stor startknapp i sidans stil. Utan skript finns webbläsarens egna knappar.
+  const film = document.querySelector("[data-film]");
+  const spela = document.querySelector("[data-spela]");
+  if (film && spela) {
+    film.controls = false;
+    spela.hidden = false;
+    spela.addEventListener("click", () => { spela.hidden = true; film.controls = true; film.focus(); film.play().catch(() => {}); });
+    film.addEventListener("ended", () => { film.controls = false; film.load(); spela.hidden = false; });
+  }
   // Räknaren: arkivet 199 kr med första albumet, varje album till 99 kr en gång.
   const raknare = document.querySelector("[data-raknare]");
   if (!raknare) return;

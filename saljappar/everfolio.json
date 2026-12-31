@@ -3,8 +3,8 @@
   "namn": "Everfolio",
   "adress": "https://everfolio.critero.se",
   "rad": "Albumen på vinden förtjänar bättre än att glömmas.",
-  "kort": "Fota gamla fotoalbum sida för sida och sök i bildtexterna, även de handskrivna.",
-  "beskrivning": "Everfolio gör gamla fotoalbum sökbara i telefonen. Fota albumsidan som den ligger och låt en AI läsa av bildtexterna, även de handskrivna.",
+  "kort": "Fota gamla fotoalbum sida för sida, skicka dem till familjen och sök i bildtexterna, även de handskrivna.",
+  "beskrivning": "Inga fotoalbum ska behöva bli liggande på vinden. Fota dem med telefonen, skicka hela albumet till familjen och sök i bildtexterna, även de handskrivna.",
   "plattformar": [
     "iPhone"
   ],
