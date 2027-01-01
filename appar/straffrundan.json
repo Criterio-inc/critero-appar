@@ -2,8 +2,8 @@
   "slug": "straffrundan",
   "namn": "Straffrundan",
   "ordning": 2.5,
-  "rad": "Ett stickat skidskyttespel där pulsen är din värsta motståndare.",
-  "kort": "Stickat skidskytte på elva banor. Spara på krafterna, sikta lugnt och bomma helst inte.",
+  "rad": "Ett indiespel om skidskytte med en twist av nordisk hemslöjd.",
+  "kort": "Ett indiespel med en twist av nordisk hemslöjd. Skidskytte på elva banor, med stickade åkare och stigande puls.",
   "plattformar": [
     "Webb"
   ],
@@ -15,7 +15,8 @@
   "ikon": "ikon.png",
   "accent": "#8F3A2A",
   "ingress": [
-    "Du är Ellen Ölberg, stickad i ull och redo för start. Tre varv, två skytten och tjugonio andra åkare som också vill vinna. Det går bra tills pulsen är 180 och siktet börjar gunga.",
+    "Straffrundan är ett indiespel om skidskytte med en twist av nordisk hemslöjd. Åkarna är stickade, granarna är av filt och snön är bomull. Konkurrensen är hård ändå.",
+    "Du är Ellen Ölberg och redo för start. Tre varv, två skytten och tjugonio andra åkare som också vill vinna. Det går bra tills pulsen är 180 och siktet börjar gunga.",
     "Ta i uppför, vila nedför och lägg dig i rygg på någon när du kan. Kör du för hårt fylls benen med mjölksyra, och den följer med in på skjutvallen. Varje bom kostar en straffrunda.",
     "Spelet går att spela direkt i webbläsaren, på svenska och engelska. En app för iPhone och iPad är på väg till App Store."
   ],
@@ -124,7 +125,7 @@
     ]
   },
   "version": "1.0.0",
-  "beskrivning": "Straffrundan är ett stickat skidskyttespel med elva banor från Östersund till Antholz. Håll koll på pulsen, sikta lugnt och försök att inte bomma. Spela gratis i webbläsaren.",
+  "beskrivning": "Straffrundan är ett indiespel om skidskytte med en twist av nordisk hemslöjd. Elva banor från Östersund till Antholz och en puls som måste ner innan du siktar. Spela gratis i webbläsaren.",
   "heroAntal": 1,
   "fragor": [
     {
