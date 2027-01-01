@@ -19,7 +19,7 @@
   ],
   "headers": [
     {
-      "source": "/:slug/spela/:fil*",
+      "source": "/(.*)/spela/(.*)",
       "headers": [
         {
           "key": "Content-Security-Policy",
@@ -28,7 +28,7 @@
       ]
     },
     {
-      "source": "/:slug/spela/assets/:fil*",
+      "source": "/(.*)/spela/assets/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
