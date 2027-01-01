@@ -1,0 +1,6 @@
+node_modules
+dist
+dist-fil
+.DS_Store
+.env*
+/webb/SSG-Klartecken.html

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Gör den öppna kopian av en app på GitHub: Criterio-inc/<repo>-open.
+// Gör den öppna kopian av en app på GitHub: Criterio-inc/<repo>-open (eller <oppet>-open).
 //
 // Arbetsrepot är fortfarande privat. Den öppna kopian får bara arbetsrepots senaste commit
 // (HEAD), utan historik, med Critero Consulting AB som författare. Den får också MIT-licensen
@@ -8,6 +8,8 @@
 //   README-tillagg.md  läggs sist i appens README
 //   filer/             kopieras in som de är (t.ex. licenstexter för typsnitt)
 // I APPAR kan en app också ha:
+//   oppet       det öppna repots namn före "-open", när det ska skilja sig från arbetsrepots
+//   bara        sökvägar som får följa med; allt annat i arbetsrepot stannar där (git-mönster, * går bra)
 //   utan        sökvägar som stryks; * matchar inom en mapp och ** över mappar
 //   byt         textersättningar i enskilda filer, { fil, fran (reguljärt uttryck), till }
 //   tredjepart  filer med andras licenstexter, där andras e-postadresser får stå kvar
@@ -51,6 +53,28 @@ const APPAR = {
     ],
     tredjepart: ["public/THIRD_PARTY_NOTICES.txt"],
   },
+  // webb.sh lägger bygget på den här sajten och använder ett verktyg som bara finns på Pärs dator.
+  straffrundan: { repo: "skidskytte", oppet: "straffrundan", utan: ["scripts/webb.sh"] },
+  klartecken: {
+    repo: "ssg",
+    oppet: "ssg-klartecken",
+    // Bara webbversionen. Mac-spelet i samma repo är inte släppt, och dess röster, modeller och uppdrag får inte följa med.
+    // Skuggarna är de som webb/src/bild/skugg.js läser in. Tillkommer det en där ska den in här också.
+    bara: ["package.json", "package-lock.json", "webb", "tools/webb/*.mjs", "spel/skuggare/brus.gdshaderinc",
+      ...["klippa", "vatten", "terrazzo", "gallerigolv", "isyta", "billack", "lykta", "galler", "berg", "parklampa", "ljuskagla", "kubbild",
+        "datorskarm", "bilglas", "stad", "kvarter", "ambulans", "faner", "undertak", "stationsbild", "matchbild", "galleriabild", "parkbild"].map((s) => `spel/skuggare/${s}.gdshader`)],
+    // Musiken är gjord med Suno och kan inte delas under MIT. Spelet går utan den.
+    utan: ["webb/public/l/musik.mp3"],
+    byt: [
+      { fil: "webb/index.html", fran: " Musik: Cold Watch, gjord med Suno\\.", till: "" },
+      { fil: "webb/src/ljud.js", fran: "const a = await \\(await fetch\\('\\./l/musik\\.mp3'\\)\\)\\.arrayBuffer\\(\\);", till: "const s = await fetch('./l/musik.mp3'); if (!/audio/.test(s.headers.get('content-type') ?? '')) return; const a = await s.arrayBuffer();" },
+      { fil: "tools/webb/live.mjs", fran: " koll\\('musiken är igång'.*?toFixed\\(2\\)'\\)\\);", till: "" },
+      // Kommandona som hör till Mac-spelet och stilproven
+      { fil: "package.json", fran: '"dev": "vite --port 5200[\\s\\S]*?"figurer": "[^"]*",', till: '"dev": "vite webb --port 5203 --strictPort", "build": "vite build webb", "test": "node --test webb/prov/",' },
+      { fil: "package.json", fran: '"webb": "[^"]*", "webb:bygg": "[^"]*", ', till: "" },
+      { fil: "package.json", fran: ', "webb:prov": "[^"]*"', till: "" },
+    ],
+  },
 };
 
 const [slug, ...flaggor] = process.argv.slice(2);
@@ -69,7 +93,7 @@ const arbetsrepo = path.join(os.homedir(), "Projects", app.repo);
 const jsonFil = [path.join(ROT, "appar", `${slug}.json`), path.join(ROT, "utkast", "appar", `${slug}.json`)].find(existsSync);
 if (!jsonFil) { console.error(`Hittar ingen json för ${slug} i appar/ eller utkast/appar/.`); process.exit(1); }
 const json = JSON.parse(readFileSync(jsonFil, "utf8"));
-const oppetNamn = `${app.repo}-open`;
+const oppetNamn = `${app.oppet ?? app.repo}-open`;
 const ut = path.join(ROT, ".oppen-kallkod", slug);
 const tillagg = path.join(ROT, "oppen-kallkod", slug);
 
@@ -79,7 +103,7 @@ const ocommitat = git(arbetsrepo, "status", "--porcelain");
 if (ocommitat) console.log(`Obs: ${app.repo} har ändringar som inte är commitade. De följer inte med.`);
 rmSync(ut, { recursive: true, force: true });
 mkdirSync(ut, { recursive: true });
-sh(`git -C "${arbetsrepo}" archive --format=tar HEAD | tar -x -C "${ut}"`);
+sh(`git -C "${arbetsrepo}" archive --format=tar HEAD ${(app.bara ?? []).map((p) => `'${p}'`).join(" ")} | tar -x -C "${ut}"`);
 const allaFiler = (dir) => readdirSync(dir).flatMap((namn) => {
   const fil = path.join(dir, namn);
   if (namn === ".git" || namn === "node_modules") return [];
@@ -182,6 +206,7 @@ if (synlighet !== "public") {
   process.exit(1);
 }
 const data = JSON.parse(readFileSync(jsonFil, "utf8"));
-data.kallkod = { ...data.kallkod, repo: `${ORG}/${oppetNamn}`, publik: true, licens: LICENS === "CC-BY-4.0" ? "CC BY 4.0" : LICENS };
+const { sluten, snartText, ...kallkod } = data.kallkod ?? {}; // gäller bara innan koden är öppen
+data.kallkod = { ...kallkod, repo: `${ORG}/${oppetNamn}`, publik: true, licens: LICENS === "CC-BY-4.0" ? "CC BY 4.0" : LICENS };
 writeFileSync(jsonFil, JSON.stringify(data, null, 2) + "\n");
 console.log(`Klart: https://github.com/${ORG}/${oppetNamn} är publikt, och ${path.relative(ROT, jsonFil)} pekar dit.`);

@@ -114,15 +114,16 @@
   ],
   "pris": "Gratis",
   "kallkod": {
-    "repo": null,
-    "publik": false,
+    "repo": "Criterio-inc/straffrundan-open",
+    "publik": true,
     "byggdMed": [
       "three.js",
       "Vite",
       "Tauri",
       "Typsnittet Sofia Sans Condensed",
       "Kartdata från © OpenStreetMap contributors"
-    ]
+    ],
+    "licens": "MIT"
   },
   "version": "1.0.0",
   "beskrivning": "Straffrundan är ett indiespel om skidskytte med en twist av nordisk hemslöjd. Elva banor från Östersund till Antholz och en puls som måste ner innan du siktar. Spela gratis i webbläsaren.",

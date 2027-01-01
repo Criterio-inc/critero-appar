@@ -103,10 +103,8 @@
   ],
   "pris": "Gratis",
   "kallkod": {
-    "repo": null,
-    "publik": false,
-    "sluten": true,
-    "snartText": "Spelet är byggt av Pär Levander tillsammans med Claude. Banorna är modellerade i Blender och Godot, och ljuset är uträknat i förväg så att spelet går lätt även på en vanlig dator.",
+    "repo": "Criterio-inc/ssg-klartecken-open",
+    "publik": true,
     "byggdMed": [
       "three.js",
       "Vite",
@@ -115,8 +113,9 @@
       "Ytor och föremål från Poly Haven",
       "Rörelser ur 100STYLE av Ian Mason, CC BY 4.0, bearbetade",
       "Typsnittet Sofia Sans Condensed",
-      "Musik gjord med Suno"
-    ]
+      "Musik gjord med Suno, ingår inte i koden"
+    ],
+    "licens": "MIT"
   },
   "version": "1.0.0",
   "beskrivning": "SSG: Klartecken är ett taktiskt spel i första person på fem svenska platser. Ta dig in, hitta gisslan och få alla i säkerhet. Spela gratis i webbläsaren på datorn.",
