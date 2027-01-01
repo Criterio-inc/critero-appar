@@ -1,0 +1,139 @@
+{
+  "slug": "straffrundan",
+  "namn": "Straffrundan",
+  "ordning": 2.5,
+  "rad": "Ett stickat skidskyttespel där pulsen är din värsta motståndare.",
+  "kort": "Stickat skidskytte på elva banor. Spara på krafterna, sikta lugnt och bomma helst inte.",
+  "plattformar": [
+    "Webb"
+  ],
+  "kategorier": [
+    "spel",
+    "webb"
+  ],
+  "status": "ny",
+  "ikon": "ikon.png",
+  "accent": "#8F3A2A",
+  "ingress": [
+    "Du är Ellen Ölberg, stickad i ull och redo för start. Tre varv, två skytten och tjugonio andra åkare som också vill vinna. Det går bra tills pulsen är 180 och siktet börjar gunga.",
+    "Ta i uppför, vila nedför och lägg dig i rygg på någon när du kan. Kör du för hårt fylls benen med mjölksyra, och den följer med in på skjutvallen. Varje bom kostar en straffrunda.",
+    "Spelet går att spela direkt i webbläsaren, på svenska och engelska. En app för iPhone och iPad är på väg till App Store."
+  ],
+  "funktioner": {
+    "rubrik": "Elva banor och en halsduk",
+    "lista": [
+      {
+        "titel": "Kraften ska räcka",
+        "text": "En stickad profil visar vad som väntar. Rött betyder ta i och blått betyder vila. Den som kör fullt hela vägen kommer trött till skjutvallen.",
+        "ikon": "lightning"
+      },
+      {
+        "titel": "Fem prickar",
+        "text": "Först liggande, sedan stående. Vinden flyttar skotten och hjärtat flyttar siktet.",
+        "ikon": "crosshair"
+      },
+      {
+        "titel": "Elva banor",
+        "text": "Från Östersund till Antholz, och varje plats är byggd av sitt eget material. I Ruhpolding åker du under en modelljärnväg. I Nové Město är skogen en dockteater.",
+        "ikon": "map-trifold"
+      },
+      {
+        "titel": "Tre sorters lopp",
+        "text": "Sprint mot klockan, jaktstart med luckorna från din egen sprint och masstart där tjugofyra åkare vill in i samma kurva.",
+        "ikon": "flag-checkered"
+      },
+      {
+        "titel": "Halsduken",
+        "text": "Varje lopp blir ett varv på en halsduk, och varje bom blir ett hål. Efter tio lopp får Ellen den på sig, hur den än ser ut. Kör du bra får du dessutom bättre ork.",
+        "ikon": "yarn"
+      }
+    ]
+  },
+  "bilder": [
+    {
+      "fil": "01-ipad.webp",
+      "enhet": "ipad",
+      "text": "Masstart i Antholz, med täten inom räckhåll"
+    },
+    {
+      "fil": "02-iphone.webp",
+      "enhet": "liggande",
+      "text": "Ellen ligger på mattan och försöker få ner pulsen"
+    },
+    {
+      "fil": "03-iphone.webp",
+      "enhet": "liggande",
+      "text": "Två träffar, tre prickar kvar"
+    },
+    {
+      "fil": "04-iphone.webp",
+      "enhet": "liggande",
+      "text": "Granarna i Le Grand-Bornand står i en målarateljé"
+    },
+    {
+      "fil": "05-iphone.webp",
+      "enhet": "liggande",
+      "text": "Norrsken över Kontiolahti"
+    },
+    {
+      "fil": "06-iphone.webp",
+      "enhet": "liggande",
+      "text": "Genom ärmen på en stickad tröja"
+    },
+    {
+      "fil": "07-ipad.webp",
+      "enhet": "ipad",
+      "text": "Modelljärnvägen i Ruhpolding"
+    },
+    {
+      "fil": "08-iphone.webp",
+      "enhet": "liggande",
+      "text": "Straffrundan. Två kvar"
+    },
+    {
+      "fil": "09-iphone.webp",
+      "enhet": "liggande",
+      "text": "Banorna hänger på en tvättlina i menyn"
+    }
+  ],
+  "integritet": {
+    "rubrik": "Inget samlas in",
+    "text": "Spelet har inget konto, ingen reklam, inga köp och ingen spårning. Halsduken, resultaten och språkvalet sparas bara på din egen enhet.",
+    "lista": []
+  },
+  "lankar": {
+    "appStore": null,
+    "webb": "https://appar.critero.se/straffrundan/spela/",
+    "integritet": "https://appar.critero.se/straffrundan/spela/om.html#integritet",
+    "support": "https://appar.critero.se/straffrundan/spela/om.html#support"
+  },
+  "krav": [
+    "Dator med tangentbord och mus eller styrplatta",
+    "Mobil eller surfplatta i liggande läge, med pekkontroller"
+  ],
+  "pris": "Gratis",
+  "kallkod": {
+    "repo": null,
+    "publik": false,
+    "byggdMed": [
+      "three.js",
+      "Vite",
+      "Tauri",
+      "Typsnittet Sofia Sans Condensed",
+      "Kartdata från © OpenStreetMap contributors"
+    ]
+  },
+  "version": "1.0.0",
+  "beskrivning": "Straffrundan är ett stickat skidskyttespel med elva banor från Östersund till Antholz. Håll koll på pulsen, sikta lugnt och försök att inte bomma. Spela gratis i webbläsaren.",
+  "heroAntal": 1,
+  "fragor": [
+    {
+      "fraga": "Hur styr jag på datorn?",
+      "svar": "W och S ändrar farten, A och D byter spår. På skjutvallen stannar Ellen själv. Sikta med musen eller styrplattan och klicka för att skjuta."
+    },
+    {
+      "fraga": "Är åkarna riktiga?",
+      "svar": "Nej, alla är påhittade. Banorna är fria tolkningar av riktiga platser, och spelet har ingen koppling till något förbund eller någon arrangör."
+    }
+  ]
+}

@@ -11,6 +11,7 @@ appar/<slug>.json      En fil per app: texter, länkar, bilder, källkod
 saljappar/<slug>.json  Betalapparna: adress, bilder och länkar
 saljsidor/<slug>.html  Betalapparnas säljsidor i appens egen stil, på <app>.critero.se
 bilder/<slug>/         Ikon (1024 px) och skärmbilder i full storlek
+webbspel/<slug>/       Färdigt webbygge av ett spel, hamnar på /<slug>/spela/ (omfattas inte av sajtens licens)
 src/assets/            Stilmall, typsnitt (på sajten själv) och filterskriptet
 src/rot/               Filer som läggs i roten: favicon, robots.txt
 verktyg/bygg.mjs       Bygger dist/ ur allt ovan

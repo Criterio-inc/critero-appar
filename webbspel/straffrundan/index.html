@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <title>Straffrundan</title>
+    <link rel="icon" href="./favicon.ico">
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+    <meta name="theme-color" content="#6499ac">
+    <meta name="apple-mobile-web-app-title" content="Straffrundan">
+  <script src="./fel.js"></script>
+    <script type="module" crossorigin src="./assets/index-DN-8zex7.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/handelser-CO0rqKe_.js">
+    <link rel="modulepreload" crossorigin href="./assets/kraft-Cv52ef6B.js">
+    <link rel="modulepreload" crossorigin href="./assets/cameras-_-eyMySz.js">
+    <link rel="modulepreload" crossorigin href="./assets/publik-ppLT5eln.js">
+    <link rel="modulepreload" crossorigin href="./assets/forest-DrbrRbPL.js">
+    <link rel="modulepreload" crossorigin href="./assets/orter-Bc8Yyb3y.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-ov4RQH4N.css">
+  </head>
+<body class="garn loading">
+  <div id="stage"></div>
+
+  <div id="scope" aria-hidden="true"><div class="tube"></div><svg viewBox="-100 -100 200 200"><circle class="ring" r="0"/><path class="post" d="M-2.2 100V32h4.4v68z"/></svg></div>
+
+  <div id="hud">
+    <div id="tags"></div>
+    <div id="standing"><b id="place"></b><i id="of"></i><p id="ahead"></p><p id="behind"></p><p id="front"></p></div>
+    <div id="next"><span id="nextLabel"></span><b id="nextDist"></b><canvas id="profil" role="img" data-t-label="profile"></canvas></div>
+    <svg id="map" aria-hidden="true"></svg>
+    <div id="body">
+      <svg id="legs" role="img" data-t-label="acid"></svg>
+      <div id="heart"><b id="pulse">140</b><span data-t="pulse"></span><div id="ork" role="img"></div></div>
+      <div id="steps"><ol><li></li><li></li><li></li><li></li><li></li></ol><span id="effort"></span></div>
+    </div>
+    <div id="speed"><b id="kmh">25</b><span>km/h</span><em id="note"></em></div>
+    <div id="shots"><span><i></i><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i><i></i></span></div>
+    <p id="say" role="status"></p>
+  </div>
+
+  <div id="touch">
+    <ol id="ladder" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ol>
+    <button id="fire" data-t="fire"></button>
+    <div id="tools"><button id="bCam" data-t-label="camera"><svg viewBox="0 0 24 24"><path d="M4 8h3l1.500-2.500h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.400"/></svg></button><button id="bSound" data-t-label="sound"><svg viewBox="0 0 24 24"><path d="M4 10v4h3.500L12 18V6L7.500 10zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/></svg></button><button id="bPause" data-t-label="pauseIt"><svg viewBox="0 0 24 24"><path d="M8.500 6v12M15.500 6v12"/></svg></button></div>
+  </div>
+
+  <main id="menu">
+    <div class="sheet">
+      <h1 data-t="title"></h1>
+      <div class="kinds" role="group" data-t-label="kind"><button data-kind="sprint" data-t="sprint"></button><button data-kind="pursuit" data-t="pursuit"></button><button data-kind="mass" data-t="mass"></button></div>
+      <p id="intro"></p>
+      <div class="go"><button id="start" class="main" data-t="start"></button><button id="practice" data-t="practice"></button></div>
+      <dl class="keys">
+        <div><dt><kbd>W</kbd></dt><dd data-t="kW"></dd></div><div><dt><kbd>S</kbd></dt><dd data-t="kS"></dd></div>
+        <div><dt><kbd>A</kbd><kbd>D</kbd></dt><dd data-t="kAD"></dd></div><div><dt><kbd>C</kbd></dt><dd data-t="kC"></dd></div>
+        <div class="wide"><dt><svg viewBox="0 0 16 22"><rect x="1" y="1" width="14" height="20" rx="7"/><path d="M8 5v4"/></svg></dt><dd><span data-t="kAim"></span>. <span data-t="kFire"></span>.</dd></div>
+        <div><dt><kbd>R</kbd></dt><dd data-t="kR"></dd></div><div><dt><kbd>M</kbd></dt><dd data-t="kM"></dd></div>
+      </dl>
+      <ul class="thumbs"><li data-t="tSpeed"></li><li data-t="tLine"></li><li data-t="tAim"></li></ul>
+      <p class="tip" data-t="tip"></p>
+    </div>
+    <div class="where" role="group" data-t-label="venue"></div>
+    <button id="lang" data-t="language"></button>
+    <p class="credit"><span data-t="credit"></span><a href="om.html" data-t="about"></a></p>
+  </main>
+
+  <section id="result" hidden>
+    <div class="sheet">
+      <h2 id="rTitle"></h2>
+      <p id="rLeft"></p>
+      <p id="rFacts"></p>
+      <ol id="rList"></ol>
+      <div class="go"><button id="chase" class="main" data-t="chase"></button><button id="again" class="main" data-t="again"></button><button id="toMenu" data-t="menu"></button></div>
+    </div>
+  </section>
+
+  <figure id="scarf"><canvas role="img" data-t-label="scarf"></canvas><figcaption><b></b><span></span><em></em><div role="img"></div></figcaption></figure>
+
+  <section id="pause" hidden><div class="sheet"><h2 data-t="paused"></h2><div class="go"><button id="resume" class="main" data-t="resume"></button><button id="quit" data-t="menu"></button></div></div></section>
+
+  <div id="load"><p data-t="loading"></p><div><i></i></div></div>
+  <p id="turn"><svg viewBox="0 0 64 64"><rect x="8" y="20" width="48" height="26" rx="5"/><path d="M50 33h1M20 12a20 20 0 0 1 26 0l1-6M47 12l-6 1"/></svg><span data-t="turn"></span></p>
+</body>
+</html>

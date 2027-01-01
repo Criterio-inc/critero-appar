@@ -668,6 +668,9 @@ async function bygg() {
   await mkdir(TMP, { recursive: true });
   await cp(path.join(SRC, "assets"), path.join(TMP, "assets"), { recursive: true });
   await cp(path.join(SRC, "rot"), TMP, { recursive: true });
+  // Spel som går att spela här på sajten: webbspel/<slug>/ är ett färdigt webbygge och hamnar på /<slug>/spela/.
+  const spelmapp = path.join(ROT, "webbspel");
+  if (await finns(spelmapp)) for (const d of await readdir(spelmapp, { withFileTypes: true })) if (d.isDirectory()) await cp(path.join(spelmapp, d.name), path.join(TMP, d.name, "spela"), { recursive: true });
 
   const allaAppar = await lasAppar();
   const appar = allaAppar.filter((a) => !a.salj);
