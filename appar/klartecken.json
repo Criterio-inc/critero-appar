@@ -1,0 +1,138 @@
+{
+  "slug": "klartecken",
+  "namn": "SSG: Klartecken",
+  "ordning": 2.7,
+  "rad": "Ett taktiskt spel i första person, på fem svenska platser.",
+  "kort": "Ta dig in, hitta gisslan och få alla i säkerhet. Ett taktiskt spel på fem svenska platser, direkt i webbläsaren.",
+  "plattformar": [
+    "Webb"
+  ],
+  "kategorier": [
+    "spel",
+    "webb"
+  ],
+  "status": "ny",
+  "ikon": "ikon.png",
+  "accent": "#2F6250",
+  "ingress": [
+    "Någonstans i huset sitter människor som inte ska vara där, bevakade av beväpnade män. Du ska hitta dem och få ut dem levande.",
+    "Varje uppdrag börjar med en lägesbild. En drönare flyger över platsen medan uppgiften kommer i text, och sedan ger du klartecken. Den som rusar in blir snart träffad. Det går bättre om du lyssnar, lutar dig fram runt hörnen och väntar ut vakterna.",
+    "Vakterna och gisslan får nya platser varje gång du börjar ett uppdrag. Misslyckas du och försöker igen står alla kvar, så att du kan lära av det som gick fel.",
+    "Spelet körs direkt i webbläsaren och kräver ingen installation."
+  ],
+  "funktioner": {
+    "rubrik": "Fem banor i olika storlek",
+    "lista": [
+      {
+        "titel": "Kalfjället",
+        "text": "En radarstation i snöfall. Fyra vakter och trånga rum, en bra bana att börja på.",
+        "ikon": "mountains"
+      },
+      {
+        "titel": "Vinterskär",
+        "text": "En sjöbod och ett hus på ett skär, i snöyra och skymning.",
+        "ikon": "boat"
+      },
+      {
+        "titel": "Under spåren",
+        "text": "En tunnelbanestation efter stängning, med biljetthall, trappor och långa perronger.",
+        "ikon": "train"
+      },
+      {
+        "titel": "Nattmatchen",
+        "text": "En ishall där publiken har gått hem. Isen är öppen och hal, och från läktarna ser vakterna allt.",
+        "ikon": "hockey"
+      },
+      {
+        "titel": "Nöjesparken",
+        "text": "Den största banan. Karuseller, spelhall, teater och ett spegelhus där du inte alltid vet vad du ser.",
+        "ikon": "ticket"
+      }
+    ]
+  },
+  "bilder": [
+    {
+      "fil": "01-webb.webp",
+      "enhet": "webb",
+      "text": "Bryggan på Vinterskär"
+    },
+    {
+      "fil": "02-webb.webp",
+      "enhet": "webb",
+      "text": "Välj bland fem banor"
+    },
+    {
+      "fil": "03-webb.webp",
+      "enhet": "webb",
+      "text": "Karusellen och pariserhjulet i Nöjesparken"
+    },
+    {
+      "fil": "04-webb.webp",
+      "enhet": "webb",
+      "text": "Perrongen i Under spåren"
+    },
+    {
+      "fil": "05-webb.webp",
+      "enhet": "webb",
+      "text": "Ute på isen i Nattmatchen"
+    },
+    {
+      "fil": "06-webb.webp",
+      "enhet": "webb",
+      "text": "Radarstationen på Kalfjället"
+    },
+    {
+      "fil": "07-webb.webp",
+      "enhet": "webb",
+      "text": "Lägesbilden före insatsen, med vakterna markerade"
+    }
+  ],
+  "integritet": {
+    "rubrik": "Inget samlas in",
+    "text": "Spelet har inget konto, ingen reklam, inga köp och ingen spårning. Inställningarna sparas bara i din egen webbläsare.",
+    "lista": []
+  },
+  "lankar": {
+    "appStore": null,
+    "webb": "https://appar.critero.se/klartecken/spela/"
+  },
+  "krav": [
+    "Dator med tangentbord och mus eller styrplatta",
+    "En aktuell version av Chrome, Edge eller Safari",
+    "Varje bana hämtar ungefär 30 MB"
+  ],
+  "pris": "Gratis",
+  "kallkod": {
+    "repo": null,
+    "publik": false,
+    "sluten": true,
+    "snartText": "Spelet är byggt av Pär Levander tillsammans med Claude. Banorna är modellerade i Blender och Godot, och ljuset är uträknat i förväg så att spelet går lätt även på en vanlig dator.",
+    "byggdMed": [
+      "three.js",
+      "Vite",
+      "Blender",
+      "Godot",
+      "Ytor och föremål från Poly Haven",
+      "Rörelser ur 100STYLE av Ian Mason, CC BY 4.0, bearbetade",
+      "Typsnittet Sofia Sans Condensed",
+      "Musik gjord med Suno"
+    ]
+  },
+  "version": "1.0.0",
+  "beskrivning": "SSG: Klartecken är ett taktiskt spel i första person på fem svenska platser. Ta dig in, hitta gisslan och få alla i säkerhet. Spela gratis i webbläsaren på datorn.",
+  "heroAntal": 1,
+  "fragor": [
+    {
+      "fraga": "Hur styr jag?",
+      "svar": "W, A, S och D går, Skift springer och C hukar. Sikta med musen, skjut med vänsterklick och ladda om med R. Q och E lutar dig runt hörn. Mellanslag öppnar dörrar och tar hand om gisslan."
+    },
+    {
+      "fraga": "Går det att spela på telefonen?",
+      "svar": "Nej, spelet behöver tangentbord och mus eller styrplatta."
+    },
+    {
+      "fraga": "Är det verkliga SSG?",
+      "svar": "Nej. Spelet och alla personer i det är påhittade. Särskilda skyddsgruppen var ett förband i Försvarsmakten 1994–2011, men spelet har ingen koppling till förbandet eller Försvarsmakten."
+    }
+  ]
+}

@@ -222,7 +222,7 @@ const statusMarke = (app) => app.utkast
 
 function kallkod(app) {
   const k = app.kallkod || {};
-  return { repo: k.repo || null, publik: !!k.publik, licens: k.licens || null, url: k.repo ? GH + k.repo : null };
+  return { repo: k.repo || null, publik: !!k.publik, sluten: !!k.sluten && !k.publik, licens: k.licens || null, url: k.repo ? GH + k.repo : null };
 }
 
 async function appkort(app, ik) {
@@ -237,7 +237,7 @@ async function appkort(app, ik) {
         <p class="kort__text">${esc(app.kort)}</p>
         <div class="kort__fot">
           ${statusMarke(app)}
-          ${k.publik ? await extern(k.url, `${await ikon("code-xml")}<span>Källkod</span>`, "kort__kod") : `<span class="kort__kod kort__kod--snart">Källkoden kommer</span>`}
+          ${k.publik ? await extern(k.url, `${await ikon("code-xml")}<span>Källkod</span>`, "kort__kod") : k.sluten ? "" : `<span class="kort__kod kort__kod--snart">Källkoden kommer</span>`}
         </div>
       </li>`;
 }
@@ -402,7 +402,7 @@ async function appsida(app, alla, ikoner, bilder) {
   const knapprad = await knappar(app);
   const ingenNedladdning = !knapprad.length;
   if (ingenNedladdning && !k.publik) knapprad.push(`<span class="knapp knapp--inaktiv" aria-disabled="true">${esc(app.saknasText || "Nedladdning kommer")}</span>`);
-  knapprad.push(k.publik
+  if (!k.sluten) knapprad.push(k.publik
     ? await extern(k.url, `${await ikon("github")}<span>${ingenNedladdning ? "Hämta koden på GitHub" : "Källkod"}</span>`, `knapp ${ingenNedladdning ? "knapp--accent" : "knapp--ljus"}`)
     : `<a class="knapp knapp--ljus" href="#kallkod">${await ikon("code-xml")}<span>Källkoden kommer</span></a>`);
 
@@ -496,8 +496,8 @@ async function appsida(app, alla, ikoner, bilder) {
   sektioner.push(`
   <section class="kallkod" id="kallkod" aria-labelledby="kod-rubrik">
     <div class="kallkod__text">
-      <p class="ogon ogon--ljus">${k.publik ? `Öppen källkod${k.licens ? ` · ${esc(k.licens)}` : ""}` : "Källkod"}</p>
-      <h2 id="kod-rubrik">Bygg vidare på ${esc(app.namn)}</h2>
+      <p class="ogon ogon--ljus">${k.publik ? `Öppen källkod${k.licens ? ` · ${esc(k.licens)}` : ""}` : k.sluten ? "Under huven" : "Källkod"}</p>
+      <h2 id="kod-rubrik">${k.sluten ? `Så är ${esc(app.namn)} gjort` : `Bygg vidare på ${esc(app.namn)}`}</h2>
       ${k.publik
         ? `<p>Koden ligger på GitHub${k.licens ? ` under ${esc(k.licens)}-licensen` : ""}. Klona repot, öppna det i Claude Code och be om en egen variant.</p>
       <pre><code><span class="prompt">$</span> git clone ${esc(k.url)}</code></pre>

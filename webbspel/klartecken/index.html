@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SSG: Klartecken</title>
+<meta name="description" content="Ett taktiskt spel i första person på fem svenska platser. Spela gratis i webbläsaren, på dator med tangentbord och mus.">
+<meta name="theme-color" content="#070b10">
+<link rel="icon" href="./b/ikon.png">
+  <script type="module" crossorigin src="./assets/index-6c9EJqZZ.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BNMnjTy7.css">
+</head>
+<body>
+<canvas id="bild"></canvas>
+<div id="hud" hidden>
+  <div id="kors"><i></i><i></i><i></i><i></i><b></b></div>
+  <div id="marke"><i></i><i></i><i></i><i></i></div>
+  <div id="riktning"></div>
+  <p id="uppg"></p>
+  <p id="gor" hidden><kbd>Mellanslag</kbd><span id="kan"></span></p>
+  <p id="undertext"></p>
+  <div id="liv"><i id="halsa"></i></div>
+  <div id="vapen"><small id="laddar"></small><span id="mag"></span><em id="reserv"></em></div>
+  <small id="matning" hidden></small>
+</div>
+<div id="film" hidden>
+  <div id="svart"></div>
+  <div id="ram"><i></i><i></i><i></i><i></i></div>
+  <div id="marken"></div>
+  <div id="lagesbild"><h2 id="plats"></h2><div id="rader" aria-live="polite"></div></div>
+  <div id="steg"></div>
+  <button id="klartecken"><kbd>Mellanslag</kbd><span id="ordet">Hoppa över</span></button>
+</div>
+<section id="kort" class="valj">
+  <div id="valet">
+    <header><h1>Klartecken</h1><h2>Välj bana</h2></header>
+    <div id="banorna"></div>
+  </div>
+  <div id="inne">
+    <h1>Klartecken</h1>
+    <h2 id="rubrik"></h2>
+    <p id="text"></p>
+    <dl id="knappar">
+      <div><dt>W A S D</dt><dd>gå</dd></div><div><dt>Skift</dt><dd>springa</dd></div><div><dt>C</dt><dd>huka</dd></div><div><dt>Q E</dt><dd>luta dig</dd></div>
+      <div><dt>Vänsterklick</dt><dd>skjuta</dd></div><div><dt>Högerklick, F</dt><dd>sikta</dd></div><div><dt>R</dt><dd>ladda om</dd></div><div><dt>Mellanslag</dt><dd>dörr, säkra</dd></div>
+    </dl>
+    <div id="val"><label>Mus <input id="kanslighet" type="range" min="0.3" max="2.5" step="0.05" value="1"></label><label>Ljud <input id="volym" type="range" min="0" max="1" step="0.05" value="0.9"></label><label>Musik <input id="musik" type="range" min="0" max="1" step="0.05" value="0.7"></label></div>
+    <p id="varning" hidden>Webbläsaren ritar utan grafikkort, så spelet blir segt. Slå på grafikacceleration i webbläsarens inställningar.</p>
+    <button id="ga" disabled><i id="matare"></i><span id="lage">Laddar</span></button>
+    <button id="om" hidden>Börja om</button>
+    <button id="byt">Välj en annan bana</button>
+  </div>
+  <aside id="hela" hidden>
+    <h3>Hela spelet har 17 uppdrag</h3>
+    <p>I hela Klartecken leder du en egen grupp genom en kampanj i tre akter. Du väljer folk och utrustning, lägger planen på kartan och ger klartecken.</p>
+    <div id="uppdragen">
+      <figure><img loading="lazy" src="./b/u/museet.webp" width="480" height="320" alt="Ett gammalt segelfartyg inne på ett museum"><figcaption>Sjöfartsmuseet</figcaption></figure>
+      <figure><img loading="lazy" src="./b/u/vattenverket.webp" width="480" height="320" alt="En stor bassäng i ett vattenverk"><figcaption>Vattenverket</figcaption></figure>
+    </div>
+    <p id="krav">Fullversionen är gjord för Mac med Apple-chip och är inte släppt än.</p>
+  </aside>
+  <small id="tack">Rörelser: 100STYLE av Ian Mason, CC BY 4.0, bearbetade. Ytor och föremål: Poly Haven, CC0. Musik: Cold Watch, gjord med Suno.<br>Spelet och alla personer i det är påhittade. Särskilda skyddsgruppen var ett förband i Försvarsmakten 1994–2011, men spelet har ingen koppling till förbandet eller Försvarsmakten.</small>
+</section>
+</body>
+</html>
