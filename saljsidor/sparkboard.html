@@ -42,6 +42,7 @@ h1, h2, h3 { font-weight: 700; letter-spacing: -.03em; }
 .sprak a { display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; border-radius: 5px; font: 600 14px var(--mono); text-decoration: none; }
 .sprak a:hover { background: rgba(27, 26, 21, .06); }
 .sprak a[aria-current] { background: var(--ink); color: var(--papper); }
+.sprak a:focus-visible { outline-color: var(--ink); }
 /* På smala skärmar får språkvalet en egen rad överst. */
 @media (max-width: 700px) { .sh { padding-top: 10px; } .sprak { order: -1; width: 100%; justify-content: flex-end; padding: 0; border: none; } }
 @media (max-width: 420px) { .sh { column-gap: 10px; } .sh__logga { gap: 10px; } .sh__logga img { width: 40px; height: 40px; } .sh__logga span { font-size: 22px; } .sh nav .knapp { padding: 0 14px; } }

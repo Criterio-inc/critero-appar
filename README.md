@@ -23,7 +23,7 @@ Bygget gör om bilderna till webp i några bredder och cachar dem i `.bildcache/
 
 ## Betalapparnas säljsidor
 
-Everfolio, Växtbörsen, Sparkboard och Romanförfattaren kostar pengar och har egna säljsidor med appens egna typsnitt och färger. Varje sida skrivs för hand i `saljsidor/<slug>.html` (stil, innehåll och ett litet skript för demorna), och bygget lägger till sidhuvudet, bilderna och länkarna ur `saljappar/<slug>.json`. Typsnitten ligger i `src/assets/fonts` tillsammans med sina licenser.
+Everfolio, Växtbörsen, Sparkboard och Romanförfattaren kostar pengar och har egna säljsidor med appens egna typsnitt och färger. Varje sida skrivs för hand i `saljsidor/<slug>.html` (stil, innehåll och ett litet skript för demorna), och bygget lägger till sidhuvudet, bilderna och länkarna ur `saljappar/<slug>.json`. Sparkboards sida finns också på engelska, på `/en/`, med texten i `saljsidor/sparkboard.en.html`. Typsnitten ligger i `src/assets/fonts` tillsammans med sina licenser.
 
 ## Kom igång
 
