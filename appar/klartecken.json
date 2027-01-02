@@ -17,6 +17,7 @@
   "ingress": [
     "Någonstans i huset sitter människor som inte ska vara där, bevakade av beväpnade män. Du ska hitta dem och få ut dem levande.",
     "Varje uppdrag börjar med en lägesbild. En drönare flyger över platsen medan uppgiften kommer i text, och sedan ger du klartecken. Den som rusar in blir snart träffad. Det går bättre om du lyssnar, lutar dig fram runt hörnen och väntar ut vakterna.",
+    "Hinner någon slå larm kommer det fler. Då behöver du skydd, och du ska ändå få med dig gisslan hela vägen ut.",
     "Vakterna och gisslan får nya platser varje gång du börjar ett uppdrag. Misslyckas du och försöker igen står alla kvar, så att du kan lära av det som gick fel.",
     "Spelet körs direkt i webbläsaren och kräver ingen installation."
   ],
@@ -25,7 +26,7 @@
     "lista": [
       {
         "titel": "Kalfjället",
-        "text": "En radarstation i snöfall. Fyra vakter och trånga rum, en bra bana att börja på.",
+        "text": "En radarstation i snöfall, med trånga rum. Här är vakterna färst, så det är en bra bana att börja på.",
         "ikon": "mountains"
       },
       {
@@ -117,13 +118,17 @@
     ],
     "licens": "MIT"
   },
-  "version": "1.0.0",
+  "version": "1.1.0",
   "beskrivning": "SSG: Klartecken är ett taktiskt spel i första person på fem svenska platser. Ta dig in, hitta gisslan och få alla i säkerhet. Spela gratis i webbläsaren på datorn.",
   "heroAntal": 1,
   "fragor": [
     {
       "fraga": "Hur styr jag?",
-      "svar": "W, A, S och D går, Skift springer och C hukar. Sikta med musen, skjut med vänsterklick och ladda om med R. Q och E lutar dig runt hörn. Mellanslag öppnar dörrar och tar hand om gisslan."
+      "svar": "W, A, S och D går, Skift springer och C hukar. Sikta med musen, skjut med vänsterklick och ladda om med R. Q och E lutar dig runt hörn. Mellanslag öppnar dörrar och tar hand om gisslan, och G kastar en chockgranat."
+    },
+    {
+      "fraga": "Hur svårt är det?",
+      "svar": "Du väljer mellan lätt, normal och svår före start. På svår kommer det fler, och de siktar bättre."
     },
     {
       "fraga": "Går det att spela på telefonen?",

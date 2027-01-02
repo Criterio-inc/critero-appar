@@ -64,10 +64,12 @@ const APPAR = {
       ...["klippa", "vatten", "terrazzo", "gallerigolv", "isyta", "billack", "lykta", "galler", "berg", "parklampa", "ljuskagla", "kubbild",
         "datorskarm", "bilglas", "stad", "kvarter", "ambulans", "faner", "undertak", "stationsbild", "matchbild", "galleriabild", "parkbild"].map((s) => `spel/skuggare/${s}.gdshader`)],
     // Musiken är gjord med Suno och kan inte delas under MIT. Spelet går utan den.
-    utan: ["webb/public/l/musik.mp3"],
+    utan: ["webb/public/l/musik.mp3", "webb/public/l/lugn.mp3", "webb/public/l/strid.mp3"],
     byt: [
-      { fil: "webb/index.html", fran: " Musik: Cold Watch, gjord med Suno\\.", till: "" },
+      { fil: "webb/index.html", fran: " Musik: Cold Watch, Quiet Corridor och Contact, gjorda med Suno\\.", till: "" },
       { fil: "webb/src/ljud.js", fran: "const a = await \\(await fetch\\('\\./l/musik\\.mp3'\\)\\)\\.arrayBuffer\\(\\);", till: "const s = await fetch('./l/musik.mp3'); if (!/audio/.test(s.headers.get('content-type') ?? '')) return; const a = await s.arrayBuffer();" },
+      { fil: "webb/src/ljud.js", fran: "this\\.ton = null; if \\(!l\\) return;", till: "this.ton = null; if (!l || !/audio/.test((await fetch(`./l/${l[0][0]}.mp3`)).headers.get('content-type') ?? '')) return;" },
+      { fil: "tools/webb/live.mjs", fran: " koll\\('stridsmusiken är igång'.*?await e\\('S\\.ljud\\.ton'\\)\\);", till: "" },
       { fil: "tools/webb/live.mjs", fran: " koll\\('musiken är igång'.*?toFixed\\(2\\)'\\)\\);", till: "" },
       // Kommandona som hör till Mac-spelet och stilproven
       { fil: "package.json", fran: '"dev": "vite --port 5200[\\s\\S]*?"figurer": "[^"]*",', till: '"dev": "vite webb --port 5203 --strictPort", "build": "vite build webb", "test": "node --test webb/prov/",' },

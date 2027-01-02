@@ -2,7 +2,7 @@
 
 Ett taktiskt spel i första person på fem svenska platser. Du tar dig in, hittar gisslan och får alla i säkerhet. Spela det på [appar.critero.se/klartecken](https://appar.critero.se/klartecken/), på en dator med tangentbord och mus.
 
-Vakterna går sina rundor, hör steg och letar efter dig om de blir misstänksamma. De och gisslan får nya platser varje gång du börjar ett uppdrag. Spelet och alla personer i det är påhittade och har ingen koppling till Försvarsmakten.
+Vakterna går sina rundor, hör steg och letar efter dig om de blir misstänksamma. Hinner någon slå larm kommer fler in utifrån. De och gisslan får nya platser varje gång du börjar ett uppdrag. Spelet och alla personer i det är påhittade och har ingen koppling till Försvarsmakten.
 
 ## Kom igång
 
@@ -41,7 +41,7 @@ Skripten i `tools/webb` letar efter Chrome där programmet ligger på en Mac. Ä
 
 Banorna och figurerna är byggda i Blender och Godot. Här ligger de som färdiga filer för webben, och källfilerna till dem ingår inte i repot. När det står Mac-spelet i en kommentar är det den versionen som menas.
 
-Musiken är gjord med Suno och ingår inte heller. Lägger du en egen slinga i `webb/public/l/musik.mp3` spelas den i menyn.
+Musiken är gjord med Suno och ingår inte heller. Lägger du en egen slinga i `webb/public/l/musik.mp3` spelas den i menyn. Under uppdragen spelas `lugn.mp3` och `strid.mp3` i samma mapp, om båda finns.
 
 ## Öppen källkod
 

@@ -7,8 +7,8 @@
 <meta name="description" content="Ett taktiskt spel i första person på fem svenska platser. Spela gratis i webbläsaren, på dator med tangentbord och mus.">
 <meta name="theme-color" content="#070b10">
 <link rel="icon" href="./b/ikon.png">
-  <script type="module" crossorigin src="./assets/index-B5S5-DLo.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BNMnjTy7.css">
+  <script type="module" crossorigin src="./assets/index-CorVXRwx.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CbUtGUS6.css">
 </head>
 <body>
 <canvas id="bild"></canvas>
@@ -17,9 +17,13 @@
   <div id="marke"><i></i><i></i><i></i><i></i></div>
   <div id="riktning"></div>
   <p id="uppg"></p>
+  <p id="larm" hidden>Larm</p>
+  <div id="mal" hidden><svg viewBox="0 0 24 22" width="26" height="24"><path d="M12 21 1.5 2h21z"/></svg><span id="malm"></span></div>
   <p id="gor" hidden><kbd>Mellanslag</kbd><span id="kan"></span></p>
   <p id="undertext"></p>
   <div id="liv"><i id="halsa"></i></div>
+  <p id="plus"></p>
+  <div id="granater"><kbd>G</kbd><span id="granat"></span></div>
   <div id="vapen"><small id="laddar"></small><span id="mag"></span><em id="reserv"></em></div>
   <small id="matning" hidden></small>
 </div>
@@ -42,8 +46,9 @@
     <p id="text"></p>
     <dl id="knappar">
       <div><dt>W A S D</dt><dd>gå</dd></div><div><dt>Skift</dt><dd>springa</dd></div><div><dt>C</dt><dd>huka</dd></div><div><dt>Q E</dt><dd>luta dig</dd></div>
-      <div><dt>Vänsterklick</dt><dd>skjuta</dd></div><div><dt>Högerklick, F</dt><dd>sikta</dd></div><div><dt>R</dt><dd>ladda om</dd></div><div><dt>Mellanslag</dt><dd>dörr, säkra</dd></div>
+      <div><dt>Vänsterklick</dt><dd>skjuta</dd></div><div><dt>Högerklick, F</dt><dd>sikta</dd></div><div><dt>R</dt><dd>ladda om</dd></div><div><dt>Mellanslag</dt><dd>dörr, säkra</dd></div><div class="strid"><dt>G</dt><dd>chockgranat</dd></div>
     </dl>
+    <div id="nivaval" role="radiogroup" aria-label="Svårighet" hidden></div>
     <div id="val"><label>Mus <input id="kanslighet" type="range" min="0.3" max="2.5" step="0.05" value="1"></label><label>Ljud <input id="volym" type="range" min="0" max="1" step="0.05" value="0.9"></label><label>Musik <input id="musik" type="range" min="0" max="1" step="0.05" value="0.7"></label></div>
     <p id="varning" hidden>Webbläsaren ritar utan grafikkort, så spelet blir segt. Slå på grafikacceleration i webbläsarens inställningar.</p>
     <button id="ga" disabled><i id="matare"></i><span id="lage">Laddar</span></button>
@@ -59,7 +64,7 @@
     </div>
     <p id="krav">Fullversionen är gjord för Mac med Apple-chip och är inte släppt än.</p>
   </aside>
-  <small id="tack">Rörelser: 100STYLE av Ian Mason, CC BY 4.0, bearbetade. Ytor och föremål: Poly Haven, CC0. Musik: Cold Watch, gjord med Suno.<br>Spelet och alla personer i det är påhittade. Särskilda skyddsgruppen var ett förband i Försvarsmakten 1994–2011, men spelet har ingen koppling till förbandet eller Försvarsmakten.</small>
+  <small id="tack">Rörelser: 100STYLE av Ian Mason, CC BY 4.0, bearbetade. Ytor och föremål: Poly Haven, CC0. Musik: Cold Watch, Quiet Corridor och Contact, gjorda med Suno.<br>Spelet och alla personer i det är påhittade. Särskilda skyddsgruppen var ett förband i Försvarsmakten 1994–2011, men spelet har ingen koppling till förbandet eller Försvarsmakten.</small>
 </section>
 </body>
 </html>
