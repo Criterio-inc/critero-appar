@@ -60,7 +60,7 @@ const APPAR = {
     oppet: "ssg-klartecken",
     // Bara webbversionen. Mac-spelet i samma repo är inte släppt, och dess röster, modeller och uppdrag får inte följa med.
     // Skuggarna är de som webb/src/bild/skugg.js läser in. Tillkommer det en där ska den in här också.
-    bara: ["package.json", "package-lock.json", "webb", "tools/webb/*.mjs", "spel/skuggare/brus.gdshaderinc",
+    bara: ["package.json", "package-lock.json", "webb", "tools/webb/*.mjs", "tools/grepp/karna.mjs", "spel/skuggare/brus.gdshaderinc",
       ...["klippa", "vatten", "terrazzo", "gallerigolv", "isyta", "billack", "lykta", "galler", "berg", "parklampa", "ljuskagla", "kubbild",
         "datorskarm", "bilglas", "stad", "kvarter", "ambulans", "faner", "undertak", "stationsbild", "matchbild", "galleriabild", "parkbild"].map((s) => `spel/skuggare/${s}.gdshader`)],
     // Musiken är gjord med Suno och kan inte delas under MIT. Spelet går utan den.
