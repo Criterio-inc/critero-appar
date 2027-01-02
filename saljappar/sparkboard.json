@@ -19,8 +19,19 @@
       "fil": "01-webb.webp",
       "enhet": "webb",
       "text": "Tavlan för den som leder, med lappar, deltagare och insikter"
+    },
+    {
+      "fil": "01-webb-en.webp",
+      "enhet": "webb",
+      "text": "Samma tavla med engelsk text"
     }
   ],
+  "sprak": {
+    "en": {
+      "rad": "Digital workshops in real time.",
+      "beskrivning": "Sparkboard runs digital workshops in real time. Participants join with a code or QR code, no account needed, and write their ideas on sticky notes. The answers are still there after the meeting."
+    }
+  },
   "lankar": {
     "hemsida": "https://sparkboard.eu",
     "deltagare": "https://sparkboard.eu/join",

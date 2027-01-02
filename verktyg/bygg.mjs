@@ -575,6 +575,13 @@ ${await sidfot()}`;
 //   src="bild:<fil>"      en bild ur appens "bilder" i json, med srcset och mått
 //   {{lankar.<namn>}}     en länk ur appens "lankar" i json
 // Externa länkar öppnas i nytt fönster med en dold förklaring, som på resten av sajten.
+// Svenska är grundspråket. Har json-filen "sprak": { "en": { rad, beskrivning } } byggs också
+// saljsidor/<slug>.en.html till /<slug>/en/. Den filen har bara text, och {{stil}} och {{skript}}
+// hämtar <style> och <script> ur den svenska filen, så att utseendet bara finns på ett ställe.
+const SALJ_SPRAK = {
+  sv: { mapp: "", locale: "sv_SE", hoppa: "Hoppa till innehållet", nyttFonster: "(öppnas i nytt fönster)" },
+  en: { mapp: "en/", locale: "en_US", hoppa: "Skip to content", nyttFonster: "(opens in a new window)" },
+};
 const SALJ_BAS = `*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:24px}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}body{margin:0;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;height:auto}h1,h2,h3,p{margin:0}h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
@@ -582,8 +589,9 @@ img{display:block;max-width:100%;height:auto}h1,h2,h3,p{margin:0}h1,h2,h3{text-w
 .hoppa{position:absolute;left:16px;top:-60px;z-index:20;padding:12px 18px;background:#1a1a12;color:#fff;border-radius:10px;font:600 16px system-ui,sans-serif}
 .hoppa:focus{top:12px}:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:8px}[hidden]{display:none!important}`;
 
-async function saljsida(app, mall, ik, bilder) {
-  const fel = (t) => { throw new Error(`saljsidor/${app.slug}.html: ${t}`); };
+async function saljsida(app, mall, ik, bilder, sprak = "sv") {
+  const fel = (t) => { throw new Error(`saljsidor/${app.slug}${sprak === "sv" ? "" : `.${sprak}`}.html: ${t}`); };
+  const ord = SALJ_SPRAK[sprak];
   const perFil = new Map((app.bilder || []).map((x, i) => [x.fil, bilder[i]]));
   let kropp = mall
     .replace(/\{\{lankar\.(\w+)\}\}/g, (_, k) => app.lankar?.[k] || fel(`lankar.${k} saknas i json`))
@@ -593,23 +601,30 @@ async function saljsida(app, mall, ik, bilder) {
       return `src="${b.src}" srcset="${b.srcset}" width="${b.w}" height="${b.h}"`;
     })
     .replace(/<a ([^>]*?)href="(https?:\/\/[^"]+)"([^>]*)>([\s\S]*?)<\/a>/g,
-      (_, fore, url, efter, inre) => `<a ${fore}href="${url}"${efter} target="_blank" rel="noopener">${inre}<span class="dold"> (öppnas i nytt fönster)</span></a>`);
+      (_, fore, url, efter, inre) => `<a ${fore}href="${url}"${efter} target="_blank" rel="noopener">${inre}<span class="dold"> ${ord.nyttFonster}</span></a>`);
   const typsnitt = [...new Set([...mall.matchAll(/url\("(\/assets\/fonts\/[^"]+\.woff2)"\)/g)].map((m) => m[1]))].filter((f) => !/Italic/.test(f));
-  const titel = `${app.namn} · ${app.rad}`;
-  const beskrivning = app.beskrivning || app.kort;
+  const text = sprak === "sv" ? app : app.sprak[sprak];
+  const titel = `${app.namn} · ${text.rad || fel(`sprak.${sprak}.rad saknas i json`)}`;
+  const beskrivning = text.beskrivning || text.kort || fel(`sprak.${sprak}.beskrivning saknas i json`);
+  const adress = `${app.adress}/${ord.mapp}`;
+  // Finns sidan på flera språk pekar versionerna på varandra. Svenska är också x-default.
+  const alla = app.sprak ? ["sv", ...Object.keys(app.sprak)] : [];
+  const hreflang = alla.map((s) => `\n<link rel="alternate" hreflang="${s}" href="${app.adress}/${SALJ_SPRAK[s].mapp}">`).join("")
+    + (alla.length ? `\n<link rel="alternate" hreflang="x-default" href="${app.adress}/">` : "");
+  const ogSprak = alla.filter((s) => s !== sprak).map((s) => `\n<meta property="og:locale:alternate" content="${SALJ_SPRAK[s].locale}">`).join("");
   return `<!doctype html>
-<html lang="sv">
+<html lang="${sprak}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(titel)}</title>
 <meta name="description" content="${esc(beskrivning)}">
-<link rel="canonical" href="${app.adress}/">
+<link rel="canonical" href="${adress}">${hreflang}
 <meta property="og:type" content="website">
-<meta property="og:locale" content="sv_SE">
+<meta property="og:locale" content="${ord.locale}">${ogSprak}
 <meta property="og:title" content="${esc(titel)}">
 <meta property="og:description" content="${esc(beskrivning)}">
-<meta property="og:url" content="${app.adress}/">
+<meta property="og:url" content="${adress}">
 <meta property="og:image" content="${app.adress}${ik.png}">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="${esc(app.temafarg || "#F5F1E6")}">
@@ -619,7 +634,7 @@ ${typsnitt.map((f) => `<link rel="preload" href="${f}" as="font" type="font/woff
 <style>${SALJ_BAS}</style>
 </head>
 <body>
-<a class="hoppa" href="#innehall">Hoppa till innehållet</a>
+<a class="hoppa" href="#innehall">${ord.hoppa}</a>
 ${kropp.trim()}
 </body>
 </html>
@@ -698,10 +713,23 @@ async function bygg() {
   // betalapparnas adresser (<app>.critero.se/) få startsidan. vercel.json skickar / hit.
   await skriv("startsida/index.html", await startsida(appar, salj, ikoner, bilder));
   for (const app of appar) await skriv(`${app.slug}/index.html`, await appsida(app, appar, ikoner, bilder));
+  let oversatta = 0;
   for (const app of salj) {
     const mallfil = path.join(ROT, "saljsidor", `${app.slug}.html`);
     if (!(await finns(mallfil))) throw new Error(`saljappar/${app.slug}.json: säljsidan saljsidor/${app.slug}.html saknas`);
-    await skriv(`${app.slug}/index.html`, await saljsida(app, await readFile(mallfil, "utf8"), ikoner[app.slug], bilder[app.slug]));
+    const mall = await readFile(mallfil, "utf8");
+    await skriv(`${app.slug}/index.html`, await saljsida(app, mall, ikoner[app.slug], bilder[app.slug]));
+    for (const sprak of Object.keys(app.sprak || {})) {
+      const namn = `saljsidor/${app.slug}.${sprak}.html`;
+      if (!SALJ_SPRAK[sprak]) throw new Error(`saljappar/${app.slug}.json: språket "${sprak}" finns inte i SALJ_SPRAK`);
+      if (!(await finns(path.join(ROT, namn)))) throw new Error(`saljappar/${app.slug}.json: säljsidan ${namn} saknas`);
+      const del = (re, vad) => mall.match(re)?.[0] || (() => { throw new Error(`saljsidor/${app.slug}.html: ${vad} saknas`); })();
+      const oversatt = (await readFile(path.join(ROT, namn), "utf8"))
+        .replace("{{stil}}", () => del(/<style>[\s\S]*?<\/style>/, "<style>"))
+        .replace("{{skript}}", () => del(/<script>[\s\S]*?<\/script>/, "<script>"));
+      await skriv(`${app.slug}/${SALJ_SPRAK[sprak].mapp}index.html`, await saljsida(app, oversatt, ikoner[app.slug], bilder[app.slug], sprak));
+      oversatta++;
+    }
   }
   await skriv("404.html", await sida404());
   await delningsbild(appar);
@@ -716,7 +744,7 @@ ${urls.map((u) => `  <url><loc>${SAJT}${u}</loc><lastmod>${idag}</lastmod></url>
 
   await rm(SLUT, { recursive: true, force: true });
   await rename(TMP, SLUT);
-  console.log(`Byggt: ${appar.length} appar och ${salj.length} betalappar, ${urls.length + salj.length} sidor på ${((Date.now() - start) / 1000).toFixed(1)} s → ${path.relative(ROT, SLUT)}/${VISA_UTKAST ? " (med utkast)" : ""}`);
+  console.log(`Byggt: ${appar.length} appar och ${salj.length} betalappar, ${urls.length + salj.length + oversatta} sidor på ${((Date.now() - start) / 1000).toFixed(1)} s → ${path.relative(ROT, SLUT)}/${VISA_UTKAST ? " (med utkast)" : ""}`);
 }
 
 bygg().catch(async (e) => {

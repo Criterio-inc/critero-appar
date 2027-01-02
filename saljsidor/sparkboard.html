@@ -26,18 +26,26 @@ h1, h2, h3 { font-weight: 700; letter-spacing: -.03em; }
 @media (prefers-reduced-motion: reduce) { .knapp { transition: none; } .knapp:hover { transform: none; } }
 
 /* Sidhuvud */
-.sh { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; justify-content: space-between; padding-block: 22px; }
+.sh { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; justify-content: space-between; padding-block: 22px; }
 .sh__logga { display: flex; gap: 12px; align-items: center; text-decoration: none; }
 .sh__logga img { width: 44px; height: 44px; border-radius: 11px; }
 .sh__logga span { font-size: 26px; font-weight: 700; letter-spacing: -.03em; }
-.sh nav { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; font-size: 16px; }
+.sh nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; font-size: 16px; }
 .sh nav > a:not(.knapp) { padding: 10px 14px; min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; border-radius: 6px; }
 .sh nav > a:not(.knapp):hover { background: rgba(27, 26, 21, .06); }
 .sh nav .kod { font-weight: 600; }
 .sh nav .knapp { margin-left: 6px; }
-@media (max-width: 900px) { .sh nav > a:not(.knapp):not(.kod) { display: none; } }
+@media (max-width: 1120px) { .sh nav > a:not(.knapp) { padding-inline: 6px; } }
+@media (max-width: 1010px) { .sh nav > a:not(.knapp):not(.kod) { display: none; } }
 @media (max-width: 480px) { .sh nav > a.kod { display: none; } .sh nav .knapp { margin-left: 0; } }
+.sprak { display: flex; list-style: none; margin: 0; padding: 3px; border: 1.5px solid rgba(27, 26, 21, .25); border-radius: 8px; }
+.sprak a { display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; border-radius: 5px; font: 600 14px var(--mono); text-decoration: none; }
+.sprak a:hover { background: rgba(27, 26, 21, .06); }
+.sprak a[aria-current] { background: var(--ink); color: var(--papper); }
+/* På smala skärmar får språkvalet en egen rad överst. */
+@media (max-width: 700px) { .sh { padding-top: 10px; } .sprak { order: -1; width: 100%; justify-content: flex-end; padding: 0; border: none; } }
 @media (max-width: 420px) { .sh { column-gap: 10px; } .sh__logga { gap: 10px; } .sh__logga img { width: 40px; height: 40px; } .sh__logga span { font-size: 22px; } .sh nav .knapp { padding: 0 14px; } }
+@media (max-width: 374px) { .sh nav .knapp { padding: 0 11px; } }
 
 /* Hero */
 .hero { padding-top: 40px; padding-bottom: 64px; }
@@ -209,6 +217,10 @@ h1, h2, h3 { font-weight: 700; letter-spacing: -.03em; }
     <a class="kod" href="{{lankar.deltagare}}">Gå med med kod</a>
     <a class="knapp knapp--teal knapp--liten" href="{{lankar.skapa}}">Skapa workshop</a>
   </nav>
+  <ul class="sprak" aria-label="Språk">
+    <li><a href="./" lang="sv" hreflang="sv" aria-label="Svenska" aria-current="page">SV</a></li>
+    <li><a href="en/" lang="en" hreflang="en" aria-label="English">EN</a></li>
+  </ul>
 </header>
 
 <main id="innehall">
@@ -250,10 +262,14 @@ h1, h2, h3 { font-weight: 700; letter-spacing: -.03em; }
         <p>Låt deltagarna skriva en i taget, och be sedan om en sammanställning. Precis som i ett riktigt möte, fast utan väggen full av papper.</p>
       </div>
       <div class="tavla" data-tavla>
+        <script type="application/json" data-lappar>
+          [["Tydliga mål för kvartalet", "Anna"], ["För många parallella projekt", "Erik"], ["Fokus på tre kärnområden", "Anna"], ["Snabba beslut i teamet", "Johan"],
+           ["Otydligt ägarskap", "Lina"], ["Gemensam uppföljning varje månad", "Omar"], ["Bra kundrelationer", "Sara"], ["Kompetensutveckling", "Sara"]]
+        </script>
         <div class="tavla__topp">
           <div class="tavla__namn"><p><span>●</span> AKTIV · KOD PLAN26</p><p>Strategi och prioriteringar 2026</p></div>
           <div class="reglage" data-reglage hidden>
-            <button type="button" data-ny><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Nästa deltagare skriver</span></button>
+            <button type="button" data-ny data-klart="Alla har skrivit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Nästa deltagare skriver</span></button>
             <button type="button" data-analys aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>Analysera</button>
             <button type="button" data-om>Börja om</button>
           </div>
@@ -384,23 +400,17 @@ h1, h2, h3 { font-weight: 700; letter-spacing: -.03em; }
   vaxla([...period.querySelectorAll("button")], "per", (p) => { for (const e of document.querySelectorAll("[data-man]")) e.textContent = e.dataset[p]; });
 
   // Demotavlan: lapparna kommer i tur och ordning, analysen visas när minst fem finns.
-  const lappar = [
-    [0, "Tydliga mål för kvartalet", "Anna", "#F3D6DE", -1.5],
-    [1, "För många parallella projekt", "Erik", "#D8CBE8", 1],
-    [2, "Fokus på tre kärnområden", "Anna", "#FDD6BF", -1],
-    [0, "Snabba beslut i teamet", "Johan", "#FDD6BF", 1.2],
-    [1, "Otydligt ägarskap", "Lina", "#E6DCEF", -0.8],
-    [2, "Gemensam uppföljning varje månad", "Omar", "#F3D6DE", 0.8],
-    [0, "Bra kundrelationer", "Sara", "#C9D7EC", -0.6],
-    [2, "Kompetensutveckling", "Sara", "#C9D7EC", 1.4]
-  ];
+  // Lapparnas text och namn står i sidan (data-lappar), eftersom skriptet är gemensamt för språken.
   const tavla = document.querySelector("[data-tavla]");
+  const texter = JSON.parse(tavla.querySelector("[data-lappar]").textContent);
+  const lappar = [[0, "#F3D6DE", -1.5], [1, "#D8CBE8", 1], [2, "#FDD6BF", -1], [0, "#FDD6BF", 1.2], [1, "#E6DCEF", -0.8], [2, "#F3D6DE", 0.8], [0, "#C9D7EC", -0.6], [2, "#C9D7EC", 1.4]].map((utseende, i) => [...utseende, ...texter[i]]);
   const kolumner = [...tavla.querySelectorAll("[data-kolumn]")];
   const ny = tavla.querySelector("[data-ny]"), analysKnapp = tavla.querySelector("[data-analys]");
+  const nyText = ny.querySelector("span"), nasta = nyText.textContent;
   let antal = 4, analys = false;
   const rita = (animera) => {
     for (const k of kolumner) k.replaceChildren();
-    lappar.slice(0, antal).forEach(([kol, text, vem, farg, vinkel], i) => {
+    lappar.slice(0, antal).forEach(([kol, farg, vinkel, text, vem], i) => {
       const el = document.createElement("div");
       el.className = "lapp" + (i === antal - 1 ? " lapp--ny" : "");
       el.style.background = farg;
@@ -415,7 +425,7 @@ h1, h2, h3 { font-weight: 700; letter-spacing: -.03em; }
     tavla.querySelector("[data-stapel]").style.width = Math.round(antal / lappar.length * 100) + "%";
     const fullt = antal >= lappar.length;
     ny.disabled = fullt;
-    ny.querySelector("span").textContent = fullt ? "Alla har skrivit" : "Nästa deltagare skriver";
+    nyText.textContent = fullt ? ny.dataset.klart : nasta;
     analysKnapp.setAttribute("aria-pressed", String(analys));
     const visa = analys && antal >= 5;
     tavla.querySelector("[data-insikter]").hidden = !visa;

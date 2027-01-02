@@ -69,6 +69,16 @@
       "destination": "/sparkboard/"
     },
     {
+      "source": "/en/",
+      "has": [
+        {
+          "type": "host",
+          "value": "sparkboard.critero.se"
+        }
+      ],
+      "destination": "/sparkboard/en/"
+    },
+    {
       "source": "/",
       "has": [
         {
